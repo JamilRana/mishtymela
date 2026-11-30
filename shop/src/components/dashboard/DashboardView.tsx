@@ -98,36 +98,35 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
       ? "শুভ সন্ধ্যা"
       : "Good evening";
 
-  // Compute metrics
+  // Compute metrics from real data
   const avgOrderValue = kpis.orders > 0 ? Math.round(kpis.revenue / kpis.orders) : 0;
-  const last7DaysRevenue = salesByDay.slice(-7).reduce((acc, d) => acc + d.revenue, 0) || kpis.revenue * 0.7;
-
-  // Sparkline data for Average Order
-  const sparklineData = [65, 78, 72, 85, 80, 92, 88, 95, 93];
+  const last7DaysRevenue = salesByDay.slice(-7).reduce((acc, d) => acc + d.revenue, 0);
+  const grossMarginPct = kpis.revenue > 0 ? Math.round((kpis.grossProfit / kpis.revenue) * 100) : 0;
+  const sparklineData = salesByDay.slice(-9).map((d) => d.revenue);
 
   return (
     <div className="space-y-6">
-      {/* 1. Bramble Editorial Greeting Header */}
+      {/* 1. Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="text-xs text-[var(--ink-3)] font-medium tracking-wide">
             {dateStr}
           </span>
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[var(--ink)] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)] mt-1">
             {greeting}, {activeUserName || (isBn ? "ম্যানেজার" : "Admin")}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1">
             {isBn ? (
               <>
-                আজকে মোট <strong>{toBnDigits(kpis.orders || 12)}</strong>টি অর্ডার,{" "}
-                <strong>৳ {toBnDigits(Math.round(kpis.revenue || 5994).toLocaleString("en-US"))}</strong> বিক্রয়।{" "}
+                আজকে মোট <strong>{toBnDigits(kpis.orders)}</strong>টি অর্ডার,{" "}
+                <strong>৳ {toBnDigits(Math.round(kpis.revenue).toLocaleString("en-US"))}</strong> বিক্রয়।{" "}
                 <Link href="/orders" className="text-[var(--accent)] font-semibold hover:underline">
-                  {toBnDigits(lowStock.length || 3)}টি পণ্যে স্টক সতর্কতা।
+                  {toBnDigits(lowStock.length)}টি পণ্যে স্টক সতর্কতা।
                 </Link>
               </>
             ) : (
               <>
-                {kpis.orders || 70} orders so far today, ${kpis.revenue || "5,994"} in sales.{" "}
+                {kpis.orders} orders so far today, ৳ {Math.round(kpis.revenue).toLocaleString()} in sales.{" "}
                 <Link href="/orders" className="text-[var(--accent)] font-semibold hover:underline">
                   {lowStock.length} items on low stock.
                 </Link>
@@ -140,14 +139,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
         <div className="flex items-center gap-2.5">
           <Link
             href="/reports"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] shadow-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] transition-colors"
           >
             <BarChart3 className="w-3.5 h-3.5 text-[var(--ink-3)]" />
             <span>{isBn ? "রিপোর্ট ও বিশ্লেষণ" : "Analytics"}</span>
           </Link>
           <Link
             href="/pos"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#5b48f0] to-[#0a93c4] hover:opacity-95 text-white text-xs font-semibold shadow-xs transition-opacity"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
           >
             <Store className="w-3.5 h-3.5" />
             <span>{isBn ? "পিওএস টার্মিনাল" : "POS Terminal"}</span>
@@ -155,73 +154,61 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
         </div>
       </div>
 
-      {/* 2. Unified 4-Column Metric Stat Strip (From Screenshot) */}
+      {/* 2. Unified 4-Column Metric Stat Strip */}
       <BrambleStatStrip
         items={[
           {
-            label: isBn ? "আজকের বিক্রয়" : "Today so far",
-            value: `৳ ${isBn ? toBnDigits(Math.round(kpis.revenue || 5994).toLocaleString("en-US")) : (kpis.revenue || 5994).toLocaleString()}`,
-            badge: {
-              text: isBn ? `↑ ${toBnDigits(205)}% গত সপ্তাহের তুলনায়` : "↑ 205% vs last Sat",
-              isPositive: true,
-            },
+            label: isBn ? "আজকের বিক্রয়" : "Today's Revenue",
+            value: `৳ ${isBn ? toBnDigits(Math.round(kpis.revenue).toLocaleString("en-US")) : Math.round(kpis.revenue).toLocaleString()}`,
           },
           {
             label: isBn ? "গত ৭ দিন" : "Last 7 days",
             value: `৳ ${isBn ? toBnDigits(Math.round(last7DaysRevenue).toLocaleString("en-US")) : Math.round(last7DaysRevenue).toLocaleString()}`,
-            badge: {
-              text: isBn ? `↑ ${toBnDigits(16)}% পূর্ববর্তী সপ্তাহ` : "↑ 16% vs week before",
-              isPositive: true,
-            },
           },
           {
             label: isBn ? "আজকের অর্ডার" : "Orders today",
-            value: `${isBn ? toBnDigits(kpis.orders || 70) : (kpis.orders || 70)}`,
-            badge: {
-              text: isBn ? `↑ ${toBnDigits(306)}% বৃদ্ধি` : "↑ 306% vs last week",
-              isPositive: true,
-            },
+            value: `${isBn ? toBnDigits(kpis.orders) : kpis.orders}`,
           },
           {
             label: isBn ? "গড় অর্ডার মূল্য" : "Average order",
-            value: `৳ ${isBn ? toBnDigits(avgOrderValue || 93) : (avgOrderValue || 93)}`,
-            sparklineData: sparklineData,
-            sparklineColor: "#0a93c4",
+            value: `৳ ${isBn ? toBnDigits(avgOrderValue) : avgOrderValue}`,
+            sparklineData: sparklineData.length >= 2 ? sparklineData : undefined,
+            sparklineColor: "var(--accent)",
           },
         ]}
       />
 
-      {/* 3. Hero Visual Grid (Sales Trend Area Chart + Goal Radial Ring) */}
+      {/* 3. Hero Visual Grid (Sales Trend Area Chart + Gross Margin Ring) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Sales Chart (8 cols) */}
         <div className="lg:col-span-8">
           <BrambleSalesAreaChart
             data={salesByDay}
-            totalRevenue={kpis.revenue || 61818}
-            totalOrders={kpis.orders || 649}
+            totalRevenue={kpis.revenue}
+            totalOrders={kpis.orders}
             isBn={isBn}
           />
         </div>
 
-        {/* Goal Ring Gauge (4 cols) */}
+        {/* Margin & Profit Summary (4 cols) */}
         <div className="lg:col-span-4">
           <BrambleGoalRing
-            title={isBn ? "মাসিক বিক্রয় লক্ষ্য" : "Monthly Goal"}
-            subtitle={isBn ? "১৬ দিন বাকি" : "16 days to go"}
-            percentage={84}
-            targetText={isBn ? "৳ ৪২,০০০" : "$42k"}
+            title={isBn ? "গ্রস প্রফিট মার্জিন" : "Gross Profit Margin"}
+            subtitle={isBn ? "মোট বিক্রয়ের বিপরীতে লাভ" : "Profit vs total revenue"}
+            percentage={grossMarginPct}
+            targetText={`৳ ${isBn ? toBnDigits(Math.round(kpis.revenue).toLocaleString("en-US")) : Math.round(kpis.revenue).toLocaleString()}`}
             facts={[
               {
-                label: isBn ? "বুকড বিক্রয়" : "Booked",
-                value: `৳ ${isBn ? toBnDigits("৩৫,২৯৮") : "35,298"}`,
+                label: isBn ? "মোট লাভ (Gross)" : "Gross Profit",
+                value: `৳ ${isBn ? toBnDigits(Math.round(kpis.grossProfit).toLocaleString("en-US")) : Math.round(kpis.grossProfit).toLocaleString()}`,
               },
               {
-                label: isBn ? "দৈনিক প্রয়োজন" : "Needed a day",
-                value: `৳ ${isBn ? toBnDigits("৩৯৪") : "394"}`,
+                label: isBn ? "পরিচালন ব্যয়" : "Operating Expenses",
+                value: `৳ ${isBn ? toBnDigits(Math.round(kpis.operatingExpenses).toLocaleString("en-US")) : Math.round(kpis.operatingExpenses).toLocaleString()}`,
               },
               {
-                label: isBn ? "প্রজেক্টেড মোট" : "On pace for",
-                value: `৳ ${isBn ? toBnDigits("৭৭,০১৩") : "77,013"}`,
+                label: isBn ? "নিট পরিচালন লাভ" : "Operating Profit",
+                value: `৳ ${isBn ? toBnDigits(Math.round(kpis.operatingProfit).toLocaleString("en-US")) : Math.round(kpis.operatingProfit).toLocaleString()}`,
               },
             ]}
           />
@@ -255,14 +242,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
           </div>
 
           <div className="divide-y divide-[var(--rule)] my-2">
-            {(lowStock.length > 0
-              ? lowStock.slice(0, 4)
-              : [
-                  { id: "1", name: "স্পেশাল রসমালাই", sku: "ROS-01", stockQty: 2, reorderLevel: 8 },
-                  { id: "2", name: "বগুড়ার স্পেশাল দই", sku: "DOI-03", stockQty: 0, reorderLevel: 10 },
-                  { id: "3", name: "জাফরানি চমচম", sku: "CHM-05", stockQty: 4, reorderLevel: 6 },
-                ]
-            ).map((item) => (
+            {lowStock.length === 0 ? (
+              <div className="py-8 text-center text-xs text-[var(--ink-3)]">
+                {isBn ? "সব পণ্যের মজুদ পর্যাপ্ত রয়েছে" : "All products are sufficiently stocked"}
+              </div>
+            ) : (
+              lowStock.slice(0, 4).map((item) => (
               <div key={item.id} className="py-2.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <BrambleStockTube
@@ -293,7 +278,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
                   </span>
                 </div>
               </div>
-            ))}
+            ))) }
           </div>
 
           <div className="pt-2 border-t border-[var(--rule)]">
@@ -310,7 +295,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
         <div className="lg:col-span-6 bramble-card p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">
+              <span className="p-1.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                 <TrendingUp className="w-4 h-4" />
               </span>
               <div>
@@ -331,15 +316,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
           </div>
 
           <div className="divide-y divide-[var(--rule)] my-2">
-            {(topProducts.length > 0
-              ? topProducts.slice(0, 4)
-              : [
-                  { name: "স্পেশাল রসমালাই", qty: 340, revenue: 17000 },
-                  { name: "বগুড়ার স্পেশাল দই", qty: 260, revenue: 10400 },
-                  { name: "গোলাপজাম মিষ্টি", qty: 185, revenue: 6475 },
-                  { name: "মতিচুর লাড্ডু", qty: 140, revenue: 4900 },
-                ]
-            ).map((item, idx) => (
+            {topProducts.length === 0 ? (
+              <div className="py-8 text-center text-xs text-[var(--ink-3)]">
+                {isBn ? "কোনো বিক্রয় তথ্য পাওয়া যায়নি" : "No sales recorded yet"}
+              </div>
+            ) : (
+              topProducts.slice(0, 4).map((item, idx) => (
               <div key={idx} className="py-2.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <BrambleSwatch
@@ -362,7 +344,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
                   </div>
                 </div>
               </div>
-            ))}
+            ))) }
           </div>
 
           <div className="pt-2 border-t border-[var(--rule)]">

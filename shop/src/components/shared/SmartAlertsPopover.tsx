@@ -9,7 +9,6 @@ import {
   Package,
   BookOpen,
   ArrowRight,
-  Sparkles,
   X,
   CheckCircle2,
 } from "lucide-react";
@@ -77,8 +76,8 @@ export function SmartAlertsPopover() {
           <Bell className="w-4 h-4" />
           {totalCount > 0 && (
             <span
-              className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full flex items-center justify-center text-white shadow-xs ${
-                criticalCount > 0 ? "bg-rose-600 animate-pulse" : "bg-amber-500"
+              className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full flex items-center justify-center text-white ${
+                criticalCount > 0 ? "bg-rose-600" : "bg-amber-600"
               }`}
             >
               {totalCount > 9 ? "9+" : totalCount}
@@ -89,7 +88,7 @@ export function SmartAlertsPopover() {
 
       <Popover.Portal>
         <Popover.Content
-          className="z-50 w-80 sm:w-96 rounded-2xl bg-white dark:bg-[#0c0e18] p-4 shadow-2xl border border-[var(--rule-strong)] outline-none text-xs text-[var(--ink)]"
+          className="z-50 w-80 sm:w-96 rounded-xl bg-[var(--sheet-solid)] p-4 shadow-xl border border-[var(--rule-strong)] outline-none text-xs text-[var(--ink)]"
           sideOffset={8}
           align="end"
         >
@@ -97,7 +96,7 @@ export function SmartAlertsPopover() {
           <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)] mb-3">
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
-                <Sparkles className="w-4 h-4" />
+                <Bell className="w-4 h-4" />
               </span>
               <div>
                 <span className="font-bold text-sm text-[var(--ink)]">
@@ -132,7 +131,7 @@ export function SmartAlertsPopover() {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex-1 py-1 rounded-lg text-[11px] font-semibold transition-all ${
                   activeTab === tab.id
-                    ? "bg-gradient-to-r from-[#5b48f0] to-[#0a93c4] text-white shadow-xs"
+                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                     : "text-[var(--ink-3)] hover:text-[var(--ink)]"
                 }`}
               >

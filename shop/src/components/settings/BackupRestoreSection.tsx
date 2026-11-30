@@ -215,7 +215,7 @@ export function BackupRestoreSection() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--rule)]">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] text-white shadow-xs">
+          <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
             <Database className="w-5 h-5" />
           </div>
           <div>
@@ -314,7 +314,7 @@ export function BackupRestoreSection() {
           type="button"
           onClick={handleCreateBackup}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#5b48f0] to-[#0a93c4] hover:opacity-95 text-white text-xs font-bold shadow-xs transition-opacity disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-bold transition-colors disabled:opacity-50"
         >
           {loading ? (
             <RefreshCw className="w-4 h-4 animate-spin" />

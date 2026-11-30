@@ -49,7 +49,7 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
   return (
     <div className="h-[100dvh] flex flex-col bg-[var(--bg)] text-[var(--ink)] overflow-hidden select-none">
       {/* POS Top Bar */}
-      <header className="h-12 sm:h-13 bg-white/95 dark:bg-[#0c0e18]/95 backdrop-blur-xl border-b border-[var(--rule)] text-[var(--ink)] px-3 sm:px-4 flex items-center justify-between shrink-0 shadow-xs z-30">
+      <header className="h-12 sm:h-13 bg-[var(--sheet-solid)] border-b border-[var(--rule)] text-[var(--ink)] px-3 sm:px-4 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-2 sm:gap-4">
           {activeRole !== "CASHIER" && (
             <Link
@@ -91,8 +91,8 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-emerald-500">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+            <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span className="text-xs sm:text-sm font-bold" suppressHydrationWarning>
               {t("online")}
             </span>

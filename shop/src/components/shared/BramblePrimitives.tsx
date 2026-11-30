@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Package, Award, Cookie, Utensils } from "lucide-react";
 import { toBnDigits } from "@/lib/bangla-numbers";
 
 // ============================================================================
@@ -49,16 +49,14 @@ export function BrambleStockTube({
         } as React.CSSProperties
       }
     >
-      <span className="tube-liquid">
-        <i className="tube-wave" />
-      </span>
+      <span className="tube-liquid" />
       <span className="tube-mark" title={isBn ? "পুনরায় অর্ডার সীমা" : "Reorder threshold"} />
     </div>
   );
 }
 
 // ============================================================================
-// 2. Product Swatch (Vibrant Radial Squircle with Dynamic Hue Glow)
+// 2. Product Category Badge (Clean Tinted Icon Container)
 // ============================================================================
 export interface BrambleSwatchProps {
   hue?: number;
@@ -69,36 +67,44 @@ export interface BrambleSwatchProps {
 }
 
 export function BrambleSwatch({
-  hue = 245,
   icon,
   category,
   className = "",
   size = "lg",
 }: BrambleSwatchProps) {
   const sizeClasses = {
-    sm: "w-10 h-10 rounded-xl text-xs",
-    md: "w-14 h-14 rounded-2xl text-sm",
-    lg: "w-[84px] h-[84px] rounded-[20px] text-base",
+    sm: "w-10 h-10 rounded-lg",
+    md: "w-12 h-12 rounded-xl",
+    lg: "w-14 h-14 rounded-xl",
   }[size];
 
-  // Default sweet glyphs by category
+  const iconSize = {
+    sm: "w-4 h-4",
+    md: "w-5 h-5",
+    lg: "w-6 h-6",
+  }[size];
+
   const renderGlyph = () => {
     if (icon) return icon;
     const cat = (category || "").toLowerCase();
-    if (cat.includes("দই") || cat.includes("curd") || cat.includes("doi")) return "🥣";
-    if (cat.includes("চমচম") || cat.includes("chomchom")) return "🍯";
-    if (cat.includes("লাড্ডু") || cat.includes("laddu")) return "🟡";
-    if (cat.includes("রসমালাই") || cat.includes("rasmalai")) return "✨";
-    return "🍬";
+    if (cat.includes("দই") || cat.includes("curd") || cat.includes("doi")) {
+      return <Utensils className={iconSize} />;
+    }
+    if (cat.includes("চমচম") || cat.includes("chomchom") || cat.includes("লাড্ডু") || cat.includes("laddu")) {
+      return <Cookie className={iconSize} />;
+    }
+    if (cat.includes("রসমালাই") || cat.includes("rasmalai")) {
+      return <Award className={iconSize} />;
+    }
+    return <Package className={iconSize} />;
   };
 
   return (
     <div
       className={`swatch ${sizeClasses} ${className}`}
-      style={{ "--h": hue } as React.CSSProperties}
       aria-hidden="true"
     >
-      <span className="text-2xl select-none filter drop-shadow-sm">{renderGlyph()}</span>
+      {renderGlyph()}
     </div>
   );
 }
@@ -284,16 +290,6 @@ export function BrambleGoalRing({
       {/* Radial Arc Gauge */}
       <div className="flex flex-col items-center justify-center my-4 relative">
         <svg width="180" height="110" viewBox="0 0 180 110" className="overflow-visible">
-          <defs>
-            <linearGradient id="goalGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#5b48f0" />
-              <stop offset="100%" stopColor="#0a93c4" />
-            </linearGradient>
-            <filter id="goalGlow" x="-30%" y="-30%" width="160%" height="160%">
-              <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#0a93c4" floodOpacity="0.75" />
-            </filter>
-          </defs>
-
           {/* Background Track Arc */}
           <path
             d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
@@ -318,25 +314,24 @@ export function BrambleGoalRing({
           <path
             d={`M ${cx - radius} ${cy} A ${radius} ${radius} 0 0 1 ${cx + radius} ${cy}`}
             fill="none"
-            stroke="url(#goalGradient)"
+            stroke="var(--accent)"
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
-            className="transition-all duration-1000 ease-out"
+            className="transition-all duration-700 ease-out"
           />
 
-          {/* Glowing End Indicator Dot */}
+          {/* End Indicator Dot */}
           {progress > 2 && (
             <circle
               cx={dotX}
               cy={dotY}
               r={strokeWidth / 2 + 1}
-              fill="#ffffff"
-              stroke="#0a93c4"
+              fill="var(--sheet-solid)"
+              stroke="var(--accent)"
               strokeWidth={2.5}
-              filter="url(#goalGlow)"
-              className="transition-all duration-1000 ease-out"
+              className="transition-all duration-700 ease-out"
             />
           )}
         </svg>
@@ -366,17 +361,10 @@ export function BrambleGoalRing({
 }
 
 // ============================================================================
-// 6. Ambient Background Stage with Multi-color Light Shafts
+// 6. Ambient Background Stage (Disabled - clean solid canvas)
 // ============================================================================
 export function BrambleStage() {
-  return (
-    <div className="stage" aria-hidden="true">
-      <span className="ray r1" />
-      <span className="ray r2" />
-      <span className="ray r3" />
-      <span className="floor" />
-    </div>
-  );
+  return null;
 }
 
 // ============================================================================

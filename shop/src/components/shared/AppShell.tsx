@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   ShoppingBag,
@@ -61,10 +61,10 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { key: "dashboard", href: "/dashboard", icon: LayoutDashboard, labelBn: "ওভারভিউ", labelEn: "Overview" },
       { key: "pos", href: "/pos", icon: Store, labelBn: "পিওএস কাউন্টার", labelEn: "POS Terminal" },
-      { key: "orders", href: "/orders", icon: CalendarCheck, labelBn: "অর্ডারসমূহ", labelEn: "Orders", badgeCount: 12, badgeType: "info" },
+      { key: "orders", href: "/orders", icon: CalendarCheck, labelBn: "অর্ডারসমূহ", labelEn: "Orders" },
       { key: "sales", href: "/sales", icon: Receipt, labelBn: "বিক্রয় ও রসিদ", labelEn: "Sales & Invoices" },
       { key: "products", href: "/products", icon: Package, labelBn: "মিষ্টি ও পণ্য", labelEn: "Products" },
-      { key: "inventory", href: "/inventory", icon: Boxes, labelBn: "মজুদ স্টক", labelEn: "Inventory", badgeCount: 3, badgeType: "warn" },
+      { key: "inventory", href: "/inventory", icon: Boxes, labelBn: "মজুদ স্টক", labelEn: "Inventory" },
       { key: "returns", href: "/returns", icon: RotateCcw, labelBn: "রিটার্ন", labelEn: "Returns" },
     ],
   },
@@ -106,8 +106,14 @@ export const AppShell: React.FC<AppShellProps> = ({
   initialShopInfo,
 }) => {
   const pathname = usePathname();
+  const router = useRouter();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchIndex, setSearchIndex] = useState(0);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     try {
@@ -181,15 +187,65 @@ export const AppShell: React.FC<AppShellProps> = ({
   const currentModule = getCurrentModule(pathname);
   const isAuthorized = canAccess(currentModule as any);
 
+  const searchableItems = useMemo(() => {
+    const all = NAV_GROUPS.flatMap((g) =>
+      g.items
+        .filter((item) => canAccess(item.key as any))
+        .map((item) => ({
+          ...item,
+          groupBn: g.groupNameBn,
+          groupEn: g.groupNameEn,
+        }))
+    );
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return all;
+    return all.filter(
+      (item) =>
+        item.labelBn.toLowerCase().includes(q) ||
+        item.labelEn.toLowerCase().includes(q) ||
+        item.href.toLowerCase().includes(q)
+    );
+  }, [searchQuery, canAccess]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        setSearchOpen(true);
+      }
+    };
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(e.target as Node)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] flex flex-col md:flex-row relative selection:bg-[var(--accent-soft)] selection:text-[var(--ink)] font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-[var(--accent-ink)] focus:text-xs focus:font-bold"
+      >
+        {isBn ? "মূল অংশে যান" : "Skip to main content"}
+      </a>
       {/* Background Ambient Lighting Stage */}
       <BrambleStage />
 
       {/* Mobile Top Bar */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 glass sticky top-0 z-40">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] flex items-center justify-center text-white font-bold text-sm shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm">
             মি
           </div>
           <div className="flex flex-col">
@@ -221,11 +277,11 @@ export const AppShell: React.FC<AppShellProps> = ({
         </div>
       </div>
 
-      {/* Desktop Floating Frosted Sidebar (Bramble Design) */}
+      {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden md:flex flex-col m-3 lg:m-4 rounded-[22px] glass shrink-0 sticky top-4 h-[calc(100vh-2rem)] z-30 transition-all duration-300 select-none overflow-hidden",
-          collapsed ? "w-[76px]" : "w-[240px]"
+          "hidden md:flex flex-col m-3 lg:m-4 rounded-xl glass shrink-0 sticky top-4 h-[calc(100vh-2rem)] z-30 transition-all duration-200 select-none overflow-hidden",
+          collapsed ? "w-[72px]" : "w-[240px]"
         )}
       >
         {/* Brand & Store Header */}
@@ -233,7 +289,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           {!collapsed ? (
             <>
               <Link href="/dashboard" className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] flex items-center justify-center text-white font-bold text-base shadow-sm shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base shrink-0">
                   মি
                 </div>
                 <div className="flex flex-col min-w-0">
@@ -259,7 +315,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(false)}
-                className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] flex items-center justify-center text-white font-bold text-sm shadow-sm transition-transform hover:scale-105"
+                className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm transition-opacity hover:opacity-90"
                 title="সাইডবার প্রসারিত করুন"
               >
                 মি
@@ -336,8 +392,8 @@ export const AppShell: React.FC<AppShellProps> = ({
         <div className="p-3 border-t border-[var(--rule)] flex flex-col gap-2">
           {!collapsed ? (
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-[var(--well)] border border-[var(--rule)] text-xs text-[var(--ink-2)] font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--well)] border border-[var(--rule)] text-xs text-[var(--ink-2)] font-medium">
+                <span className="w-2 h-2 rounded-full bg-emerald-600" />
                 <span>{isBn ? "দোকান চালু আছে" : "Store is live"}</span>
               </div>
               <button
@@ -351,7 +407,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" title="Store is live" />
+              <span className="w-2 h-2 rounded-full bg-emerald-600" title="Store is live" />
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(false)}
@@ -370,7 +426,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 href="/profile"
                 className="flex items-center gap-2 overflow-hidden hover:opacity-85 transition-opacity flex-1 min-w-0"
               >
-                <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-7 h-7 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--rule)] flex items-center justify-center font-bold text-xs shrink-0">
                   {activeUserName.charAt(0) || "U"}
                 </div>
                 <div className="flex flex-col truncate">
@@ -397,30 +453,107 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col p-3 lg:p-4 z-10">
-        {/* Floating Solid Topbar (High-contrast opaque surface with subtle blur) */}
-        <header className="rounded-[20px] bg-white/95 dark:bg-[#0c0e18]/95 backdrop-blur-xl border border-[var(--rule)] shadow-sm px-4 py-2.5 flex items-center justify-between gap-3 mb-4 shrink-0">
-          {/* Search Input Bar with Command K badge */}
-          <div className="flex-1 max-w-md relative flex items-center">
+        {/* Topbar */}
+        <header className="rounded-xl bg-[var(--sheet-solid)] border border-[var(--rule)] shadow-xs px-4 py-2.5 flex items-center justify-between gap-3 mb-4 shrink-0">
+          {/* Quick Navigation Search (Cmd/Ctrl + K) */}
+          <div ref={searchContainerRef} className="flex-1 max-w-md relative flex items-center">
             <Search className="w-4 h-4 text-[var(--ink-3)] absolute left-3 pointer-events-none" />
             <input
-              type="text"
-              placeholder={isBn ? "অর্ডার, পণ্য বা কাস্টমার খুঁজুন..." : "Search orders, products, customers..."}
+              ref={searchInputRef}
+              type="search"
+              value={searchQuery}
+              onFocus={() => {
+                setSearchOpen(true);
+                setSearchIndex(0);
+              }}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSearchOpen(true);
+                setSearchIndex(0);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown") {
+                  e.preventDefault();
+                  setSearchIndex((i) => Math.min(i + 1, Math.max(0, searchableItems.length - 1)));
+                } else if (e.key === "ArrowUp") {
+                  e.preventDefault();
+                  setSearchIndex((i) => Math.max(i - 1, 0));
+                } else if (e.key === "Enter" && searchableItems[searchIndex]) {
+                  e.preventDefault();
+                  router.push(searchableItems[searchIndex].href);
+                  setSearchOpen(false);
+                  setSearchQuery("");
+                  searchInputRef.current?.blur();
+                } else if (e.key === "Escape") {
+                  setSearchOpen(false);
+                  searchInputRef.current?.blur();
+                }
+              }}
+              aria-label={isBn ? "মডিউল খুঁজুন" : "Quick jump to module"}
+              placeholder={isBn ? "পেজ বা মডিউলে যান..." : "Jump to page or module..."}
               className="w-full bg-[var(--well)] hover:bg-[var(--hover)] focus:bg-[var(--sheet-solid)] border border-[var(--rule)] rounded-xl pl-9 pr-12 py-1.5 text-xs text-[var(--ink)] placeholder-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all"
             />
-            <kbd className="absolute right-3 px-1.5 py-0.5 text-[10px] font-mono text-[var(--ink-3)] bg-[var(--well)] border border-[var(--rule)] rounded">
+            <kbd className="absolute right-3 px-1.5 py-0.5 text-[10px] font-mono text-[var(--ink-3)] bg-[var(--well)] border border-[var(--rule)] rounded pointer-events-none">
               ⌘K
             </kbd>
+
+            {searchOpen && (
+              <div
+                role="listbox"
+                aria-label={isBn ? "নেভিগেশন ফলাফল" : "Navigation results"}
+                className="absolute left-0 right-0 top-full mt-1.5 bg-[var(--sheet-solid)] border border-[var(--rule-strong)] rounded-xl shadow-lg py-1.5 z-50 max-h-72 overflow-y-auto"
+              >
+                {searchableItems.length === 0 ? (
+                  <div className="px-3 py-4 text-center text-xs text-[var(--ink-3)]">
+                    {isBn ? "কোনো মডিউল পাওয়া যায়নি" : "No matching pages"}
+                  </div>
+                ) : (
+                  searchableItems.map((item, idx) => {
+                    const Icon = item.icon;
+                    const active = idx === searchIndex;
+                    return (
+                      <button
+                        key={item.href}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onMouseEnter={() => setSearchIndex(idx)}
+                        onClick={() => {
+                          router.push(item.href);
+                          setSearchOpen(false);
+                          setSearchQuery("");
+                        }}
+                        className={cn(
+                          "w-full flex items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors",
+                          active
+                            ? "bg-[var(--accent-soft)] text-[var(--accent)] font-semibold"
+                            : "text-[var(--ink-2)] hover:bg-[var(--hover)]"
+                        )}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon className="w-4 h-4 shrink-0" />
+                          <span className="truncate">{isBn ? item.labelBn : item.labelEn}</span>
+                        </span>
+                        <span className="text-[10px] text-[var(--ink-3)] shrink-0">
+                          {isBn ? item.groupBn : item.groupEn}
+                        </span>
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            )}
           </div>
 
           {/* Right Action Icons & Profile */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Gradient + Create button */}
+            {/* Primary POS button */}
             <Link
               href="/pos"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#5b48f0] to-[#0a93c4] hover:opacity-95 text-white text-xs font-semibold shadow-xs transition-opacity"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>{isBn ? "+ নতুন রসিদ" : "+ Create"}</span>
+              <span>{isBn ? "নতুন রসিদ" : "New Sale"}</span>
             </Link>
 
             {/* Light / Dark Mode Toggle */}
@@ -438,7 +571,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               className="flex items-center gap-1.5 p-1 rounded-xl hover:bg-[var(--hover)] transition-colors"
               title={activeUserName}
             >
-              <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#ff6b6b] to-[#ff8e53] text-white flex items-center justify-center font-bold text-xs shadow-xs">
+              <div className="w-7 h-7 rounded-full bg-[var(--well)] border border-[var(--rule-strong)] text-[var(--ink)] flex items-center justify-center font-bold text-xs">
                 {activeUserName.slice(0, 2).toUpperCase()}
               </div>
             </Link>
@@ -446,7 +579,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </header>
 
         {/* Content Body with Guard */}
-        <main className="flex-1 min-w-0 overflow-y-auto">
+        <main id="main-content" className="flex-1 min-w-0 overflow-y-auto">
           {isAuthorized ? (
             children
           ) : (
@@ -479,7 +612,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] flex items-center justify-center text-white font-bold text-sm">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm">
                     মি
                   </div>
                   <div>

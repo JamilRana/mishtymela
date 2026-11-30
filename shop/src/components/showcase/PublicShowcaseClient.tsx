@@ -27,7 +27,6 @@ import {
   BrambleThemeToggle,
   BrambleStockTube,
   BrambleSwatch,
-  BrambleSparkline,
 } from "@/components/shared/BramblePrimitives";
 
 export interface ShowcaseProduct {
@@ -167,7 +166,7 @@ export function PublicShowcaseClient({
         <div className="glass-solid text-xs px-4 py-2 border-b border-[var(--rule)] relative z-30">
           <div className="max-w-6xl mx-auto flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               <span>
                 {isBn ? "লগইন করা স্টাফ:" : "Staff:"}{" "}
                 <strong className="font-semibold text-[var(--ink)]">{session.name}</strong>{" "}
@@ -196,12 +195,12 @@ export function PublicShowcaseClient({
         </div>
       )}
 
-      {/* Floating Frosted Top Navigation Bar */}
+      {/* Top Navigation Bar */}
       <header className="sticky top-3 z-30 px-3 sm:px-6 max-w-6xl mx-auto my-3">
-        <div className="rounded-[22px] glass px-4 py-3 flex items-center justify-between gap-3 shadow-md">
+        <div className="rounded-xl glass px-4 py-3 flex items-center justify-between gap-3">
           {/* Brand Mark */}
           <Link href="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] flex items-center justify-center text-white font-bold text-base shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base">
               মি
             </div>
             <div>
@@ -218,9 +217,9 @@ export function PublicShowcaseClient({
 
           {/* Right Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Live Store Pill */}
+            {/* Store Status Pill */}
             <div className="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--well)] border border-[var(--rule)] text-xs text-[var(--ink-2)] font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-emerald-600" />
               <span>{isBn ? "দোকান চালু আছে" : "Store is live"}</span>
             </div>
 
@@ -297,7 +296,7 @@ export function PublicShowcaseClient({
               href={buildWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#5b48f0] to-[#0a93c4] hover:opacity-95 text-white text-xs font-semibold shadow-xs transition-opacity"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-semibold transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>{isBn ? "হোয়াটসঅ্যাপ অর্ডার" : "WhatsApp Order"}</span>
@@ -312,6 +311,7 @@ export function PublicShowcaseClient({
             <Search className="w-4 h-4 text-[var(--ink-3)] absolute left-3 pointer-events-none" />
             <input
               type="search"
+              aria-label={isBn ? "নাম বা SKU দিয়ে খুঁজুন" : "Search by name or SKU"}
               placeholder={isBn ? "নাম বা SKU দিয়ে খুঁজুন..." : "Name or SKU"}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -320,6 +320,7 @@ export function PublicShowcaseClient({
             {searchQuery && (
               <button
                 type="button"
+                aria-label={isBn ? "সার্চ মুছুন" : "Clear search"}
                 onClick={() => setSearchQuery("")}
                 className="absolute right-2.5 p-0.5 text-[var(--ink-3)] hover:text-[var(--ink)]"
               >
@@ -330,6 +331,7 @@ export function PublicShowcaseClient({
 
           {/* Status Dropdown */}
           <select
+            aria-label={isBn ? "স্টকের অবস্থা ফিল্টার" : "Filter by stock status"}
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
             className="bg-[var(--well)] border border-[var(--rule)] rounded-xl px-3 py-2 text-xs text-[var(--ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
@@ -393,19 +395,26 @@ export function PublicShowcaseClient({
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 list-none p-0 m-0"
             role="list"
           >
-            {filteredProducts.map((p, idx) => {
+            {filteredProducts.map((p) => {
               const hue = getCategoryHue(p.categoryName || p.name);
               const reorder = p.reorderLevel ?? 5;
               const isLow = p.stockQty > 0 && p.stockQty <= reorder;
               const isOut = p.stockQty <= 0;
-              const sold30 = Math.round(18 + ((idx * 7) % 45));
-              const sparkData = [12, 18, 14, 22, 28, 25, 30, sold30];
 
               return (
                 <li
                   key={p.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${p.name} - ৳${Math.round(p.sellingPrice)}`}
                   onClick={() => setActiveModalProduct(p)}
-                  className="bramble-card p-4 flex flex-col justify-between gap-3 cursor-pointer group hover:scale-[1.01] transition-transform select-none"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setActiveModalProduct(p);
+                    }
+                  }}
+                  className="bramble-card p-4 flex flex-col justify-between gap-3 cursor-pointer group select-none"
                 >
                   {/* Card Top: Swatch + Tube Indicator */}
                   <div className="flex items-end justify-between">
@@ -463,17 +472,12 @@ export function PublicShowcaseClient({
                     )}
                   </div>
 
-                  {/* Card Footer: 30-day sold metric + SVG Sparkline */}
+                  {/* Card Footer: Unit & Order action */}
                   <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--rule)] text-[11px] text-[var(--ink-3)]">
-                    <span className="tabular-nums">
-                      {isBn ? `${toBnDigits(sold30)}টি বিক্রি · ৩০ দিন` : `${sold30} sold · 30d`}
+                    <span>{p.categoryName}</span>
+                    <span className="font-semibold text-[var(--accent)] group-hover:underline">
+                      {isBn ? "বিস্তারিত →" : "Details →"}
                     </span>
-                    <BrambleSparkline
-                      data={sparkData}
-                      width={70}
-                      height={20}
-                      color="#0a93c4"
-                    />
                   </div>
                 </li>
               );
@@ -482,7 +486,7 @@ export function PublicShowcaseClient({
         ) : (
           /* Empty Search State */
           <div className="bramble-card p-12 text-center max-w-md mx-auto my-8">
-            <span className="text-3xl mb-2 inline-block">🔍</span>
+            <Search className="w-8 h-8 mx-auto mb-2 text-[var(--ink-3)]" />
             <h3 className="text-base font-bold text-[var(--ink)] mb-1">
               {isBn ? "কোনো মিষ্টি পাওয়া যায়নি" : "No products match"}
             </h3>
@@ -506,22 +510,34 @@ export function PublicShowcaseClient({
         )}
       </main>
 
-      {/* Bramble Slide-Over Inspection Drawer Modal */}
+      {/* Product Inspection Modal */}
       {activeModalProduct && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full sm:max-w-lg glass-solid rounded-t-[28px] sm:rounded-[28px] p-6 shadow-2xl space-y-5 animate-in slide-in-from-bottom duration-300">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="showcase-modal-title"
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setActiveModalProduct(null);
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveModalProduct(null);
+          }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
+        >
+          <div className="w-full sm:max-w-lg glass-solid rounded-t-2xl sm:rounded-2xl p-6 shadow-2xl space-y-5 animate-in slide-in-from-bottom duration-300">
             {/* Modal Header */}
             <div className="flex items-start justify-between pb-2 border-b border-[var(--rule)]">
               <div>
                 <span className="text-[11px] font-mono text-[var(--ink-3)]">
                   {activeModalProduct.sku || `SWT-${activeModalProduct.id.slice(0, 4).toUpperCase()}`} · {activeModalProduct.categoryName}
                 </span>
-                <h2 className="text-xl font-bold text-[var(--ink)] mt-0.5">
+                <h2 id="showcase-modal-title" className="text-xl font-bold text-[var(--ink)] mt-0.5">
                   {activeModalProduct.name}
                 </h2>
               </div>
               <button
                 type="button"
+                aria-label={isBn ? "বন্ধ করুন" : "Close"}
                 onClick={() => setActiveModalProduct(null)}
                 className="p-1.5 rounded-full hover:bg-[var(--hover)] text-[var(--ink-3)] hover:text-[var(--ink)]"
               >
@@ -551,24 +567,26 @@ export function PublicShowcaseClient({
               </div>
             </div>
 
-            {/* Stat Strip Mini */}
-            <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-[var(--well)] border border-[var(--rule)] text-center text-xs">
+            {/* Product Quick Facts */}
+            <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-[var(--well)] border border-[var(--rule)] text-center text-xs">
               <div>
-                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "৩০ দিনে বিক্রি" : "Sold 30d"}</span>
-                <b className="text-sm font-bold text-[var(--ink)] tabular-nums">{isBn ? toBnDigits(38) : 38}</b>
+                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "ক্যাটেগরি" : "Category"}</span>
+                <b className="text-sm font-bold text-[var(--ink)]">{activeModalProduct.categoryName}</b>
               </div>
               <div>
-                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "জনপ্রিয়তা" : "Popularity"}</span>
-                <b className="text-sm font-bold text-emerald-600 dark:text-emerald-400">★ ৯৮%</b>
+                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "একক" : "Unit"}</span>
+                <b className="text-sm font-bold text-[var(--ink)]">{activeModalProduct.unit}</b>
               </div>
               <div>
-                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "ব্যাচ প্রস্তুতি" : "Batch"}</span>
-                <b className="text-sm font-bold text-[var(--accent)]">{isBn ? "আজকের তাজা" : "Today"}</b>
+                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "অবস্থা" : "Status"}</span>
+                <b className="text-sm font-bold text-[var(--accent)]">
+                  {activeModalProduct.stockQty > 0 ? (isBn ? "তাজা মজুদ" : "Available") : (isBn ? "স্টক শেষ" : "Sold out")}
+                </b>
               </div>
             </div>
 
             {/* Stock Breakdown Section */}
-            <div className="flex items-center gap-4 p-3 rounded-2xl bg-[var(--well)] border border-[var(--rule)]">
+            <div className="flex items-center gap-4 p-3 rounded-xl bg-[var(--well)] border border-[var(--rule)]">
               <BrambleStockTube
                 stock={activeModalProduct.stockQty}
                 reorderLevel={activeModalProduct.reorderLevel ?? 5}
@@ -589,12 +607,6 @@ export function PublicShowcaseClient({
                     {isBn ? `${toBnDigits(activeModalProduct.reorderLevel ?? 5)} ${activeModalProduct.unit}` : `${activeModalProduct.reorderLevel ?? 5} ${activeModalProduct.unit}`}
                   </b>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[var(--ink-3)]">{isBn ? "আনুমানিক চলবে" : "Lasts about"}</span>
-                  <b className="font-semibold text-[var(--accent)]">
-                    {isBn ? `৩-৪ দিন` : "3-4 days"}
-                  </b>
-                </div>
               </div>
             </div>
 
@@ -604,7 +616,7 @@ export function PublicShowcaseClient({
                 href={buildWhatsAppLink(activeModalProduct.name, activeModalProduct.sellingPrice)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 px-4 rounded-xl bg-gradient-to-r from-[#5b48f0] to-[#0a93c4] hover:opacity-95 text-white text-xs font-bold text-center flex items-center justify-center gap-1.5 shadow-md"
+                className="py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{isBn ? "হোয়াটসঅ্যাপে অর্ডার" : "WhatsApp"}</span>
@@ -625,7 +637,7 @@ export function PublicShowcaseClient({
       <footer className="mt-16 border-t border-[var(--rule)] py-8 text-center text-xs text-[var(--ink-3)] relative z-10">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#5b48f0] to-[#0a93c4] flex items-center justify-center text-white font-bold text-xs">
+            <div className="w-6 h-6 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-xs">
               মি
             </div>
             <span className="font-semibold text-[var(--ink)]">{shopInfo.name}</span>

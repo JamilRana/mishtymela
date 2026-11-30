@@ -173,12 +173,10 @@ export function UserProfileView({ user }: { user: ProfileUserData }) {
   return (
     <div className="space-y-6 max-w-5xl">
       {/* Header Profile Summary Banner */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-rose-100/40 via-purple-50/20 to-transparent rounded-full blur-2xl pointer-events-none -mr-20 -mt-20" />
-
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-rose-600 to-rose-400 text-white flex items-center justify-center font-extrabold text-2xl shadow-md shadow-rose-200 ring-4 ring-rose-50 shrink-0">
+            <div className="w-16 h-16 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center font-extrabold text-2xl shrink-0">
               {name.charAt(0).toUpperCase()}
             </div>
             <div>

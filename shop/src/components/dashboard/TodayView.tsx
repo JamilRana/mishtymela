@@ -66,7 +66,7 @@ export const TodayView: React.FC<{ data: Data }> = ({ data }) => {
         <div>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
               {bn ? "লাইভ কাউন্টার" : "Live Terminal"}
             </span>
             <span className="text-xs text-slate-500 font-mono" suppressHydrationWarning>
@@ -103,7 +103,7 @@ export const TodayView: React.FC<{ data: Data }> = ({ data }) => {
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                {bn ? "আজকের মোট বিক্রয় • REVENUE" : "TODAY'S REVENUE"}
+                {bn ? "আজকের মোট বিক্রয়" : "TODAY'S REVENUE"}
               </span>
               <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">
                 {data.orders === 0

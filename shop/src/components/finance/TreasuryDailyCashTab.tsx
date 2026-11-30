@@ -151,8 +151,8 @@ export const TreasuryDailyCashTab: React.FC<TreasuryDailyCashTabProps> = ({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span
-                className={`w-2.5 h-2.5 rounded-full animate-pulse ${
-                  currentSession ? "bg-emerald-500" : "bg-amber-500"
+                className={`w-2.5 h-2.5 rounded-full ${
+                  currentSession ? "bg-emerald-600" : "bg-amber-600"
                 }`}
               />
               <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
