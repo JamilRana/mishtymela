@@ -184,6 +184,7 @@ model ContactLedger {
   debit          Decimal  @default(0) @db.Decimal(14, 2)
   credit         Decimal  @default(0) @db.Decimal(14, 2)
   balanceAfter   Decimal  @db.Decimal(14, 2)
+  idempotencyKey String?  @unique
   createdById    String?
 
   contact Contact @relation(fields: [contactId], references: [id])
@@ -403,6 +404,7 @@ model Order {
   status          OrderStatus @default(PENDING)
   notes           String?
   convertedSaleId String?
+  idempotencyKey  String?     @unique
   createdById     String?
   createdAt       DateTime    @default(now())
 
@@ -570,6 +572,7 @@ model Transaction {
   transferId     String?
   description    String?
   occurredAt     DateTime  @default(now())
+  idempotencyKey String?   @unique
   createdById    String?
   voidedAt       DateTime?
   createdAt      DateTime  @default(now())
@@ -602,6 +605,7 @@ model DaySession {
   approvedById   String?
   approvedBy     User?               @relation("SessionApprovedBy", fields: [approvedById], references: [id])
   note           String?
+  idempotencyKey String?             @unique
   closings       DayAccountClosing[]
   organization   Organization        @relation(fields: [organizationId], references: [id])
 

@@ -36,6 +36,16 @@ coverage/
 **/*.tsbuildinfo
 next-env.d.ts
 
+# Expo / Mobile
+.expo/
+**/.expo/
+mobile/android/
+mobile/ios/
+*.jks
+*.keystore
+*.apk
+*.aab
+
 # Misc & OS
 .DS_Store
 Thumbs.db

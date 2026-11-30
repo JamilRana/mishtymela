@@ -22,12 +22,18 @@ export interface SessionPayload {
 /**
  * Sign a session payload into a JWT.
  */
-export async function signToken(payload: SessionPayload): Promise<string> {
+export async function signToken(payload: SessionPayload, expiresIn: string = "12h"): Promise<string> {
   return await new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime("12h")
+    .setExpirationTime(expiresIn)
     .sign(JWT_SECRET);
+}
+
+export async function signMobileToken(payload: SessionPayload): Promise<{ token: string; expiresAt: string }> {
+  const token = await signToken(payload, "7d");
+  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+  return { token, expiresAt };
 }
 
 /**
