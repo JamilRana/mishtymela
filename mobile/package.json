@@ -6,11 +6,13 @@
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "ios": "expo run:ios"
   },
   "dependencies": {
     "@react-native-community/netinfo": "11.4.1",
     "expo": "~53.0.0",
+    "expo-asset": "~11.1.7",
     "expo-background-fetch": "~13.1.6",
     "expo-secure-store": "~14.2.3",
     "expo-sqlite": "~15.2.9",
