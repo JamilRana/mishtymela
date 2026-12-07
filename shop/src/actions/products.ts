@@ -10,6 +10,8 @@ export async function getProducts(options?: { sellableOnly?: boolean }) {
   const session = await requireAuth();
   const orgId = session.organizationId;
 
+  const canSeeCost = ["OWNER", "ADMIN", "MANAGER"].includes(session.role);
+
   const where: any = { organizationId: orgId };
   if (options?.sellableOnly) {
     where.isSellable = true;
@@ -31,7 +33,7 @@ export async function getProducts(options?: { sellableOnly?: boolean }) {
     unit: p.unit,
     sellingPrice: Number(p.sellingPrice),
     wholesalePrice: p.wholesalePrice ? Number(p.wholesalePrice) : null,
-    avgCost: Number(p.avgCost),
+    avgCost: canSeeCost ? Number(p.avgCost) : 0,
     stockQty: Number(p.stockQty),
     reorderLevel: Number(p.reorderLevel),
     expiryDays: p.expiryDays ?? null,

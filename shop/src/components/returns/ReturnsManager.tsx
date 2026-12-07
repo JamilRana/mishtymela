@@ -121,29 +121,29 @@ export function ReturnsManager({
     <div className="space-y-6">
       {/* Metric Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">মোট বিক্রয় ফেরত</span>
-            <RotateCcw className="w-4 h-4 text-rose-600" />
+            <RotateCcw className="w-4 h-4 text-[var(--red)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-rose-600">
+          <div className="text-xl font-bold font-mono text-[var(--red)]">
             <MoneyText amount={metrics.totalSalesRefunded} />
           </div>
-          <span className="text-[10px] text-muted-foreground">গ্রাহকদের রিফান্ডকৃত অর্থ</span>
+          <span className="text-xs text-muted-foreground">গ্রাহকদের রিফান্ডকৃত অর্থ</span>
         </div>
 
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">বিক্রয় ফেরত চালান</span>
-            <FileText className="w-4 h-4 text-amber-600" />
+            <FileText className="w-4 h-4 text-[var(--amber)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-amber-600">
+          <div className="text-xl font-bold font-mono text-[var(--amber)]">
             {metrics.salesReturnCount} টি
           </div>
-          <span className="text-[10px] text-muted-foreground">মোট ফেরত রশিদ</span>
+          <span className="text-xs text-muted-foreground">মোট ফেরত রশিদ</span>
         </div>
 
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">ক্রয় ফেরত (ডেবিট নোট)</span>
             <ArrowLeftRight className="w-4 h-4 text-indigo-600" />
@@ -151,10 +151,10 @@ export function ReturnsManager({
           <div className="text-xl font-bold font-mono text-indigo-600">
             <MoneyText amount={metrics.totalPurchaseCredited} />
           </div>
-          <span className="text-[10px] text-muted-foreground">সাপ্লাইয়ার সমন্বয়</span>
+          <span className="text-xs text-muted-foreground">সাপ্লাইয়ার সমন্বয়</span>
         </div>
 
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">ক্রয় ফেরত চালান</span>
             <FileText className="w-4 h-4 text-primary" />
@@ -162,7 +162,7 @@ export function ReturnsManager({
           <div className="text-xl font-bold font-mono text-primary">
             {metrics.purchaseReturnCount} টি
           </div>
-          <span className="text-[10px] text-muted-foreground">বিল সমন্বয় এন্ট্রি</span>
+          <span className="text-xs text-muted-foreground">বিল সমন্বয় এন্ট্রি</span>
         </div>
       </div>
 
@@ -174,7 +174,7 @@ export function ReturnsManager({
             onClick={() => handleTabChange("SALES")}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               activeTab === "SALES"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-primary text-primary-foreground"
                 : "bg-muted/50 hover:bg-muted text-muted-foreground"
             }`}
           >
@@ -184,7 +184,7 @@ export function ReturnsManager({
             onClick={() => handleTabChange("PURCHASE")}
             className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors ${
               activeTab === "PURCHASE"
-                ? "bg-primary text-primary-foreground shadow-sm"
+                ? "bg-primary text-primary-foreground"
                 : "bg-muted/50 hover:bg-muted text-muted-foreground"
             }`}
           >
@@ -208,7 +208,7 @@ export function ReturnsManager({
           {activeTab === "SALES" ? (
             <button
               onClick={() => setIsSalesModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-rose-600 text-white rounded-lg hover:bg-rose-700 font-medium shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-rose-600 text-white rounded-lg hover:bg-rose-700 font-medium whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               নতুন বিক্রয় ফেরত
@@ -216,7 +216,7 @@ export function ReturnsManager({
           ) : (
             <button
               onClick={() => setIsPurchaseModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               নতুন ক্রয় ফেরত
@@ -226,7 +226,7 @@ export function ReturnsManager({
       </div>
 
       {/* Main Table */}
-      <div className="border rounded-xl bg-card overflow-hidden shadow-sm">
+      <div className="border rounded-[var(--r-sm)] bg-card overflow-hidden">
         {activeTab === "SALES" ? (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
@@ -256,7 +256,7 @@ export function ReturnsManager({
                         <span className="font-mono font-bold text-foreground block">
                           {sr.returnNo}
                         </span>
-                        <span className="text-[10px] text-muted-foreground font-mono">
+                        <span className="text-xs text-muted-foreground font-mono">
                           <DateTimeText date={sr.createdAt} showTime={false} />
                         </span>
                       </td>
@@ -277,21 +277,21 @@ export function ReturnsManager({
                         <span className="line-clamp-1 font-medium text-foreground">
                           {sr.items.map((i) => `${i.productName} (${i.quantity} ${i.unit})`).join(", ")}
                         </span>
-                        <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-0.5">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                           <span>{sr.items.length} টি পণ্য</span>
                           <span>•</span>
-                          <span className={sr.items.every((i) => i.restocked) ? "text-emerald-600" : "text-amber-600"}>
+                          <span className={sr.items.every((i) => i.restocked) ? "text-[var(--green)]" : "text-[var(--amber)]"}>
                             {sr.items.every((i) => i.restocked) ? "স্টকে গৃহীত" : "আংশিক বিনষ্ট"}
                           </span>
                         </div>
                       </td>
 
-                      <td className="py-3 px-3 text-right font-mono font-bold text-rose-600">
+                      <td className="py-3 px-3 text-right font-mono font-bold text-[var(--red)]">
                         <MoneyText amount={sr.refundAmount} />
                       </td>
 
                       <td className="py-3 px-3 text-center">
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                        <span className="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-[var(--green)] dark:text-emerald-400 border border-emerald-500/30">
                           সম্পন্ন
                         </span>
                       </td>
@@ -339,7 +339,7 @@ export function ReturnsManager({
                         <span className="font-mono font-bold text-foreground block">
                           {pr.returnNo}
                         </span>
-                        <span className="text-[10px] text-muted-foreground font-mono">
+                        <span className="text-xs text-muted-foreground font-mono">
                           <DateTimeText date={pr.createdAt} showTime={false} />
                         </span>
                       </td>
@@ -354,7 +354,7 @@ export function ReturnsManager({
                         <span className="font-semibold text-foreground block">
                           {pr.supplierName}
                         </span>
-                        <span className="text-[10px] text-muted-foreground font-mono">
+                        <span className="text-xs text-muted-foreground font-mono">
                           {pr.supplierPhone}
                         </span>
                       </td>
@@ -368,7 +368,7 @@ export function ReturnsManager({
                       </td>
 
                       <td className="py-3 px-3 text-center">
-                        <span className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                        <span className="inline-block px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/10 text-[var(--green)] dark:text-emerald-400 border border-emerald-500/30">
                           সম্পন্ন
                         </span>
                       </td>

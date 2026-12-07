@@ -75,13 +75,13 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs">
-      <div className="flex items-center justify-between pb-3.5 border-b border-slate-200 mb-4">
+    <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-lg p-5">
+      <div className="flex items-center justify-between pb-3.5 border-b border-[var(--rule)] mb-4">
         <div className="flex items-center gap-2">
-          <Building2 className="w-5 h-5 text-blue-600" />
+          <Building2 className="w-5 h-5 text-[var(--accent)]" />
           <div>
-            <h2 className="text-sm font-bold text-slate-900">{t("shopProfileTitle")}</h2>
-            <p className="text-xs text-slate-500">{t("shopProfileSubtitle")}</p>
+            <h2 className="text-sm font-bold text-[var(--ink)]">{t("shopProfileTitle")}</h2>
+            <p className="text-xs text-[var(--ink-3)]">{t("shopProfileSubtitle")}</p>
           </div>
         </div>
       </div>
@@ -90,14 +90,14 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
         <div
           className={`mb-4 p-3 rounded-md text-xs flex items-center gap-2 animate-in fade-in ${
             statusMessage.type === "success"
-              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-              : "bg-rose-50 text-rose-800 border border-rose-200"
+              ? "bg-[var(--green-soft)] text-emerald-800 border border-[var(--green-soft)]"
+              : "bg-[var(--red-soft)] text-rose-800 border border-[var(--red-soft)]"
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--green)]" />
           ) : (
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+            <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
           )}
           <span>{statusMessage.text}</span>
         </div>
@@ -106,8 +106,8 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
       <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
         {/* Shop Name */}
         <div>
-          <label className="text-slate-600 font-semibold block mb-1">
-            {t("shopNameLabel")} <span className="text-rose-500">*</span>
+          <label className="text-[var(--ink-2)] font-semibold block mb-1">
+            {t("shopNameLabel")} <span className="text-[var(--red)]">*</span>
           </label>
           <input
             type="text"
@@ -115,15 +115,15 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder={language === "bn" ? "যেমন: মিষ্টি মেলা" : "e.g. Mishty Mela"}
-            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-3 py-2 bg-[var(--sheet)] border border-[var(--rule-strong)] rounded-md text-[var(--ink)] font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           />
         </div>
 
         {/* Contact Phone & Email */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-slate-600 font-medium block mb-1 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-slate-400" />
+            <label className="text-[var(--ink-2)] font-medium block mb-1 flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[var(--ink-3)]" />
               <span>{t("phoneLabel")}</span>
             </label>
             <input
@@ -131,13 +131,13 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               placeholder={language === "bn" ? "যেমন: ০১৭১১-২৩৪৫৬৭" : "e.g. 01711-234567"}
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 tabular-nums"
+              className="w-full px-3 py-2 bg-[var(--sheet)] border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] tabular-nums"
             />
           </div>
 
           <div>
-            <label className="text-slate-600 font-medium block mb-1 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-slate-400" />
+            <label className="text-[var(--ink-2)] font-medium block mb-1 flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[var(--ink-3)]" />
               <span>{t("emailLabel")}</span>
             </label>
             <input
@@ -145,15 +145,15 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="e.g. info@mouchaksweets.com"
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 bg-[var(--sheet)] border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
             />
           </div>
         </div>
 
         {/* Full Address */}
         <div>
-          <label className="text-slate-600 font-medium block mb-1 flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-slate-400" />
+          <label className="text-[var(--ink-2)] font-medium block mb-1 flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[var(--ink-3)]" />
             <span>{t("addressLabel")}</span>
           </label>
           <textarea
@@ -161,15 +161,15 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
             value={formData.address}
             onChange={(e) => setFormData({ ...formData, address: e.target.value })}
             placeholder={language === "bn" ? "যেমন: ১২/এ সাতমসজিদ রোড, ধানমন্ডি, ঢাকা-১২০৯" : "e.g. 12/A Satmasjid Road, Dhanmondi, Dhaka-1209"}
-            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+            className="w-full px-3 py-2 bg-[var(--sheet)] border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] resize-none"
           />
         </div>
 
         {/* VAT / BIN & Currency */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="text-slate-600 font-medium block mb-1 flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-slate-400" />
+            <label className="text-[var(--ink-2)] font-medium block mb-1 flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[var(--ink-3)]" />
               <span>{t("vatLabel")}</span>
             </label>
             <input
@@ -177,27 +177,27 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
               value={formData.vatNumber}
               onChange={(e) => setFormData({ ...formData, vatNumber: e.target.value })}
               placeholder="e.g. BIN-002938471-0101"
-              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-xs"
+              className="w-full px-3 py-2 bg-[var(--sheet)] border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono text-xs"
             />
           </div>
 
           <div>
-            <label className="text-slate-600 font-medium block mb-1">
+            <label className="text-[var(--ink-2)] font-medium block mb-1">
               {language === "bn" ? "মুদ্রা ও টাইমজোন" : "Currency & Timezone"}
             </label>
             <input
               disabled
               type="text"
               value="BDT (৳) • Asia/Dhaka (বাংলাদেশ মান সময়)"
-              className="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-md text-slate-600 cursor-not-allowed font-medium"
+              className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded-md text-[var(--ink-2)] cursor-not-allowed font-medium"
             />
           </div>
         </div>
 
         {/* Receipt Thermal Footer */}
         <div>
-          <label className="text-slate-600 font-medium block mb-1 flex items-center gap-1.5">
-            <ReceiptText className="w-3.5 h-3.5 text-slate-400" />
+          <label className="text-[var(--ink-2)] font-medium block mb-1 flex items-center gap-1.5">
+            <ReceiptText className="w-3.5 h-3.5 text-[var(--ink-3)]" />
             <span>{t("receiptFooterLabel")}</span>
           </label>
           <input
@@ -205,7 +205,7 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
             value={formData.receiptFooter}
             onChange={(e) => setFormData({ ...formData, receiptFooter: e.target.value })}
             placeholder={language === "bn" ? "যেমন: স্বাদে ও ঐতিহ্যে অনন্য • সাথে থাকার জন্য ধন্যবাদ!" : "e.g. Thank you for sharing the sweetness with us!"}
-            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-xs"
+            className="w-full px-3 py-2 bg-[var(--sheet)] border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] text-xs"
           />
         </div>
 
@@ -213,7 +213,7 @@ export const ShopProfileSection: React.FC<{ organization: OrganizationData }> = 
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white rounded-md text-xs font-bold shadow-xs transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white rounded-md text-xs font-bold transition-colors"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{isSaving ? t("saving") : t("save")}</span>

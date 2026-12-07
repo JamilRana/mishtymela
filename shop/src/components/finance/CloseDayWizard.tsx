@@ -197,32 +197,32 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && !submitting && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-2xl p-6 z-50 border border-slate-100 animate-in zoom-in-95">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[var(--sheet)] rounded-[var(--r-sm)] shadow-2xl p-6 z-50 border border-[var(--rule)] animate-in zoom-in-95">
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-rose-50 text-rose-700 rounded-lg">
+              <div className="p-2 bg-[var(--red-soft)] text-[var(--red)] rounded-lg">
                 <Sunset className="w-5 h-5" />
               </div>
               <div>
-                <Dialog.Title className="text-base font-bold text-slate-900">
+                <Dialog.Title className="text-base font-bold text-[var(--ink)]">
                   {isBn ? "দিনের হিসাব সমাপ্ত ও ক্লোজিং (Close Day)" : "Daily Closing & Reconciliation"}
                 </Dialog.Title>
-                <span className="text-xs text-slate-600 block">
+                <span className="text-xs text-[var(--ink-2)] block">
                   {isBn ? "ধাপ" : "Step"} {step} / 5
                 </span>
               </div>
             </div>
             {step !== 5 && (
-              <Dialog.Close className="text-slate-400 hover:text-slate-600 p-1 rounded-md">
+              <Dialog.Close className="text-[var(--ink-3)] hover:text-[var(--ink-2)] p-1 rounded-md">
                 <X className="w-5 h-5" />
               </Dialog.Close>
             )}
           </div>
 
           {error && (
-            <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-start gap-2 text-rose-700 text-xs">
+            <div className="mt-4 p-3 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded-lg flex items-start gap-2 text-[var(--red)] text-xs">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -231,15 +231,15 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
           {/* STEP 1: Expected Balances & Cashier Summary */}
           {step === 1 && (
             <div className="mt-4 space-y-4">
-              <div className="text-xs text-slate-600">
+              <div className="text-xs text-[var(--ink-2)]">
                 {isBn
                   ? "আজকের দিনের প্রারম্ভিক হিসাব, বিক্রয়, ব্যয় ও ট্রান্সফারের ভিত্তিতে সিস্টেমের হিসাবকৃত প্রত্যাশিত ব্যালেন্স:"
                   : "Expected balances based on today's opening float, sales, expenses, and account transfers:"}
               </div>
 
-              <div className="border border-slate-200 rounded-lg overflow-x-auto">
+              <div className="border border-[var(--rule)] rounded-lg overflow-x-auto">
                 <table className="w-full min-w-[500px] text-xs text-left">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+                  <thead className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] font-semibold">
                     <tr>
                       <th className="p-2.5">{isBn ? "অ্যাকাউন্ট" : "Account"}</th>
                       <th className="p-2.5 text-right">{isBn ? "প্রারম্ভিক" : "Opening"}</th>
@@ -248,22 +248,22 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                       <th className="p-2.5 text-right">{isBn ? "প্রত্যাশিত স্থিতি" : "Expected"}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[var(--rule)]">
                     {prepData.accounts.map((a) => (
-                      <tr key={a.accountId} className="hover:bg-slate-50">
-                        <td className="p-2.5 font-bold text-slate-800">
-                          {a.accountName} <span className="text-xs text-slate-500 font-normal">({a.accountType})</span>
+                      <tr key={a.accountId} className="hover:bg-[var(--well)]">
+                        <td className="p-2.5 font-bold text-[var(--ink)]">
+                          {a.accountName} <span className="text-xs text-[var(--ink-3)] font-normal">({a.accountType})</span>
                         </td>
-                        <td className="p-2.5 text-right tabular-nums text-slate-600">
+                        <td className="p-2.5 text-right tabular-nums text-[var(--ink-2)]">
                           ৳{isBn ? toBnDigits(a.openingBalance.toFixed(2)) : a.openingBalance.toFixed(2)}
                         </td>
-                        <td className="p-2.5 text-right tabular-nums text-emerald-600 font-semibold">
+                        <td className="p-2.5 text-right tabular-nums text-[var(--green)] font-semibold">
                           +৳{isBn ? toBnDigits((a.salesIn + a.otherIn).toFixed(2)) : (a.salesIn + a.otherIn).toFixed(2)}
                         </td>
-                        <td className="p-2.5 text-right tabular-nums text-rose-600 font-semibold">
+                        <td className="p-2.5 text-right tabular-nums text-[var(--red)] font-semibold">
                           -৳{isBn ? toBnDigits((a.expensesOut + a.purchasesOut).toFixed(2)) : (a.expensesOut + a.purchasesOut).toFixed(2)}
                         </td>
-                        <td className="p-2.5 text-right tabular-nums font-black text-slate-900">
+                        <td className="p-2.5 text-right tabular-nums font-bold text-[var(--ink)]">
                           ৳{isBn ? toBnDigits(a.expectedBalance.toFixed(2)) : a.expectedBalance.toFixed(2)}
                         </td>
                       </tr>
@@ -274,19 +274,19 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
 
               {/* Cashier breakdown */}
               {prepData.cashierSummary.length > 0 && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2">
-                  <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <UserCheck className="w-4 h-4 text-slate-600" />
+                <div className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-lg space-y-2">
+                  <span className="text-xs font-bold text-[var(--ink)] flex items-center gap-1.5">
+                    <UserCheck className="w-4 h-4 text-[var(--ink-2)]" />
                     {isBn ? "আজকের ক্যাশিয়ার ও কর্মীদের বিক্রয় অবদান:" : "Sales contribution by cashier/user today:"}
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {prepData.cashierSummary.map((c) => (
-                      <div key={c.userId} className="p-2 bg-white rounded border border-slate-200 flex justify-between items-center">
+                      <div key={c.userId} className="p-2 bg-[var(--sheet)] rounded border border-[var(--rule)] flex justify-between items-center">
                         <div>
-                          <span className="font-bold text-slate-800 block">{c.userName}</span>
-                          <span className="text-[10px] text-slate-600">{c.userRole} • {c.orderCount} orders</span>
+                          <span className="font-bold text-[var(--ink)] block">{c.userName}</span>
+                          <span className="text-xs text-[var(--ink-2)]">{c.userRole} • {c.orderCount} orders</span>
                         </div>
-                        <span className="font-black text-slate-900 tabular-nums">
+                        <span className="font-bold text-[var(--ink)] tabular-nums">
                           ৳{isBn ? toBnDigits(c.totalSales.toFixed(2)) : c.totalSales.toFixed(2)}
                         </span>
                       </div>
@@ -312,7 +312,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
           {step === 2 && (
             <div className="mt-4 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-600 font-medium">
+                <span className="text-xs text-[var(--ink-2)] font-medium">
                   {isBn ? "ক্যাশ ড্রয়ারের প্রকৃত টাকা গণনা করুন:" : "Count actual physical cash in the drawer:"}
                 </span>
                 <button
@@ -326,11 +326,11 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
               </div>
 
               {cashAcc && (
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-700">
+                <div className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-lg flex items-center justify-between">
+                  <span className="text-xs font-bold text-[var(--ink-2)]">
                     {isBn ? "প্রত্যাশিত ক্যাশ ড্রয়ার ব্যালেন্স:" : "Expected Drawer Balance:"}
                   </span>
-                  <span className="text-sm font-black text-slate-900 tabular-nums">
+                  <span className="text-sm font-bold text-[var(--ink)] tabular-nums">
                     ৳{isBn ? toBnDigits(cashAcc.expectedBalance.toFixed(2)) : cashAcc.expectedBalance.toFixed(2)}
                   </span>
                 </div>
@@ -343,8 +343,8 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                   </span>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
                     {DENOMINATIONS.map((d) => (
-                      <div key={d} className="flex items-center gap-1.5 bg-white p-1.5 rounded border border-indigo-100">
-                        <span className="w-12 font-bold text-slate-700 tabular-nums">৳{d} ×</span>
+                      <div key={d} className="flex items-center gap-1.5 bg-[var(--sheet)] p-1.5 rounded border border-indigo-100">
+                        <span className="w-12 font-bold text-[var(--ink-2)] tabular-nums">৳{d} ×</span>
                         <input
                           type="number"
                           min={0}
@@ -354,7 +354,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                             const val = e.target.value;
                             setDenoms((prev) => ({ ...prev, [d]: val }));
                           }}
-                          className="w-full h-7 px-1.5 text-center font-bold text-slate-900 border border-slate-200 rounded"
+                          className="w-full h-7 px-1.5 text-center font-bold text-[var(--ink)] border border-[var(--rule)] rounded"
                         />
                       </div>
                     ))}
@@ -377,7 +377,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
 
               {cashAcc && (
                 <div>
-                  <label className="text-xs font-bold text-slate-700 block mb-1">
+                  <label className="text-xs font-bold text-[var(--ink-2)] block mb-1">
                     {isBn ? "গণনাকৃত প্রকৃত ক্যাশ (৳)" : "Counted Physical Cash (৳)"}
                   </label>
                   <input
@@ -391,7 +391,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                       const val = e.target.value;
                       setCountedMap((prev) => ({ ...prev, [cashAcc.accountId]: val }));
                     }}
-                    className="w-full h-11 px-3 bg-white border border-slate-200 rounded-lg text-lg font-black text-slate-900"
+                    className="w-full h-11 px-3 bg-[var(--sheet)] border border-[var(--rule)] rounded-lg text-lg font-bold text-[var(--ink)]"
                   />
                 </div>
               )}
@@ -400,7 +400,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="h-9 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 flex items-center gap-1"
+                  className="h-9 px-3 rounded-lg border border-[var(--rule)] text-xs font-semibold text-[var(--ink-2)] flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>{isBn ? "পূর্ববর্তী" : "Back"}</span>
@@ -420,7 +420,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
           {/* STEP 3: Bank & Mobile Wallet App Count */}
           {step === 3 && (
             <div className="mt-4 space-y-4">
-              <span className="text-xs text-slate-600 font-medium block">
+              <span className="text-xs text-[var(--ink-2)] font-medium block">
                 {isBn
                   ? "ব্যাংক ও বিকাশ/নগদ অ্যাপ থেকে বর্তমান সমাপনী ব্যালেন্স নিশ্চিত করুন:"
                   : "Verify statement / app balances for Bank and Mobile Wallets:"}
@@ -430,18 +430,18 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                 {prepData.accounts
                   .filter((a) => a.accountType !== "CASH")
                   .map((a) => (
-                    <div key={a.accountId} className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div key={a.accountId} className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <span className="font-bold text-slate-900 block text-xs">
-                          {a.accountName} <span className="text-[10px] text-slate-600">({a.accountType})</span>
+                        <span className="font-bold text-[var(--ink)] block text-xs">
+                          {a.accountName} <span className="text-xs text-[var(--ink-2)]">({a.accountType})</span>
                         </span>
-                        <span className="text-[11px] text-slate-600">
+                        <span className="text-xs text-[var(--ink-2)]">
                           {isBn ? "প্রত্যাশিত:" : "Expected:"} ৳
                           {isBn ? toBnDigits(a.expectedBalance.toFixed(2)) : a.expectedBalance.toFixed(2)}
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-slate-600">{isBn ? "গণনা:" : "Counted:"}</span>
+                        <span className="text-xs font-semibold text-[var(--ink-2)]">{isBn ? "গণনা:" : "Counted:"}</span>
                         <input
                           type="number"
                           min={0}
@@ -452,7 +452,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                             const val = e.target.value;
                             setCountedMap((prev) => ({ ...prev, [a.accountId]: val }));
                           }}
-                          className="w-36 h-9 px-2 bg-white border border-slate-200 rounded font-bold text-slate-900 text-sm text-right"
+                          className="w-36 h-9 px-2 bg-[var(--sheet)] border border-[var(--rule)] rounded font-bold text-[var(--ink)] text-sm text-right"
                         />
                       </div>
                     </div>
@@ -463,7 +463,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="h-9 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 flex items-center gap-1"
+                  className="h-9 px-3 rounded-lg border border-[var(--rule)] text-xs font-semibold text-[var(--ink-2)] flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>{isBn ? "পূর্ববর্তী" : "Back"}</span>
@@ -483,13 +483,13 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
           {/* STEP 4: Variances Review & Authorization */}
           {step === 4 && (
             <div className="mt-4 space-y-4">
-              <span className="text-xs text-slate-600 font-medium block">
+              <span className="text-xs text-[var(--ink-2)] font-medium block">
                 {isBn ? "হিসাব মেলানো ও পার্থক্য সারসংক্ষেপ:" : "Reconciliation & Variance Summary:"}
               </span>
 
-              <div className="border border-slate-200 rounded-lg overflow-x-auto text-xs">
+              <div className="border border-[var(--rule)] rounded-lg overflow-x-auto text-xs">
                 <table className="w-full min-w-[420px] text-left">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+                  <thead className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] font-semibold">
                     <tr>
                       <th className="p-2.5">{isBn ? "অ্যাকাউন্ট" : "Account"}</th>
                       <th className="p-2.5 text-right">{isBn ? "প্রত্যাশিত" : "Expected"}</th>
@@ -497,23 +497,23 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                       <th className="p-2.5 text-right">{isBn ? "পার্থক্য" : "Variance"}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[var(--rule)]">
                     {variances.map((v) => (
-                      <tr key={v.accountId} className="hover:bg-slate-50">
-                        <td className="p-2.5 font-bold text-slate-800">{v.accountName}</td>
-                        <td className="p-2.5 text-right tabular-nums text-slate-600">
+                      <tr key={v.accountId} className="hover:bg-[var(--well)]">
+                        <td className="p-2.5 font-bold text-[var(--ink)]">{v.accountName}</td>
+                        <td className="p-2.5 text-right tabular-nums text-[var(--ink-2)]">
                           ৳{isBn ? toBnDigits(v.expectedBalance.toFixed(2)) : v.expectedBalance.toFixed(2)}
                         </td>
-                        <td className="p-2.5 text-right tabular-nums font-bold text-slate-900">
+                        <td className="p-2.5 text-right tabular-nums font-bold text-[var(--ink)]">
                           ৳{isBn ? toBnDigits(v.counted.toFixed(2)) : v.counted.toFixed(2)}
                         </td>
                         <td
-                          className={`p-2.5 text-right tabular-nums font-black ${
+                          className={`p-2.5 text-right tabular-nums font-bold ${
                             v.variance === 0
-                              ? "text-emerald-600"
+                              ? "text-[var(--green)]"
                               : v.variance > 0
-                              ? "text-blue-600"
-                              : "text-rose-600"
+                              ? "text-[var(--accent)]"
+                              : "text-[var(--red)]"
                           }`}
                         >
                           {v.variance > 0 ? "+" : ""}৳
@@ -526,9 +526,9 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
               </div>
 
               {hasAnyVariance ? (
-                <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg space-y-3">
+                <div className="p-4 bg-[var(--amber-soft)] border border-[var(--amber-soft)] rounded-lg space-y-3">
                   <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
-                    <AlertCircle className="w-4 h-4 shrink-0 text-amber-700" />
+                    <AlertCircle className="w-4 h-4 shrink-0 text-[var(--amber)]" />
                     <span>
                       {isBn
                         ? "পার্থক্য পাওয়া গেছে! প্রতিটি পার্থক্যের কারণ এবং ওনার/অ্যাডমিন পাসওয়ার্ড দিয়ে অনুমোদন দিন:"
@@ -540,7 +540,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                     .filter((v) => v.hasVariance)
                     .map((v) => (
                       <div key={v.accountId} className="space-y-1">
-                        <label className="text-xs font-bold text-slate-800 block">
+                        <label className="text-xs font-bold text-[var(--ink)] block">
                           {v.accountName} {isBn ? "পার্থক্য কারণ" : "Variance Reason"} ({v.variance > 0 ? "+" : ""}৳{v.variance}):
                         </label>
                         <input
@@ -552,14 +552,14 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                             const val = e.target.value;
                             setReasons((prev) => ({ ...prev, [v.accountId]: val }));
                           }}
-                          className="w-full h-8 px-2.5 bg-white border border-amber-300 rounded text-xs text-slate-900"
+                          className="w-full h-8 px-2.5 bg-[var(--sheet)] border border-amber-300 rounded text-xs text-[var(--ink)]"
                         />
                       </div>
                     ))}
 
-                  <div className="pt-2 border-t border-amber-200 space-y-1">
+                  <div className="pt-2 border-t border-[var(--amber-soft)] space-y-1">
                     <label className="text-xs font-bold text-amber-950 flex items-center gap-1.5">
-                      <Lock className="w-3.5 h-3.5 text-amber-700" />
+                      <Lock className="w-3.5 h-3.5 text-[var(--amber)]" />
                       {isBn ? "অনুমোদনকারীর পাসওয়ার্ড (Owner/Admin Password):" : "Approver Password (Owner/Admin):"}
                     </label>
                     <input
@@ -568,13 +568,13 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                       value={approverPassword}
                       placeholder="••••••••"
                       onChange={(e) => setApproverPassword(e.target.value)}
-                      className="w-full h-9 px-3 bg-white border border-amber-300 rounded-lg text-sm text-slate-900"
+                      className="w-full h-9 px-3 bg-[var(--sheet)] border border-amber-300 rounded-lg text-sm text-[var(--ink)]"
                     />
                   </div>
                 </div>
               ) : (
-                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center gap-2 text-emerald-800 text-xs font-bold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="p-3 bg-[var(--green-soft)] border border-[var(--green-soft)] rounded-lg flex items-center gap-2 text-emerald-800 text-xs font-bold">
+                  <CheckCircle2 className="w-4 h-4 text-[var(--green)] shrink-0" />
                   <span>
                     {isBn
                       ? "কোনো অমিল নেই! প্রত্যাশিত ও গণনাকৃত ব্যালেন্স হুবহু মিলে গেছে।"
@@ -584,7 +584,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
               )}
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">
+                <label className="text-xs font-bold text-[var(--ink-2)] block mb-1">
                   {isBn ? "সমাপনী নোট (ঐচ্ছিক)" : "Closing Note (Optional)"}
                 </label>
                 <input
@@ -593,7 +593,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                   value={note}
                   placeholder={isBn ? "সারাদিনের সাধারণ নোট" : "General end of day notes"}
                   onChange={(e) => setNote(e.target.value)}
-                  className="w-full h-8 px-2.5 bg-white border border-slate-200 rounded text-xs"
+                  className="w-full h-8 px-2.5 bg-[var(--sheet)] border border-[var(--rule)] rounded text-xs"
                 />
               </div>
 
@@ -601,7 +601,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="h-9 px-3 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 flex items-center gap-1"
+                  className="h-9 px-3 rounded-lg border border-[var(--rule)] text-xs font-semibold text-[var(--ink-2)] flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>{isBn ? "পূর্ববর্তী" : "Back"}</span>
@@ -610,7 +610,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                   type="button"
                   disabled={submitting}
                   onClick={handleFinalSubmit}
-                  className="h-9 px-5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white text-xs font-black transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="h-9 px-5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:bg-rose-400 text-white text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <Lock className="w-4 h-4" />
                   <span>{submitting ? (isBn ? "লক ও বন্ধ হচ্ছে..." : "Locking & Closing...") : isBn ? "দিনের হিসাব লক ও বন্ধ করুন" : "Confirm & Lock Day Close"}</span>
@@ -622,12 +622,12 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
           {/* STEP 5: Printable Closing Statement */}
           {step === 5 && (
             <div className="mt-4 space-y-4">
-              <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-center space-y-1">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                <span className="text-sm font-black text-emerald-900 block">
+              <div className="p-4 bg-[var(--green-soft)] border border-[var(--green-soft)] rounded-lg text-center space-y-1">
+                <CheckCircle2 className="w-8 h-8 text-[var(--green)] mx-auto" />
+                <span className="text-sm font-bold text-emerald-900 block">
                   {isBn ? "দিনের হিসাব সফলভাবে সমাপ্ত ও লক করা হয়েছে!" : "Day closed and reconciled successfully!"}
                 </span>
-                <span className="text-xs text-emerald-700">
+                <span className="text-xs text-[var(--green)]">
                   {isBn
                     ? "আজকের সমাপনী স্থিতি পরবর্তী সেশনের প্রারম্ভিক স্থিতি হিসেবে স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়েছে।"
                     : "Closing balances are permanently locked and carried forward to the next session."}
@@ -635,33 +635,33 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
               </div>
 
               {/* Printable Closing Slip */}
-              <div id="printable-closing-slip" className="p-4 border border-slate-300 rounded-lg bg-white space-y-3 text-xs">
-                <div className="text-center pb-2 border-b border-slate-200">
-                  <span className="text-sm font-black text-slate-900 block">
+              <div id="printable-closing-slip" className="p-4 border border-[var(--rule-strong)] rounded-lg bg-[var(--sheet)] space-y-3 text-xs">
+                <div className="text-center pb-2 border-b border-[var(--rule)]">
+                  <span className="text-sm font-bold text-[var(--ink)] block">
                     {isBn ? "দৈনিক ক্যাশ ও ব্যাংক ক্লোজিং স্টেটমেন্ট" : "Daily Cash & Bank Reconciliation Statement"}
                   </span>
-                  <span className="text-slate-600 text-[11px]">
+                  <span className="text-[var(--ink-2)] text-xs">
                     {isBn ? "তারিখ:" : "Date:"} {new Date().toLocaleDateString("en-GB", { timeZone: "Asia/Dhaka" })}
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
                   {variances.map((v) => (
-                    <div key={v.accountId} className="flex justify-between items-center py-1 border-b border-slate-100">
+                    <div key={v.accountId} className="flex justify-between items-center py-1 border-b border-[var(--rule)]">
                       <div>
-                        <span className="font-bold text-slate-800">{v.accountName}</span>
+                        <span className="font-bold text-[var(--ink)]">{v.accountName}</span>
                         {v.hasVariance && (
-                          <span className="text-[10px] text-slate-600 block">
+                          <span className="text-xs text-[var(--ink-2)] block">
                             {isBn ? "কারণ:" : "Reason:"} {reasons[v.accountId] || "None"}
                           </span>
                         )}
                       </div>
                       <div className="text-right">
-                        <span className="font-bold text-slate-900 block">
+                        <span className="font-bold text-[var(--ink)] block">
                           ৳{isBn ? toBnDigits(v.counted.toFixed(2)) : v.counted.toFixed(2)}
                         </span>
                         {v.hasVariance && (
-                          <span className={`text-[10px] font-bold ${v.variance > 0 ? "text-blue-600" : "text-rose-600"}`}>
+                          <span className={`text-xs font-bold ${v.variance > 0 ? "text-[var(--accent)]" : "text-[var(--red)]"}`}>
                             {v.variance > 0 ? "+" : ""}৳{isBn ? toBnDigits(v.variance.toFixed(2)) : v.variance.toFixed(2)}
                           </span>
                         )}
@@ -670,11 +670,11 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                   ))}
                 </div>
 
-                <div className="pt-6 grid grid-cols-2 text-center text-slate-600 text-[11px]">
-                  <div className="border-t border-slate-300 pt-1 mx-4">
+                <div className="pt-6 grid grid-cols-2 text-center text-[var(--ink-2)] text-xs">
+                  <div className="border-t border-[var(--rule-strong)] pt-1 mx-4">
                     {isBn ? "ক্যাশিয়ার / প্রস্তুতকারক" : "Cashier / Prepared By"}
                   </div>
-                  <div className="border-t border-slate-300 pt-1 mx-4">
+                  <div className="border-t border-[var(--rule-strong)] pt-1 mx-4">
                     {isBn ? "ম্যানেজার / ওনার স্বাক্ষর" : "Authorized Approver"}
                   </div>
                 </div>
@@ -684,7 +684,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="h-9 px-4 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 flex items-center gap-1.5 hover:bg-slate-50 cursor-pointer"
+                  className="h-9 px-4 rounded-lg border border-[var(--rule-strong)] text-xs font-bold text-[var(--ink-2)] flex items-center gap-1.5 hover:bg-[var(--well)] cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>{isBn ? "প্রিন্ট করুন" : "Print Statement"}</span>
@@ -692,7 +692,7 @@ export const CloseDayWizard: React.FC<CloseDayWizardProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-9 px-5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer"
+                  className="h-9 px-5 rounded-lg bg-[var(--accent)] text-white text-xs font-bold hover:opacity-90 cursor-pointer"
                 >
                   {isBn ? "সম্পন্ন" : "Done"}
                 </button>

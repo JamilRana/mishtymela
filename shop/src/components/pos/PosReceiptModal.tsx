@@ -70,7 +70,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
   return (
     <Dialog.Root open={open} onOpenChange={(isOpen) => { if (!isOpen) onNewSale(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 animate-in fade-in" />
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/60 z-50 animate-in fade-in" />
         <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-white rounded-lg p-5 shadow-2xl z-50 animate-in zoom-in-95 focus:outline-none">
           <Dialog.Title className="sr-only">Sale Receipt</Dialog.Title>
           <Dialog.Description className="sr-only">Print or view completed sale receipt</Dialog.Description>
@@ -123,7 +123,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
           >
             {/* Store Header */}
             <div className="text-center pb-2 border-b border-dashed border-slate-300">
-              <h2 className="font-bold text-base text-slate-900 uppercase">
+              <h2 className="font-bold text-base text-slate-900">
                 {activeShop.name}
               </h2>
               {activeShop.address && (
@@ -155,7 +155,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
 
             {/* Line Items */}
             <div className="py-2 border-b border-dashed border-slate-300 space-y-1.5">
-              <div className="flex justify-between font-bold text-xs text-slate-600 uppercase">
+              <div className="flex justify-between font-bold text-xs text-slate-600">
                 <span>{isBn ? "আইটেম" : "Item"}</span>
                 <span>{isBn ? "পরিমাণ x দর" : "Qty x Rate"}</span>
                 <span>{isBn ? "মোট" : "Total"}</span>

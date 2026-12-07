@@ -84,11 +84,11 @@ export function NewPurchaseReturnModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border">
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-[var(--r-sm)] bg-amber-500/10 text-[var(--amber)] flex items-center justify-center font-bold">
                 <ArrowLeftRight className="w-5 h-5" />
               </div>
               <div>
@@ -141,7 +141,7 @@ export function NewPurchaseReturnModal({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">বর্তমান বকেয়া (Due):</span>
-                  <span className="font-mono font-semibold text-rose-600">
+                  <span className="font-mono font-semibold text-[var(--red)]">
                     <MoneyText amount={selectedPurchase.due} />
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export function NewPurchaseReturnModal({
               <button
                 type="submit"
                 disabled={submitting || amountCredited <= 0}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-medium disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs bg-[var(--accent)] text-white rounded-lg hover:opacity-90 font-medium disabled:opacity-50"
               >
                 {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                 ডেবিট নোট নিশ্চিত করুন

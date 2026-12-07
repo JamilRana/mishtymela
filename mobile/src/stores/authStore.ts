@@ -1,4 +1,5 @@
 import * as SecureStore from "expo-secure-store";
+import { clearLocalData } from "@/db/database";
 import { create } from "zustand";
 import type { AuthUser, OrganizationInfo } from "@/types/models";
 
@@ -44,7 +45,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   lastActiveAt: null,
   user: null,
   organization: null,
-  apiUrl: "https://mishtymela.vercel.app",
+  apiUrl: "https://shop-nu-opal.vercel.app",
 
   setApiUrl: async (url: string) => {
     const clean = url.trim().replace(/\/+$/, "");
@@ -136,6 +137,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   logout: async () => {
     await SecureStore.deleteItemAsync(AUTH_STORAGE_KEY);
+    await clearLocalData(); // the next person to sign in must not inherit this user's data or pending sales
     set({
       isAuthenticated: false,
       token: null,

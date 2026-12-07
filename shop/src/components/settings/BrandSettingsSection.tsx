@@ -85,16 +85,16 @@ export const BrandSettingsSection: React.FC<{
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-6">
-      <div className="flex items-center gap-3 pb-4 border-b border-slate-100 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
+    <div className="bg-[var(--sheet)] rounded-[var(--r)] border border-[var(--rule)] overflow-hidden p-6">
+      <div className="flex items-center gap-3 pb-4 border-b border-[var(--rule)] mb-6">
+        <div className="w-10 h-10 rounded-[var(--r-sm)] bg-purple-50 text-purple-600 flex items-center justify-center font-bold">
           <Award className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-[var(--ink)]">
             {isBn ? "পণ্য ও মিষ্টির ব্র্যান্ড" : "Brands & Manufacturers"}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-3)] mt-0.5">
             {isBn
               ? "পণ্য শ্রেণিবিভাগের জন্য ব্র্যান্ড তৈরি ও পরিচালনা করুন"
               : "Manage item brands and manufacturer associations"}
@@ -103,7 +103,7 @@ export const BrandSettingsSection: React.FC<{
       </div>
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200 flex items-center gap-2">
+        <div className="mb-4 p-3 bg-[var(--red-soft)] text-[var(--red)] text-xs rounded-[var(--r-sm)] border border-[var(--red-soft)] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{error}</span>
         </div>
@@ -116,12 +116,12 @@ export const BrandSettingsSection: React.FC<{
           value={newBrandName}
           onChange={(e) => setNewBrandName(e.target.value)}
           placeholder={isBn ? "নতুন ব্র্যান্ডের নাম লিখুন..." : "Enter brand name..."}
-          className="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium"
+          className="flex-1 px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium"
         />
         <button
           type="submit"
           disabled={isSubmitting || !newBrandName.trim()}
-          className="flex items-center gap-1.5 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-xl shadow-md transition disabled:opacity-50"
+          className="flex items-center gap-1.5 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-[var(--r-sm)] transition disabled:opacity-50"
         >
           <Plus className="w-4 h-4" />
           <span>{isBn ? "যোগ করুন" : "Add Brand"}</span>
@@ -131,14 +131,14 @@ export const BrandSettingsSection: React.FC<{
       {/* Brands List */}
       <div className="space-y-2">
         {brands.length === 0 ? (
-          <div className="text-center py-6 text-xs text-slate-400">
+          <div className="text-center py-6 text-xs text-[var(--ink-3)]">
             {isBn ? "কোন ব্র্যান্ড তৈরি করা হয়নি" : "No brands created yet"}
           </div>
         ) : (
           brands.map((b) => (
             <div
               key={b.id}
-              className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100/80 transition border border-slate-100"
+              className="flex items-center justify-between p-3 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--well)]/80 transition border border-[var(--rule)]"
             >
               {editingId === b.id ? (
                 <div className="flex items-center gap-2 flex-1 mr-2">
@@ -146,7 +146,7 @@ export const BrandSettingsSection: React.FC<{
                     type="text"
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
-                    className="flex-1 px-3 py-1.5 text-xs bg-white border border-purple-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium"
+                    className="flex-1 px-3 py-1.5 text-xs bg-[var(--sheet)] border border-purple-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 font-medium"
                     autoFocus
                   />
                   <button
@@ -158,13 +158,13 @@ export const BrandSettingsSection: React.FC<{
                   </button>
                   <button
                     onClick={() => setEditingId(null)}
-                    className="p-1.5 bg-slate-200 text-slate-600 rounded-lg hover:bg-slate-300 transition"
+                    className="p-1.5 bg-[var(--rule)] text-[var(--ink-2)] rounded-lg hover:bg-[var(--rule-strong)] transition"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ) : (
-                <span className="text-xs font-bold text-slate-800">{b.name}</span>
+                <span className="text-xs font-bold text-[var(--ink)]">{b.name}</span>
               )}
 
               {editingId !== b.id && (
@@ -174,13 +174,13 @@ export const BrandSettingsSection: React.FC<{
                       setEditingId(b.id);
                       setEditingName(b.name);
                     }}
-                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                    className="p-1.5 text-[var(--ink-3)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] rounded-lg transition"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setDeletingBrand(b)}
-                    className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                    className="p-1.5 text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] rounded-lg transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

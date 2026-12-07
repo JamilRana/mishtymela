@@ -176,7 +176,7 @@ export function PublicShowcaseClient({
             <div className="flex items-center gap-2">
               <Link
                 href="/pos"
-                className="px-3 py-1 bg-[var(--accent)] hover:opacity-90 text-white rounded-lg text-xs font-semibold shadow-xs"
+                className="px-3 py-1 bg-[var(--accent)] hover:opacity-90 text-white rounded-lg text-xs font-semibold"
               >
                 {isBn ? "পিওএস টার্মিনাল" : "POS Terminal"}
               </Link>
@@ -197,18 +197,18 @@ export function PublicShowcaseClient({
 
       {/* Top Navigation Bar */}
       <header className="sticky top-3 z-30 px-3 sm:px-6 max-w-6xl mx-auto my-3">
-        <div className="rounded-xl glass px-4 py-3 flex items-center justify-between gap-3">
+        <div className="rounded-[var(--r-sm)] glass px-4 py-3 flex items-center justify-between gap-3">
           {/* Brand Mark */}
           <Link href="/" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base">
+            <div className="w-9 h-9 rounded-[var(--r-sm)] bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base">
               মি
             </div>
             <div>
               <div className="flex items-baseline gap-2">
-                <span className="font-extrabold text-sm sm:text-base text-[var(--ink)] tracking-tight">
+                <span className="font-bold text-sm sm:text-base text-[var(--ink)] tracking-tight">
                   {shopInfo.name}
                 </span>
-                <span className="text-[11px] text-[var(--ink-3)] hidden sm:inline">
+                <span className="text-xs text-[var(--ink-3)] hidden sm:inline">
                   {shopInfo.address}
                 </span>
               </div>
@@ -226,7 +226,7 @@ export function PublicShowcaseClient({
             {/* Direct Phone Order */}
             <a
               href={`tel:${cleanPhone}`}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>{shopInfo.phone}</span>
@@ -242,7 +242,7 @@ export function PublicShowcaseClient({
             {!session ? (
               <Link
                 href="/login"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-white text-xs font-semibold shadow-xs transition-opacity"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--r-sm)] bg-[var(--accent)] hover:opacity-90 text-white text-xs font-semibold transition-opacity"
               >
                 <LogIn className="w-3.5 h-3.5" />
                 <span>{isBn ? "স্টাফ" : "Staff"}</span>
@@ -250,7 +250,7 @@ export function PublicShowcaseClient({
             ) : (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--accent)] hover:opacity-90 text-white text-xs font-semibold"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[var(--r-sm)] bg-[var(--accent)] hover:opacity-90 text-white text-xs font-semibold"
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
                 <span>{isBn ? "ড্যাশবোর্ড" : "Dashboard"}</span>
@@ -265,7 +265,7 @@ export function PublicShowcaseClient({
         {/* Page Head (Inspired by Bramble #/products page-head) */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
           <div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--ink)]">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--ink)]">
               {isBn ? "মিষ্টি ও পণ্যসম্ভার" : "Products"}
             </h1>
             <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1.5">
@@ -287,7 +287,7 @@ export function PublicShowcaseClient({
             <button
               type="button"
               onClick={handleShareLink}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] shadow-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] transition-colors"
             >
               {copiedNotice ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5 text-[var(--ink-3)]" />}
               <span>{copiedNotice ? (isBn ? "লিঙ্ক কপি হয়েছে" : "Copied!") : isBn ? "শেয়ার লিঙ্ক" : "Share"}</span>
@@ -315,7 +315,7 @@ export function PublicShowcaseClient({
               placeholder={isBn ? "নাম বা SKU দিয়ে খুঁজুন..." : "Name or SKU"}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[var(--well)] hover:bg-[var(--hover)] focus:bg-[var(--sheet-solid)] border border-[var(--rule)] rounded-xl pl-9 pr-8 py-2 text-xs text-[var(--ink)] placeholder-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all"
+              className="w-full bg-[var(--well)] hover:bg-[var(--hover)] focus:bg-[var(--sheet-solid)] border border-[var(--rule)] rounded-[var(--r-sm)] pl-9 pr-8 py-2 text-xs text-[var(--ink)] placeholder-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all"
             />
             {searchQuery && (
               <button
@@ -334,7 +334,7 @@ export function PublicShowcaseClient({
             aria-label={isBn ? "স্টকের অবস্থা ফিল্টার" : "Filter by stock status"}
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="bg-[var(--well)] border border-[var(--rule)] rounded-xl px-3 py-2 text-xs text-[var(--ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+            className="bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] px-3 py-2 text-xs text-[var(--ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
           >
             <option value="all">{isBn ? "সকল অবস্থা" : "Any status"}</option>
             <option value="in_stock">{isBn ? "পর্যাপ্ত মজুদ" : "In Stock"}</option>
@@ -349,7 +349,7 @@ export function PublicShowcaseClient({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[var(--well)] border border-[var(--rule)] rounded-xl px-3 py-2 text-xs text-[var(--ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              className="bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] px-3 py-2 text-xs text-[var(--ink)] font-medium focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
             >
               <option value="popular">{isBn ? "জনপ্রিয় মিষ্টি" : "Best selling"}</option>
               <option value="name">{isBn ? "নামানুসারে" : "Name"}</option>
@@ -438,11 +438,11 @@ export function PublicShowcaseClient({
                       {p.name}
                     </h3>
                     <div className="flex items-center gap-1.5 mt-0.5">
-                      <span className="text-[11px] font-mono text-[var(--ink-3)]">
+                      <span className="text-xs font-mono text-[var(--ink-3)]">
                         {p.sku || `SWT-${p.id.slice(0, 4).toUpperCase()}`}
                       </span>
-                      <span className="text-[10px] text-[var(--ink-3)]">•</span>
-                      <span className="text-[11px] text-[var(--ink-3)] font-medium">
+                      <span className="text-xs text-[var(--ink-3)]">•</span>
+                      <span className="text-xs text-[var(--ink-3)] font-medium">
                         {p.categoryName}
                       </span>
                     </div>
@@ -466,14 +466,14 @@ export function PublicShowcaseClient({
                         {isBn ? "সীমিত স্টক" : "Low"}
                       </span>
                     ) : (
-                      <span className="text-[11px] font-medium text-[var(--ink-3)] tabular-nums">
+                      <span className="text-xs font-medium text-[var(--ink-3)] tabular-nums">
                         {isBn ? `${toBnDigits(p.stockQty)} মজুদ` : `${p.stockQty} in stock`}
                       </span>
                     )}
                   </div>
 
                   {/* Card Footer: Unit & Order action */}
-                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--rule)] text-[11px] text-[var(--ink-3)]">
+                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--rule)] text-xs text-[var(--ink-3)]">
                     <span>{p.categoryName}</span>
                     <span className="font-semibold text-[var(--accent)] group-hover:underline">
                       {isBn ? "বিস্তারিত →" : "Details →"}
@@ -502,7 +502,7 @@ export function PublicShowcaseClient({
                 setSelectedCategory("ALL");
                 setStatusFilter("all");
               }}
-              className="px-4 py-2 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)]"
+              className="px-4 py-2 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)]"
             >
               {isBn ? "ফিল্টার রিসেট করুন" : "Reset Filters"}
             </button>
@@ -522,13 +522,13 @@ export function PublicShowcaseClient({
           onClick={(e) => {
             if (e.target === e.currentTarget) setActiveModalProduct(null);
           }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 animate-in fade-in duration-200"
         >
-          <div className="w-full sm:max-w-lg glass-solid rounded-t-2xl sm:rounded-2xl p-6 shadow-2xl space-y-5 animate-in slide-in-from-bottom duration-300">
+          <div className="w-full sm:max-w-lg glass-solid rounded-t-2xl sm:rounded-[var(--r)] p-6 shadow-2xl space-y-5 animate-in slide-in-from-bottom duration-300">
             {/* Modal Header */}
             <div className="flex items-start justify-between pb-2 border-b border-[var(--rule)]">
               <div>
-                <span className="text-[11px] font-mono text-[var(--ink-3)]">
+                <span className="text-xs font-mono text-[var(--ink-3)]">
                   {activeModalProduct.sku || `SWT-${activeModalProduct.id.slice(0, 4).toUpperCase()}`} · {activeModalProduct.categoryName}
                 </span>
                 <h2 id="showcase-modal-title" className="text-xl font-bold text-[var(--ink)] mt-0.5">
@@ -553,7 +553,7 @@ export function PublicShowcaseClient({
                 size="lg"
               />
               <div className="space-y-1">
-                <div className="text-2xl font-extrabold text-[var(--ink)] tabular-nums">
+                <div className="text-2xl font-bold text-[var(--ink)] tabular-nums">
                   ৳ {isBn ? toBnDigits(Math.round(activeModalProduct.sellingPrice)) : Math.round(activeModalProduct.sellingPrice)}
                   <span className="text-xs text-[var(--ink-3)] font-normal ml-1">
                     / {activeModalProduct.unit}
@@ -568,17 +568,17 @@ export function PublicShowcaseClient({
             </div>
 
             {/* Product Quick Facts */}
-            <div className="grid grid-cols-3 gap-2 p-3 rounded-xl bg-[var(--well)] border border-[var(--rule)] text-center text-xs">
+            <div className="grid grid-cols-3 gap-2 p-3 rounded-[var(--r-sm)] bg-[var(--well)] border border-[var(--rule)] text-center text-xs">
               <div>
-                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "ক্যাটেগরি" : "Category"}</span>
+                <span className="text-xs text-[var(--ink-3)] block">{isBn ? "ক্যাটেগরি" : "Category"}</span>
                 <b className="text-sm font-bold text-[var(--ink)]">{activeModalProduct.categoryName}</b>
               </div>
               <div>
-                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "একক" : "Unit"}</span>
+                <span className="text-xs text-[var(--ink-3)] block">{isBn ? "একক" : "Unit"}</span>
                 <b className="text-sm font-bold text-[var(--ink)]">{activeModalProduct.unit}</b>
               </div>
               <div>
-                <span className="text-[11px] text-[var(--ink-3)] block">{isBn ? "অবস্থা" : "Status"}</span>
+                <span className="text-xs text-[var(--ink-3)] block">{isBn ? "অবস্থা" : "Status"}</span>
                 <b className="text-sm font-bold text-[var(--accent)]">
                   {activeModalProduct.stockQty > 0 ? (isBn ? "তাজা মজুদ" : "Available") : (isBn ? "স্টক শেষ" : "Sold out")}
                 </b>
@@ -586,7 +586,7 @@ export function PublicShowcaseClient({
             </div>
 
             {/* Stock Breakdown Section */}
-            <div className="flex items-center gap-4 p-3 rounded-xl bg-[var(--well)] border border-[var(--rule)]">
+            <div className="flex items-center gap-4 p-3 rounded-[var(--r-sm)] bg-[var(--well)] border border-[var(--rule)]">
               <BrambleStockTube
                 stock={activeModalProduct.stockQty}
                 reorderLevel={activeModalProduct.reorderLevel ?? 5}
@@ -616,14 +616,14 @@ export function PublicShowcaseClient({
                 href={buildWhatsAppLink(activeModalProduct.name, activeModalProduct.sellingPrice)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-3 px-4 rounded-xl bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
+                className="py-3 px-4 rounded-[var(--r-sm)] bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] text-xs font-bold text-center flex items-center justify-center gap-1.5 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{isBn ? "হোয়াটসঅ্যাপে অর্ডার" : "WhatsApp"}</span>
               </a>
               <a
                 href={`tel:${cleanPhone}`}
-                className="py-3 px-4 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-[var(--ink)] text-xs font-bold text-center flex items-center justify-center gap-1.5 shadow-xs"
+                className="py-3 px-4 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-[var(--ink)] text-xs font-bold text-center flex items-center justify-center gap-1.5"
               >
                 <Phone className="w-4 h-4 text-[var(--accent)]" />
                 <span>{isBn ? "সরাসরি কল করুন" : "Call to Order"}</span>

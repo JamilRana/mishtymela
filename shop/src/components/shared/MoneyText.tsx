@@ -43,8 +43,8 @@ export const MoneyText: React.FC<MoneyTextProps> = ({
   return (
     <span
       className={cn(
-        "tabular-nums font-bold text-slate-900 inline-block text-right",
-        isNeg && "text-danger font-extrabold",
+        "tabular-nums font-bold text-[var(--ink)] inline-block text-right",
+        isNeg && "text-danger font-bold",
         className
       )}
       {...props}

@@ -152,12 +152,12 @@ export function NewSalesReturnModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border max-h-[92vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border max-h-[92vh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-[var(--r-sm)] bg-rose-500/10 text-[var(--red)] flex items-center justify-center font-bold">
                 <RotateCcw className="w-5 h-5" />
               </div>
               <div>
@@ -250,7 +250,7 @@ export function NewSalesReturnModal({
                       <tr key={item.productId} className="hover:bg-muted/20">
                         <td className="py-2 px-3">
                           <span className="font-medium text-foreground block">{item.productName}</span>
-                          <span className="text-[10px] text-muted-foreground font-mono">
+                          <span className="text-xs text-muted-foreground font-mono">
                             দর: ৳{item.refundRate} / {item.unit}
                           </span>
                         </td>
@@ -280,7 +280,7 @@ export function NewSalesReturnModal({
                               }
                               className="rounded border-zinc-300 text-primary"
                             />
-                            <span className="text-[10px] text-muted-foreground">স্টকে যোগ</span>
+                            <span className="text-xs text-muted-foreground">স্টকে যোগ</span>
                           </label>
                         </td>
                         <td className="py-2 px-3 text-right font-mono font-bold text-foreground">
@@ -296,7 +296,7 @@ export function NewSalesReturnModal({
               <div className="p-3 bg-muted/40 rounded-lg space-y-2 text-xs border">
                 <div className="flex justify-between items-center text-sm font-bold">
                   <span className="text-foreground">সর্বমোট রিফান্ড মূল্য:</span>
-                  <span className="font-mono text-base text-rose-600">
+                  <span className="font-mono text-base text-[var(--red)]">
                     <MoneyText amount={totalRefund} />
                   </span>
                 </div>

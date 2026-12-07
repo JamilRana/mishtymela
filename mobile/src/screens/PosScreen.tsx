@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Alert,
   FlatList,
   Modal,
   Pressable,
@@ -10,12 +11,15 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { Minus, Plus, Printer, Search, ShoppingBag, X } from "lucide-react-native";
+import { Minus, Plus, Printer, ScanQrCode, Search, ShoppingBag, X } from "lucide-react-native";
+import { QrScannerModal } from "@/components/QrScannerModal";
 import { useSyncStore } from "@/services/syncEngine";
 import { useCartStore } from "@/stores/cartStore";
 import { useAuthStore } from "@/stores/authStore";
 import { recordOfflineSale } from "@/services/offlineActions";
 import { buildReceiptText } from "@/services/escpos";
+import { ReceiptSheet, type SheetRef } from "@/printing/ReceiptSheet";
+import { loadPrinterSettings, printReceiptView } from "@/printing/printerService";
 import { formatMoney, formatQty, toBnDigits } from "@/utils/format";
 import type { LocalReceipt } from "@/types/models";
 import { COLORS } from "@/theme/tokens";
@@ -30,6 +34,14 @@ export function PosScreen() {
   const [cartOpen, setCartOpen] = useState(false);
   const [receipt, setReceipt] = useState<LocalReceipt | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [printing, setPrinting] = useState(false);
+  const [scanOpen, setScanOpen] = useState(false);
+  const [printWidth, setPrintWidth] = useState(384);
+  const receiptSheetRef = useRef<SheetRef>(null);
+
+  useEffect(() => {
+    if (receipt) void loadPrinterSettings().then((s) => setPrintWidth(s.widthDots));
+  }, [receipt]);
 
   const sellableProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -44,6 +56,23 @@ export function PosScreen() {
       );
     });
   }, [snapshot.products, query, selectedCat]);
+
+  /** Adds the product whose barcode or SKU matches exactly. Used by the camera (QR) and by Bluetooth/USB scanners that type the code. */
+  const addByCode = (raw: string): { ok: boolean; message: string } => {
+    const code = raw.trim().toLowerCase();
+    const product = snapshot.products.find(
+      (p) =>
+        p.isSellable &&
+        p.productType !== "RAW_MATERIAL" &&
+        ((p.barcode && p.barcode.toLowerCase() === code) || p.sku.toLowerCase() === code)
+    );
+    if (!product) return { ok: false, message: `কোড ${raw.trim()} পাওয়া যায়নি` };
+    cart.addItem(product);
+    return {
+      ok: true,
+      message: product.stockQty <= 0 ? `${product.name} যোগ হয়েছে (স্টক শূন্য দেখাচ্ছে)` : `${product.name} যোগ হয়েছে`,
+    };
+  };
 
   const activeAccount =
     snapshot.accounts.find((a) => a.id === cart.accountId) || snapshot.accounts[0];
@@ -75,10 +104,34 @@ export function PosScreen() {
     }
   };
 
-  const handlePrintOrShare = async () => {
+  const handleShare = async () => {
     if (!receipt) return;
     const text = buildReceiptText(receipt, organization);
     await Share.share({ message: text });
+  };
+
+  const handlePrint = async () => {
+    if (!receipt || printing) return;
+    const settings = await loadPrinterSettings();
+    if (settings.mode === "none") {
+      Alert.alert(
+        "প্রিন্টার সেট করা নেই",
+        "‘সেটিংস’ ট্যাব থেকে ব্লুটুথ বা ওয়াই-ফাই প্রিন্টার বেছে নিন। এখন টেক্সট শেয়ার করবেন?",
+        [
+          { text: "না", style: "cancel" },
+          { text: "শেয়ার", onPress: () => void handleShare() },
+        ]
+      );
+      return;
+    }
+    setPrinting(true);
+    try {
+      await printReceiptView(receiptSheetRef.current, settings);
+    } catch (e: any) {
+      Alert.alert("প্রিন্ট হয়নি", e?.message || "প্রিন্টার চালু আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।");
+    } finally {
+      setPrinting(false);
+    }
   };
 
   return (
@@ -90,6 +143,10 @@ export function PosScreen() {
           style={styles.searchInput}
           value={query}
           onChangeText={setQuery}
+          onSubmitEditing={() => {
+            if (addByCode(query).ok) setQuery(""); // a scanner that types the code and presses Enter adds the item
+          }}
+          returnKeyType="search"
           placeholder="মিষ্টি বা SKU খুঁজুন..."
           placeholderTextColor={COLORS.ink3}
         />
@@ -98,6 +155,9 @@ export function PosScreen() {
             <X size={16} color={COLORS.ink3} />
           </Pressable>
         )}
+        <Pressable onPress={() => setScanOpen(true)} accessibilityLabel="QR স্ক্যান" hitSlop={8}>
+          <ScanQrCode size={22} color={COLORS.accent} />
+        </Pressable>
       </View>
 
       {/* Category Filter Strip */}
@@ -343,9 +403,12 @@ export function PosScreen() {
               </Text>
             </ScrollView>
             <View style={styles.receiptActions}>
-              <Pressable style={styles.printBtn} onPress={handlePrintOrShare}>
+              <Pressable style={[styles.printBtn, printing && { opacity: 0.6 }]} onPress={handlePrint} disabled={printing}>
                 <Printer size={16} color={COLORS.accentInk} />
-                <Text style={styles.printBtnText}>প্রিন্ট / শেয়ার</Text>
+                <Text style={styles.printBtnText}>{printing ? "প্রিন্ট হচ্ছে..." : "প্রিন্ট"}</Text>
+              </Pressable>
+              <Pressable style={styles.doneBtn} onPress={handleShare}>
+                <Text style={styles.doneBtnText}>শেয়ার</Text>
               </Pressable>
               <Pressable style={styles.doneBtn} onPress={() => setReceipt(null)}>
                 <Text style={styles.doneBtnText}>নতুন বিক্রি</Text>
@@ -354,6 +417,15 @@ export function PosScreen() {
           </View>
         </View>
       </Modal>
+
+      <QrScannerModal visible={scanOpen} onClose={() => setScanOpen(false)} onCode={addByCode} />
+
+      {/* The receipt as it prints (drawn off-screen, photographed, sent to the printer) */}
+      {receipt && (
+        <View pointerEvents="none" collapsable={false} style={{ position: "absolute", left: -5000, top: 0 }}>
+          <ReceiptSheet ref={receiptSheetRef} receipt={receipt} org={organization} widthDots={printWidth} />
+        </View>
+      )}
     </View>
   );
 }
@@ -374,11 +446,11 @@ const styles = StyleSheet.create({
     height: 44,
   },
   searchInput: { flex: 1, fontSize: 15, color: COLORS.ink },
-  catScroll: { maxHeight: 42, marginBottom: 8 },
+  catScroll: { maxHeight: 52, marginBottom: 8 },
   chip: {
-    height: 34,
-    paddingHorizontal: 14,
-    borderRadius: 17,
+    height: 44,
+    paddingHorizontal: 16,
+    borderRadius: 22,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.rule,
@@ -454,8 +526,8 @@ const styles = StyleSheet.create({
   cartItemControls: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   stepper: { flexDirection: "row", alignItems: "center", gap: 6 },
   stepBtn: {
-    width: 34,
-    height: 34,
+    width: 44,
+    height: 44,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.ruleStrong,
@@ -465,7 +537,7 @@ const styles = StyleSheet.create({
   },
   qtyText: { fontSize: 12, fontWeight: "700", color: COLORS.ink, minWidth: 52, textAlign: "center" },
   qChip: {
-    height: 30,
+    height: 44,
     paddingHorizontal: 9,
     borderRadius: 8,
     borderWidth: 1,
@@ -485,7 +557,7 @@ const styles = StyleSheet.create({
   twoCol: { flexDirection: "row", gap: 10 },
   dockLabel: { fontSize: 11, fontWeight: "600", color: COLORS.ink3, marginBottom: 4 },
   dockInput: {
-    height: 40,
+    height: 44,
     backgroundColor: COLORS.well,
     borderWidth: 1,
     borderColor: COLORS.ruleStrong,
@@ -497,7 +569,7 @@ const styles = StyleSheet.create({
   payRow: { flexDirection: "row", gap: 8 },
   payPill: {
     flex: 1,
-    height: 38,
+    height: 44,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: COLORS.rule,

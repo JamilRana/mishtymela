@@ -115,14 +115,14 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
   return (
     <div className="space-y-4">
       {/* Account Selector and Filters */}
-      <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-xs space-y-3">
+      <div className="p-4 bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-700">{isBn ? "অ্যাকাউন্ট:" : "Account:"}</span>
+            <span className="text-xs font-bold text-[var(--ink-2)]">{isBn ? "অ্যাকাউন্ট:" : "Account:"}</span>
             <select
               value={selectedAccountId}
               onChange={(e) => setSelectedAccountId(e.target.value)}
-              className="h-9 px-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800"
+              className="h-9 px-3 bg-[var(--well)] border border-[var(--rule)] rounded-lg text-xs font-bold text-[var(--ink)]"
             >
               {accounts.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -133,7 +133,7 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg text-xs font-semibold">
+            <div className="flex items-center gap-1 bg-[var(--well)] p-1 rounded-lg text-xs font-semibold">
               {(
                 [
                   { id: "7d", label: isBn ? "৭ দিন" : "7 Days" },
@@ -149,8 +149,8 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
                   className={cn(
                     "px-2.5 py-1 rounded transition-all cursor-pointer",
                     dateRange === p.id
-                      ? "bg-white text-rose-700 shadow-xs font-bold"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-[var(--sheet)] text-[var(--red)] font-bold"
+                      : "text-[var(--ink-2)] hover:text-[var(--ink)]"
                   )}
                 >
                   {p.label}
@@ -162,7 +162,7 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
               type="button"
               onClick={exportCsv}
               disabled={loading || !statementData?.lines.length}
-              className="h-8 px-3 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 disabled:opacity-50 flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="h-8 px-3 rounded-lg border border-[var(--rule)] text-xs font-bold text-[var(--ink-2)] bg-[var(--sheet)] hover:bg-[var(--well)] disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isBn ? "CSV রপ্তানি" : "Export CSV"}</span>
@@ -172,21 +172,21 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
 
         {/* Statement Summary KPI Cards */}
         {statementData && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-xs">
-            <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-100">
-              <span className="text-[11px] text-slate-600 block uppercase font-medium">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 border-t border-[var(--rule)] text-xs">
+            <div className="p-2.5 bg-[var(--well)] rounded-lg border border-[var(--rule)]">
+              <span className="text-xs text-[var(--ink-2)] block font-medium">
                 {isBn ? "প্রারম্ভিক ব্যালেন্স" : "Opening Balance"}
               </span>
-              <span className="text-sm font-black text-slate-900 tabular-nums">
+              <span className="text-sm font-bold text-[var(--ink)] tabular-nums">
                 ৳{isBn ? toBnDigits(statementData.openingBalance.toFixed(2)) : statementData.openingBalance.toFixed(2)}
               </span>
             </div>
 
-            <div className="p-2.5 bg-emerald-50/60 rounded-lg border border-emerald-100">
-              <span className="text-[11px] text-emerald-700 block uppercase font-medium">
+            <div className="p-2.5 bg-[var(--green-soft)]/60 rounded-lg border border-[var(--green-soft)]">
+              <span className="text-xs text-[var(--green)] block font-medium">
                 {isBn ? "মোট জমা (Inflows)" : "Total Inflows"}
               </span>
-              <span className="text-sm font-black text-emerald-800 tabular-nums">
+              <span className="text-sm font-bold text-emerald-800 tabular-nums">
                 +৳
                 {isBn
                   ? toBnDigits(
@@ -202,11 +202,11 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
               </span>
             </div>
 
-            <div className="p-2.5 bg-rose-50/60 rounded-lg border border-rose-100">
-              <span className="text-[11px] text-rose-700 block uppercase font-medium">
+            <div className="p-2.5 bg-[var(--red-soft)]/60 rounded-lg border border-[var(--red-soft)]">
+              <span className="text-xs text-[var(--red)] block font-medium">
                 {isBn ? "মোট খরচ (Outflows)" : "Total Outflows"}
               </span>
-              <span className="text-sm font-black text-rose-800 tabular-nums">
+              <span className="text-sm font-bold text-rose-800 tabular-nums">
                 -৳
                 {isBn
                   ? toBnDigits(
@@ -223,10 +223,10 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
             </div>
 
             <div className="p-2.5 bg-indigo-50/60 rounded-lg border border-indigo-100">
-              <span className="text-[11px] text-indigo-700 block uppercase font-medium">
+              <span className="text-xs text-indigo-700 block font-medium">
                 {isBn ? "সমাপনী ব্যালেন্স" : "Closing Balance"}
               </span>
-              <span className="text-sm font-black text-indigo-900 tabular-nums">
+              <span className="text-sm font-bold text-indigo-900 tabular-nums">
                 ৳{isBn ? toBnDigits(statementData.closingBalance.toFixed(2)) : statementData.closingBalance.toFixed(2)}
               </span>
             </div>
@@ -235,20 +235,20 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
       </div>
 
       {/* Statement Table with User Column */}
-      <div className="bg-white border border-slate-200 rounded-xl shadow-xs overflow-hidden">
+      <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-600 flex items-center justify-center gap-2">
-            <RefreshCw className="w-4 h-4 animate-spin text-slate-400" />
+          <div className="p-8 text-center text-xs text-[var(--ink-2)] flex items-center justify-center gap-2">
+            <RefreshCw className="w-4 h-4 animate-spin text-[var(--ink-3)]" />
             <span>{isBn ? "স্টেটমেন্ট লোড হচ্ছে..." : "Loading account statement..."}</span>
           </div>
         ) : statementData?.lines.length === 0 ? (
-          <div className="p-8 text-center text-xs text-slate-600">
+          <div className="p-8 text-center text-xs text-[var(--ink-2)]">
             {isBn ? "এই সময়ের মধ্যে কোনো লেনদেন পাওয়া যায়নি।" : "No transactions found in this period."}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[700px] text-xs text-left">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+              <thead className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] font-semibold">
                 <tr>
                   <th className="p-3">{isBn ? "তারিখ ও সময়" : "Date & Time"}</th>
                   <th className="p-3">{isBn ? "বিবরণ" : "Description"}</th>
@@ -258,10 +258,10 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
                   <th className="p-3">{isBn ? "লেনদেনকারী (User)" : "Created By"}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[var(--rule)]">
                 {statementData?.lines.map((l) => (
-                  <tr key={l.id} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-3 font-medium text-slate-600 whitespace-nowrap">
+                  <tr key={l.id} className="hover:bg-[var(--well)] transition-colors">
+                    <td className="p-3 font-medium text-[var(--ink-2)] whitespace-nowrap">
                       {new Date(l.occurredAt).toLocaleString("en-GB", {
                         timeZone: "Asia/Dhaka",
                         day: "2-digit",
@@ -271,38 +271,38 @@ export const AccountStatementTab: React.FC<AccountStatementTabProps> = ({ accoun
                         minute: "2-digit",
                       })}
                     </td>
-                    <td className="p-3 font-semibold text-slate-900 max-w-xs truncate">
+                    <td className="p-3 font-semibold text-[var(--ink)] max-w-xs truncate">
                       {l.description || "-"}
                     </td>
                     <td className="p-3 whitespace-nowrap">
-                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-700">
+                      <span className="px-2 py-0.5 rounded text-xs font-bold bg-[var(--well)] text-[var(--ink-2)]">
                         {l.source}
                       </span>
                     </td>
                     <td
                       className={`p-3 text-right tabular-nums font-bold whitespace-nowrap ${
-                        l.type === "INCOME" ? "text-emerald-600" : "text-rose-600"
+                        l.type === "INCOME" ? "text-[var(--green)]" : "text-[var(--red)]"
                       }`}
                     >
                       {l.type === "INCOME" ? "+" : "-"}৳
                       {isBn ? toBnDigits(l.amount.toFixed(2)) : l.amount.toFixed(2)}
                     </td>
-                    <td className="p-3 text-right tabular-nums font-black text-slate-900 whitespace-nowrap">
+                    <td className="p-3 text-right tabular-nums font-bold text-[var(--ink)] whitespace-nowrap">
                       ৳{isBn ? toBnDigits(l.runningBalance.toFixed(2)) : l.runningBalance.toFixed(2)}
                     </td>
                     <td className="p-3 whitespace-nowrap">
                       {l.userName ? (
                         <div className="flex items-center gap-1.5">
-                          <div className="w-6 h-6 rounded-full bg-slate-200 flex items-center justify-center text-xs font-bold text-slate-700">
+                          <div className="w-6 h-6 rounded-full bg-[var(--rule)] flex items-center justify-center text-xs font-bold text-[var(--ink-2)]">
                             {l.userName[0]?.toUpperCase()}
                           </div>
                           <div>
-                            <span className="font-bold text-slate-800 block text-xs">{l.userName}</span>
-                            <span className="text-[11px] text-slate-600 uppercase font-semibold">{l.userRole}</span>
+                            <span className="font-bold text-[var(--ink)] block text-xs">{l.userName}</span>
+                            <span className="text-xs text-[var(--ink-2)] font-semibold">{l.userRole}</span>
                           </div>
                         </div>
                       ) : (
-                        <span className="text-slate-600 text-xs">—</span>
+                        <span className="text-[var(--ink-2)] text-xs">—</span>
                       )}
                     </td>
                   </tr>

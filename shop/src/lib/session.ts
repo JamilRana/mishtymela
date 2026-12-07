@@ -4,10 +4,13 @@ import { Role } from "@prisma/client";
 
 export const SESSION_COOKIE_NAME = "sweet_shop_session";
 
-const secretKey =
-  process.env.AUTH_SECRET && process.env.AUTH_SECRET.length >= 32
-    ? process.env.AUTH_SECRET
-    : "mishtymela-secure-sweet-shop-production-secret-key-2026-auth";
+const rawSecret = process.env.AUTH_SECRET;
+const hasSecret = Boolean(rawSecret && rawSecret.length >= 32);
+if (!hasSecret && process.env.NODE_ENV === "production") {
+  // Fail closed: never sign sessions with a secret that lives in the source code.
+  throw new Error("AUTH_SECRET must be set to a random string of 32+ characters.");
+}
+const secretKey = hasSecret ? (rawSecret as string) : "dev-only-secret-never-use-in-production-0000";
 
 const JWT_SECRET = new TextEncoder().encode(secretKey);
 
@@ -17,6 +20,10 @@ export interface SessionPayload {
   email: string;
   role: Role;
   organizationId: string;
+  /** Matches User.tokenVersion; bumping that number ends every session of the user. */
+  tv?: number;
+  /** When the password was last entered (ms). Mobile refreshes cannot extend a session past 30 days from this. */
+  authAt?: number;
 }
 
 /**
@@ -49,6 +56,8 @@ export async function verifyToken(token: string): Promise<SessionPayload | null>
       email: payload.email as string,
       role: payload.role as Role,
       organizationId: payload.organizationId as string,
+      tv: typeof payload.tv === "number" ? payload.tv : 0,
+      authAt: typeof payload.authAt === "number" ? payload.authAt : undefined,
     };
   } catch {
     return null;

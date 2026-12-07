@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
 import { requireMobileAuth, signMobileToken } from "@/lib/auth";
 
+const MAX_SESSION_AGE_MS = 30 * 24 * 60 * 60 * 1000; // a phone must enter the password again at least every 30 days
+
 export async function POST(req: Request) {
   try {
     const session = await requireMobileAuth(req);
-    const { token, expiresAt } = await signMobileToken(session);
+    const authAt = session.authAt ?? Date.now();
+    if (Date.now() - authAt > MAX_SESSION_AGE_MS) {
+      throw new Error("Unauthorized: Please sign in again.");
+    }
+    const { token, expiresAt } = await signMobileToken({ ...session, authAt });
     return NextResponse.json({
       success: true,
       token,

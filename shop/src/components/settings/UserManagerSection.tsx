@@ -199,7 +199,7 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
       case "MANAGER":
         return (
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 border border-blue-200">
-            <ShieldCheck className="w-3 h-3 text-blue-600" />
+            <ShieldCheck className="w-3 h-3 text-[var(--accent)]" />
             Manager
           </span>
         );
@@ -207,8 +207,8 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
       case "STAFF":
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-            <Shield className="w-3 h-3 text-emerald-600" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-[var(--green-soft)]">
+            <Shield className="w-3 h-3 text-[var(--green)]" />
             POS Cashier
           </span>
         );
@@ -216,14 +216,14 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-xs space-y-4">
+    <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-lg p-5 space-y-4">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[var(--rule)]">
         <div className="flex items-center gap-2">
           <Users className="w-5 h-5 text-indigo-600" />
           <div>
-            <h2 className="text-sm font-bold text-slate-900">Role-Based Staff Management</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-sm font-bold text-[var(--ink)]">Role-Based Staff Management</h2>
+            <p className="text-xs text-[var(--ink-3)]">
               Manage cashiers, sweet production/store managers, and shop administrators
             </p>
           </div>
@@ -234,7 +234,7 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
             resetForm();
             setIsAddModalOpen(true);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-semibold shadow-xs transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent)] hover:opacity-90 text-white rounded-md text-xs font-semibold transition-colors self-start sm:self-auto"
         >
           <UserPlus className="w-3.5 h-3.5" />
           <span>{isBn ? "নতুন কর্মী যোগ" : "Add Staff Member"}</span>
@@ -242,12 +242,12 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
       </div>
 
       {/* Role Simulation Banner: Allows testing navigation restrictions */}
-      <div className="p-3 bg-gradient-to-r from-slate-50 to-blue-50/50 border border-slate-200 rounded-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+      <div className="p-3 bg-[var(--accent)]/50 border border-[var(--rule)] rounded-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
         <div>
-          <span className="font-bold text-slate-800 block sm:inline mr-2">
+          <span className="font-bold text-[var(--ink)] block sm:inline mr-2">
             {isBn ? "বর্তমান রোল প্রিভিউ:" : "Active Preview Role:"}
           </span>
-          <span className="text-slate-600 text-xs">
+          <span className="text-[var(--ink-2)] text-xs">
             {activeRole === "ADMIN" || activeRole === "OWNER"
               ? (isBn ? "সকল মডিউল উন্মুক্ত (সম্পূর্ণ সিস্টেম এক্সেস)" : "All Modules Unlocked (Full System Access)")
               : activeRole === "MANAGER"
@@ -256,7 +256,7 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
           </span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-xs text-slate-600 uppercase tracking-wider font-semibold">
+          <span className="text-xs text-[var(--ink-2)] font-semibold">
             {isBn ? "পরীক্ষা করুন:" : "Test As:"}
           </span>
           {(["ADMIN", "MANAGER", "CASHIER"] as const).map((r) => (
@@ -267,8 +267,8 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
               className={cn(
                 "px-2.5 py-1 rounded text-xs font-bold transition-all border",
                 activeRole === r
-                  ? "bg-slate-900 text-white border-slate-900 shadow-xs"
-                  : "bg-white text-slate-600 border-slate-300 hover:bg-slate-100"
+                  ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                  : "bg-[var(--sheet)] text-[var(--ink-2)] border-[var(--rule-strong)] hover:bg-[var(--well)]"
               )}
             >
               {r === "ADMIN" ? (isBn ? "অ্যাডমিন" : "Admin") : r === "MANAGER" ? (isBn ? "ম্যানেজার" : "Manager") : (isBn ? "ক্যাশিয়ার" : "Cashier")}
@@ -278,9 +278,9 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
       </div>
 
       {/* Staff Table */}
-      <div className="overflow-x-auto border border-slate-200 rounded-md">
+      <div className="overflow-x-auto border border-[var(--rule)] rounded-md">
         <table className="w-full min-w-[600px] text-left text-xs">
-          <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold uppercase text-xs tracking-wider">
+          <thead className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] font-semibold text-xs">
             <tr>
               <th className="py-2.5 px-3">{isBn ? "কর্মীর নাম" : "Staff Member"}</th>
               <th className="py-2.5 px-3">{isBn ? "যোগাযোগ" : "Contact"}</th>
@@ -289,22 +289,22 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
               <th className="py-2.5 px-3 text-right">{isBn ? "অ্যাকশন" : "Actions"}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[var(--rule)]">
             {users.map((u) => (
-              <tr key={u.id} className="hover:bg-slate-50/70 transition-colors">
+              <tr key={u.id} className="hover:bg-[var(--well)]/70 transition-colors">
                 <td className="py-2.5 px-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-slate-700 text-xs">
+                    <div className="w-7 h-7 rounded-full bg-[var(--well)] border border-[var(--rule)] flex items-center justify-center font-bold text-[var(--ink-2)] text-xs">
                       {u.name.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-900 block leading-tight">{u.name}</span>
-                      <span className="text-xs text-slate-500 font-mono mt-0.5">{u.email}</span>
+                      <span className="font-semibold text-[var(--ink)] block leading-tight">{u.name}</span>
+                      <span className="text-xs text-[var(--ink-3)] font-mono mt-0.5">{u.email}</span>
                     </div>
                   </div>
                 </td>
                 <td className="py-2.5 px-3">
-                  <span className="text-slate-600 font-mono text-xs">
+                  <span className="text-[var(--ink-2)] font-mono text-xs">
                     {u.phone || "—"}
                   </span>
                 </td>
@@ -316,18 +316,18 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                     className={cn(
                       "inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-semibold transition-colors",
                       u.active
-                        ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                        ? "bg-[var(--green-soft)] text-[var(--green)] hover:bg-emerald-100"
+                        : "bg-[var(--well)] text-[var(--ink-3)] hover:bg-[var(--rule)]"
                     )}
                     title="Click to toggle active status"
                   >
                     {u.active ? (
                       <>
-                        <CheckCircle className="w-3 h-3 text-emerald-600" /> Active
+                        <CheckCircle className="w-3 h-3 text-[var(--green)]" /> Active
                       </>
                     ) : (
                       <>
-                        <XCircle className="w-3 h-3 text-slate-400" /> Disabled
+                        <XCircle className="w-3 h-3 text-[var(--ink-3)]" /> Disabled
                       </>
                     )}
                   </button>
@@ -340,7 +340,7 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                         setEditingUser({ ...u });
                         setError(null);
                       }}
-                      className="p-1 text-slate-400 hover:text-blue-600 rounded transition-colors"
+                      className="p-1 text-[var(--ink-3)] hover:text-[var(--accent)] rounded transition-colors"
                       title="Edit staff details"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                         setError(null);
                         setResetPasswordSuccess(null);
                       }}
-                      className="p-1 text-slate-400 hover:text-amber-600 rounded transition-colors"
+                      className="p-1 text-[var(--ink-3)] hover:text-[var(--amber)] rounded transition-colors"
                       title={isBn ? "পাসওয়ার্ড রিসেট করুন" : "Reset Password"}
                     >
                       <Key className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                     <button
                       type="button"
                       onClick={() => handleDeleteUser(u.id)}
-                      className="p-1 text-slate-400 hover:text-rose-600 rounded transition-colors"
+                      className="p-1 text-[var(--ink-3)] hover:text-[var(--red)] rounded transition-colors"
                       title="Remove staff member"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -376,32 +376,32 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
 
       {/* Role Capabilities Reference Card */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 text-xs">
-        <div className="p-3 bg-slate-50 border border-slate-200 rounded-md space-y-1">
+        <div className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-md space-y-1">
           <div className="flex items-center gap-1.5 font-bold text-purple-900">
             <ShieldAlert className="w-3.5 h-3.5 text-purple-600" />
             <span>Admin / Owner</span>
           </div>
-          <p className="text-slate-600 text-xs leading-relaxed">
+          <p className="text-[var(--ink-2)] text-xs leading-relaxed">
             Full system control. View financial accounts, manage bank balances, staff roles, and shop configuration.
           </p>
         </div>
 
-        <div className="p-3 bg-slate-50 border border-slate-200 rounded-md space-y-1">
+        <div className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-md space-y-1">
           <div className="flex items-center gap-1.5 font-bold text-blue-900">
-            <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>Store / Kitchen Manager</span>
           </div>
-          <p className="text-slate-600 text-xs leading-relaxed">
+          <p className="text-[var(--ink-2)] text-xs leading-relaxed">
             Permitted access to POS Terminal, Products/Sweets Catalog, and Inventory Stock management only.
           </p>
         </div>
 
-        <div className="p-3 bg-slate-50 border border-slate-200 rounded-md space-y-1">
+        <div className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-md space-y-1">
           <div className="flex items-center gap-1.5 font-bold text-emerald-900">
-            <Shield className="w-3.5 h-3.5 text-emerald-600" />
+            <Shield className="w-3.5 h-3.5 text-[var(--green)]" />
             <span>Counter POS Cashier</span>
           </div>
-          <p className="text-slate-600 text-xs leading-relaxed">
+          <p className="text-[var(--ink-2)] text-xs leading-relaxed">
             Permitted access to POS Checkout Counter only. Restricted from all back-office admin and reports.
           </p>
         </div>
@@ -409,67 +409,67 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
 
       {/* Add Staff Modal */}
       {isAddModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-5 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <UserPlus className="w-4 h-4 text-blue-600" />
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 animate-in fade-in">
+          <div className="bg-[var(--sheet)] rounded-lg shadow-xl w-full max-w-md p-5 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)] mb-4">
+              <h3 className="font-bold text-[var(--ink)] text-sm flex items-center gap-2">
+                <UserPlus className="w-4 h-4 text-[var(--accent)]" />
                 Add New Staff Member
               </h3>
               <button
                 type="button"
                 onClick={() => setIsAddModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[var(--ink-3)] hover:text-[var(--ink-2)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {error && (
-              <div className="mb-3 p-2.5 bg-rose-50 border border-rose-200 rounded text-xs text-rose-700 flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <div className="mb-3 p-2.5 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded text-xs text-[var(--red)] flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
                 <span>{error}</span>
               </div>
             )}
 
             <form onSubmit={handleCreateUser} className="space-y-3 text-xs">
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Full Name</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Kamal Uddin"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Email (Login ID)</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Email (Login ID)</label>
                 <input
                   type="email"
                   required
                   placeholder="e.g. kamal@mouchaksweets.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-medium block mb-1">Contact Phone</label>
+                <label className="text-[var(--ink-2)] font-medium block mb-1">Contact Phone</label>
                 <input
                   type="text"
                   placeholder="e.g. 017xxxxxxxx"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Password</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Password</label>
                 <input
                   type="password"
                   required
@@ -477,16 +477,16 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                   placeholder="Minimum 6 characters"
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Assigned Role</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Assigned Role</label>
                 <select
                   value={formData.role}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value as Role })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] bg-[var(--sheet)]"
                 >
                   <option value="CASHIER">POS Cashier (Counter Checkout Only)</option>
                   <option value="MANAGER">Store / Kitchen Manager (Inventory, Sweet Production & Reports)</option>
@@ -500,25 +500,25 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                   id="active-toggle"
                   checked={formData.active}
                   onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
-                  className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="rounded text-[var(--accent)] focus:ring-[var(--accent)] w-4 h-4"
                 />
-                <label htmlFor="active-toggle" className="text-slate-700 font-medium cursor-pointer">
+                <label htmlFor="active-toggle" className="text-[var(--ink-2)] font-medium cursor-pointer">
                   Account is Active & Permitted to Login
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 mt-4">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--rule)] mt-4">
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-md font-semibold"
+                  className="px-3 py-1.5 bg-[var(--sheet)] border border-[var(--rule-strong)] hover:bg-[var(--well)] text-[var(--ink-2)] rounded-md font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-md font-bold shadow-xs"
+                  className="px-4 py-1.5 bg-[var(--accent)] hover:opacity-90 disabled:opacity-50 text-white rounded-md font-bold"
                 >
                   {isSubmitting ? "Creating..." : "Create Staff"}
                 </button>
@@ -530,80 +530,80 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
 
       {/* Edit Staff Modal */}
       {editingUser && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-5 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <Edit2 className="w-4 h-4 text-blue-600" />
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 animate-in fade-in">
+          <div className="bg-[var(--sheet)] rounded-lg shadow-xl w-full max-w-md p-5 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)] mb-4">
+              <h3 className="font-bold text-[var(--ink)] text-sm flex items-center gap-2">
+                <Edit2 className="w-4 h-4 text-[var(--accent)]" />
                 Edit Staff Member
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingUser(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[var(--ink-3)] hover:text-[var(--ink-2)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {error && (
-              <div className="mb-3 p-2.5 bg-rose-50 border border-rose-200 rounded text-xs text-rose-700 flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <div className="mb-3 p-2.5 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded text-xs text-[var(--red)] flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
                 <span>{error}</span>
               </div>
             )}
 
             <form onSubmit={handleUpdateUser} className="space-y-3 text-xs">
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Full Name</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={editingUser.name}
                   onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Email</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Email</label>
                 <input
                   type="email"
                   required
                   value={editingUser.email}
                   onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-medium block mb-1">Contact Phone</label>
+                <label className="text-[var(--ink-2)] font-medium block mb-1">Contact Phone</label>
                 <input
                   type="text"
                   value={editingUser.phone}
                   onChange={(e) => setEditingUser({ ...editingUser, phone: e.target.value })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-medium block mb-1">New Password (leave blank to keep current)</label>
+                <label className="text-[var(--ink-2)] font-medium block mb-1">New Password (leave blank to keep current)</label>
                 <input
                   type="password"
                   minLength={6}
                   placeholder="Leave empty to keep unchanged"
                   value={editPassword}
                   onChange={(e) => setEditPassword(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="text-slate-600 font-semibold block mb-1">Assigned Role</label>
+                <label className="text-[var(--ink-2)] font-semibold block mb-1">Assigned Role</label>
                 <select
                   value={editingUser.role}
                   onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value as Role })}
-                  className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="w-full px-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-[var(--accent)] bg-[var(--sheet)]"
                 >
                   <option value="CASHIER">POS Cashier (Counter Checkout Only)</option>
                   <option value="MANAGER">Store / Kitchen Manager (Inventory & Reports)</option>
@@ -617,25 +617,25 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                   id="edit-active-toggle"
                   checked={editingUser.active}
                   onChange={(e) => setEditingUser({ ...editingUser, active: e.target.checked })}
-                  className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="rounded text-[var(--accent)] focus:ring-[var(--accent)] w-4 h-4"
                 />
-                <label htmlFor="edit-active-toggle" className="text-slate-700 font-medium cursor-pointer">
+                <label htmlFor="edit-active-toggle" className="text-[var(--ink-2)] font-medium cursor-pointer">
                   Account is Active
                 </label>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 mt-4">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--rule)] mt-4">
                 <button
                   type="button"
                   onClick={() => setEditingUser(null)}
-                  className="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-md font-semibold"
+                  className="px-3 py-1.5 bg-[var(--sheet)] border border-[var(--rule-strong)] hover:bg-[var(--well)] text-[var(--ink-2)] rounded-md font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-md font-bold shadow-xs"
+                  className="px-4 py-1.5 bg-[var(--accent)] hover:opacity-90 disabled:opacity-50 text-white rounded-md font-bold"
                 >
                   {isSubmitting ? "Saving..." : "Save Changes"}
                 </button>
@@ -646,57 +646,57 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
       )}
       {/* Reset Password Modal */}
       {resetPasswordUser && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md p-5 animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <Key className="w-4 h-4 text-amber-600" />
+        <div className="fixed inset-0 bg-slate-900/60 flex items-center justify-center p-4 z-50 animate-in fade-in">
+          <div className="bg-[var(--sheet)] rounded-lg shadow-xl w-full max-w-md p-5 animate-in zoom-in-95">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)] mb-4">
+              <h3 className="font-bold text-[var(--ink)] text-sm flex items-center gap-2">
+                <Key className="w-4 h-4 text-[var(--amber)]" />
                 <span>
                   {isBn ? "পাসওয়ার্ড রিসেট: " : "Reset Password for: "}
-                  <span className="text-blue-600">{resetPasswordUser.name}</span>
+                  <span className="text-[var(--accent)]">{resetPasswordUser.name}</span>
                 </span>
               </h3>
               <button
                 type="button"
                 onClick={() => setResetPasswordUser(null)}
-                className="text-slate-400 hover:text-slate-600"
+                className="text-[var(--ink-3)] hover:text-[var(--ink-2)]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {resetPasswordSuccess && (
-              <div className="mb-3 p-2.5 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-800 flex items-center gap-1.5">
-                <CheckCircle className="w-4 h-4 shrink-0 text-emerald-600" />
+              <div className="mb-3 p-2.5 bg-[var(--green-soft)] border border-[var(--green-soft)] rounded text-xs text-emerald-800 flex items-center gap-1.5">
+                <CheckCircle className="w-4 h-4 shrink-0 text-[var(--green)]" />
                 <span>{resetPasswordSuccess}</span>
               </div>
             )}
 
             {error && (
-              <div className="mb-3 p-2.5 bg-rose-50 border border-rose-200 rounded text-xs text-rose-700 flex items-center gap-1.5">
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+              <div className="mb-3 p-2.5 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded text-xs text-[var(--red)] flex items-center gap-1.5">
+                <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
                 <span>{error}</span>
               </div>
             )}
 
             <form onSubmit={handleResetPasswordSubmit} className="space-y-3 text-xs">
-              <div className="p-2.5 bg-slate-50 border border-slate-200 rounded text-slate-600 space-y-1">
+              <div className="p-2.5 bg-[var(--well)] border border-[var(--rule)] rounded text-[var(--ink-2)] space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-400 font-semibold">{isBn ? "ইউজার ইমেইল" : "User Email"}:</span>
-                  <span className="font-mono font-medium text-slate-800">{resetPasswordUser.email}</span>
+                  <span className="text-[var(--ink-3)] font-semibold">{isBn ? "ইউজার ইমেইল" : "User Email"}:</span>
+                  <span className="font-mono font-medium text-[var(--ink)]">{resetPasswordUser.email}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400 font-semibold">{isBn ? "ইউজার রোল" : "Assigned Role"}:</span>
-                  <span className="font-semibold text-slate-800">{resetPasswordUser.role}</span>
+                  <span className="text-[var(--ink-3)] font-semibold">{isBn ? "ইউজার রোল" : "Assigned Role"}:</span>
+                  <span className="font-semibold text-[var(--ink)]">{resetPasswordUser.role}</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-slate-700 font-bold block mb-1">
+                <label className="text-[var(--ink-2)] font-bold block mb-1">
                   {isBn ? "নতুন পাসওয়ার্ড নির্ধারণ করুন" : "Set New Password"} *
                 </label>
                 <div className="relative">
-                  <Key className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Key className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
@@ -704,28 +704,28 @@ export const UserManagerSection: React.FC<{ users: StaffUser[] }> = ({
                     placeholder={isBn ? "কমপক্ষে ৬ অক্ষর" : "Minimum 6 characters"}
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium"
+                    className="w-full pl-9 pr-3 py-2 border border-[var(--rule-strong)] rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium"
                   />
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-xs text-[var(--ink-3)] mt-1">
                   {isBn
                     ? "রিসেট করার পর ব্যবহারকারী এই নতুন পাসওয়ার্ড দিয়ে তাৎক্ষণিক লগইন করতে পারবেন।"
                     : "The staff member can immediately log in with this new password."}
                 </p>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 mt-4">
+              <div className="flex justify-end gap-2 pt-3 border-t border-[var(--rule)] mt-4">
                 <button
                   type="button"
                   onClick={() => setResetPasswordUser(null)}
-                  className="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-md font-semibold"
+                  className="px-3 py-1.5 bg-[var(--sheet)] border border-[var(--rule-strong)] hover:bg-[var(--well)] text-[var(--ink-2)] rounded-md font-semibold"
                 >
                   {isBn ? "বাতিল" : "Cancel"}
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-1.5 bg-amber-600 hover:bg-amber-700 disabled:bg-amber-400 text-white rounded-md font-bold shadow-xs flex items-center gap-1.5"
+                  className="px-4 py-1.5 bg-[var(--accent)] hover:opacity-90 disabled:bg-amber-400 text-white rounded-md font-bold flex items-center gap-1.5"
                 >
                   <Key className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? (isBn ? "রিসেট হচ্ছে..." : "Resetting...") : (isBn ? "পাসওয়ার্ড রিসেট করুন" : "Reset Password")}</span>

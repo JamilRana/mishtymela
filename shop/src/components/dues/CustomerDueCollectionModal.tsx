@@ -129,19 +129,19 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-[var(--sheet)] p-6 shadow-2xl border border-[var(--rule)] max-h-[90vh] overflow-y-auto">
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--rule)] mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-[var(--r-sm)] bg-[var(--amber-soft)] text-[var(--amber)] flex items-center justify-center font-bold">
                 <ArrowDownLeft className="w-5 h-5" />
               </div>
               <div>
-                <Dialog.Title className="text-xl font-bold text-slate-900">
+                <Dialog.Title className="text-xl font-bold text-[var(--ink)]">
                   {isBn ? "কাস্টমারের বাকি আদায়" : "Collect Customer Due"}
                 </Dialog.Title>
-                <Dialog.Description className="text-xs text-slate-500 mt-0.5">
+                <Dialog.Description className="text-xs text-[var(--ink-3)] mt-0.5">
                   {isBn
                     ? "বাকি পরিশোধ গ্রহণ ও ক্যাশ/ব্যাংক অ্যাকাউন্টে পোস্টিং"
                     : "Receive due repayment and credit chosen financial account"}
@@ -150,14 +150,14 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
             </div>
             <button
               onClick={() => onOpenChange(false)}
-              className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
+              className="p-2 text-[var(--ink-3)] hover:text-[var(--ink-2)] rounded-full hover:bg-[var(--well)] transition"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200 flex items-center gap-2">
+            <div className="mb-4 p-3 bg-[var(--red-soft)] text-[var(--red)] text-xs rounded-[var(--r-sm)] border border-[var(--red-soft)] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -166,14 +166,14 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Customer Select */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                 {isBn ? "কাস্টমার নির্বাচন করুন" : "Select Customer"} *
               </label>
               <select
                 required
                 value={customerId}
                 onChange={(e) => handleCustomerChange(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold"
+                className="w-full px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold"
               >
                 <option value="">{isBn ? "কাস্টমার নির্বাচন করুন..." : "Select Customer..."}</option>
                 {customers.map((c) => (
@@ -186,10 +186,10 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
 
             {/* Customer Info Box */}
             {selectedCustomer && (
-              <div className="p-3 bg-amber-50/50 rounded-xl border border-amber-200/80 flex items-center justify-between text-xs">
+              <div className="p-3 bg-[var(--amber-soft)]/50 rounded-[var(--r-sm)] border border-[var(--amber-soft)]/80 flex items-center justify-between text-xs">
                 <div>
-                  <span className="text-slate-500 block">{isBn ? "বর্তমান বাকি ব্যালেন্স:" : "Current Outstanding Due:"}</span>
-                  <span className="text-base font-bold text-red-600 font-mono">
+                  <span className="text-[var(--ink-3)] block">{isBn ? "বর্তমান বাকি ব্যালেন্স:" : "Current Outstanding Due:"}</span>
+                  <span className="text-base font-bold text-[var(--red)] font-mono">
                     <MoneyText amount={selectedCustomer.currentDue} />
                   </span>
                 </div>
@@ -197,7 +197,7 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
                   <button
                     type="button"
                     onClick={handlePayFullDue}
-                    className="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-lg shadow-xs transition"
+                    className="px-3 py-1 bg-[var(--accent)] hover:opacity-90 text-white font-bold text-xs rounded-lg transition"
                   >
                     {isBn ? "সম্পূর্ণ বাকি পরিশোধ" : "Pay Full Due"}
                   </button>
@@ -208,11 +208,11 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
             {/* Amount & Account */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "আদায়কৃত টাকা (৳)" : "Repayment Amount (৳)"} *
                 </label>
                 <div className="relative">
-                  <DollarSign className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <DollarSign className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-2.5" />
                   <input
                     type="number"
                     step="any"
@@ -220,22 +220,22 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="0"
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono font-bold text-emerald-700"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono font-bold text-[var(--green)]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "জমা নেওয়ার মাধ্যম (Account)" : "Payment Account"} *
                 </label>
                 <div className="relative">
-                  <Wallet className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Wallet className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-2.5" />
                   <select
                     required
                     value={accountId}
                     onChange={(e) => setAccountId(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-semibold"
                   >
                     {accounts.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -250,23 +250,23 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
             {/* Date & Note */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "আদায়ের তারিখ" : "Payment Date"} *
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Calendar className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-2.5" />
                   <input
                     type="date"
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "নোট / রসিদ বিবরণ" : "Note / Remarks"}
                 </label>
                 <input
@@ -274,34 +274,34 @@ export const CustomerDueCollectionModal: React.FC<CustomerDueCollectionModalProp
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder={isBn ? "যেমন: মাসিক বকেয়া পরিশোধ" : "e.g. Monthly settlement"}
-                  className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full px-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             </div>
 
             {/* Balance Preview */}
             {selectedCustomer && Number(amount) > 0 && (
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex justify-between text-xs">
-                <span className="text-slate-500">{isBn ? "পরিশোধের পর অবশিষ্ট বাকি:" : "Remaining Due After:"}</span>
-                <span className="font-mono font-bold text-slate-800">
+              <div className="p-3 bg-[var(--well)] rounded-[var(--r-sm)] border border-[var(--rule)] flex justify-between text-xs">
+                <span className="text-[var(--ink-3)]">{isBn ? "পরিশোধের পর অবশিষ্ট বাকি:" : "Remaining Due After:"}</span>
+                <span className="font-mono font-bold text-[var(--ink)]">
                   <MoneyText amount={remainingDueAfter} />
                 </span>
               </div>
             )}
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--rule)]">
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition"
+                className="px-4 py-2 text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--well)] rounded-[var(--r-sm)] transition"
               >
                 {isBn ? "বাতিল" : "Cancel"}
               </button>
               <button
                 type="submit"
                 disabled={isPending}
-                className="px-5 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[var(--accent)] hover:opacity-90 rounded-[var(--r-sm)] transition disabled:opacity-50 flex items-center gap-1.5"
               >
                 {isPending && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                 {isBn ? "আদায় সংরক্ষণ ও রসিদ তৈরি" : "Record Collection & Receipt"}

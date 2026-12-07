@@ -81,12 +81,12 @@ export function OrderDeliveryModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-[var(--r-sm)] bg-emerald-500/10 text-[var(--green)] flex items-center justify-center font-bold">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
@@ -126,13 +126,13 @@ export function OrderDeliveryModal({
                   <MoneyText amount={order.total} />
                 </span>
               </div>
-              <div className="flex justify-between text-emerald-600">
+              <div className="flex justify-between text-[var(--green)]">
                 <span>অগ্রিম প্রদানকৃত:</span>
                 <span className="font-mono font-semibold">
                   <MoneyText amount={order.advancePaid} />
                 </span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-rose-600 pt-1 border-t">
+              <div className="flex justify-between text-sm font-bold text-[var(--red)] pt-1 border-t">
                 <span>বকেয়া বাকি (Due Balance):</span>
                 <span className="font-mono">
                   <MoneyText amount={order.dueBalance} />
@@ -158,7 +158,7 @@ export function OrderDeliveryModal({
                 <button
                   type="button"
                   onClick={() => setPaidAmount(order.dueBalance)}
-                  className="absolute right-2 top-2 text-[10px] bg-muted px-2 py-1 rounded font-medium hover:bg-muted/80"
+                  className="absolute right-2 top-2 text-xs bg-muted px-2 py-1 rounded font-medium hover:bg-muted/80"
                 >
                   Full Due
                 </button>

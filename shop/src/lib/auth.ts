@@ -22,10 +22,11 @@ export async function requireAuth(): Promise<SessionPayload> {
   if (!s?.userId) throw new Error("Unauthorized: Active session required.");
   const u = await prisma.user.findUnique({
     where: { id: s.userId },
-    select: { name: true, email: true, role: true, active: true, organizationId: true },
+    select: { name: true, email: true, role: true, active: true, organizationId: true, tokenVersion: true },
   });
   if (!u || !u.active) throw new Error("Unauthorized: Account is inactive.");
-  return { userId: s.userId, name: u.name, email: u.email, role: u.role, organizationId: u.organizationId };
+  if (u.tokenVersion !== (s.tv ?? 0)) throw new Error("Unauthorized: Session was ended. Please sign in again.");
+  return { userId: s.userId, name: u.name, email: u.email, role: u.role, organizationId: u.organizationId, tv: u.tokenVersion, authAt: s.authAt };
 }
 
 export async function requireRole(allowedRoles: Role[]): Promise<SessionPayload> {
@@ -43,8 +44,9 @@ export async function requireMobileAuth(req: Request): Promise<SessionPayload> {
   if (!s?.userId) throw new Error("Unauthorized: Invalid or expired token.");
   const u = await prisma.user.findUnique({
     where: { id: s.userId },
-    select: { name: true, email: true, role: true, active: true, organizationId: true },
+    select: { name: true, email: true, role: true, active: true, organizationId: true, tokenVersion: true },
   });
   if (!u || !u.active) throw new Error("Unauthorized: Account is inactive.");
-  return { userId: s.userId, name: u.name, email: u.email, role: u.role, organizationId: u.organizationId };
+  if (u.tokenVersion !== (s.tv ?? 0)) throw new Error("Unauthorized: Session was ended. Please sign in again.");
+  return { userId: s.userId, name: u.name, email: u.email, role: u.role, organizationId: u.organizationId, tv: u.tokenVersion, authAt: s.authAt };
 }

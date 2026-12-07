@@ -116,17 +116,17 @@ export const TxCategorySettingsSection: React.FC<{
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs flex flex-col justify-between">
+    <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] p-5 flex flex-col justify-between">
       <div>
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-slate-200 mb-4 gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[var(--rule)] mb-4 gap-2">
           <div className="flex items-center gap-2">
-            <Tags className="w-4 h-4 text-slate-700" />
-            <h2 className="text-sm font-bold text-slate-900">
+            <Tags className="w-4 h-4 text-[var(--ink-2)]" />
+            <h2 className="text-sm font-bold text-[var(--ink)]">
               {isBn ? "আয় ও ব্যয় লেনদেন ক্যাটেগরি" : "Income & Expense Categories"}
             </h2>
           </div>
-          <span className="text-xs text-slate-500 font-semibold">
+          <span className="text-xs text-[var(--ink-3)] font-semibold">
             {isBn
               ? `${toBnDigits(categories.length)}টি লেনদেন ক্যাটেগরি`
               : `${categories.length} transaction categories`}
@@ -145,7 +145,7 @@ export const TxCategorySettingsSection: React.FC<{
               "inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all",
               activeTab === "EXPENSE"
                 ? "bg-rose-600 text-white shadow-2xs"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                : "bg-[var(--well)] text-[var(--ink-2)] hover:bg-[var(--rule)]"
             )}
           >
             <TrendingDown className="w-3.5 h-3.5" />
@@ -165,7 +165,7 @@ export const TxCategorySettingsSection: React.FC<{
               "inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all",
               activeTab === "INCOME"
                 ? "bg-emerald-600 text-white shadow-2xs"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                : "bg-[var(--well)] text-[var(--ink-2)] hover:bg-[var(--rule)]"
             )}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -181,8 +181,8 @@ export const TxCategorySettingsSection: React.FC<{
             className={cn(
               "px-3 py-1.5 rounded-lg text-xs font-bold transition-all",
               activeTab === "ALL"
-                ? "bg-slate-900 text-white shadow-2xs"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                ? "bg-[var(--accent)] text-white shadow-2xs"
+                : "bg-[var(--well)] text-[var(--ink-2)] hover:bg-[var(--rule)]"
             )}
           >
             {isBn ? "সকল" : "All"} ({isBn ? toBnDigits(categories.length) : categories.length})
@@ -190,8 +190,8 @@ export const TxCategorySettingsSection: React.FC<{
         </div>
 
         {error && (
-          <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-700 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+          <div className="mb-4 p-3 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded-lg text-xs text-[var(--red)] flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
             <span>{error}</span>
           </div>
         )}
@@ -212,7 +212,7 @@ export const TxCategorySettingsSection: React.FC<{
             }
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
-            className="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/30 font-medium"
+            className="flex-1 px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-lg focus:bg-[var(--sheet)] focus:outline-none focus:ring-2 focus:ring-blue-600/30 font-medium"
           />
 
           <div className="flex items-center gap-1.5">
@@ -220,7 +220,7 @@ export const TxCategorySettingsSection: React.FC<{
               value={newType}
               onChange={(e) => setNewType(e.target.value as "INCOME" | "EXPENSE")}
               aria-label={isBn ? "ক্যাটেগরির ধরন" : "Category Type"}
-              className="px-2.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30"
+              className="px-2.5 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-lg font-bold text-[var(--ink-2)] focus:outline-none focus:ring-2 focus:ring-blue-600/30"
             >
               <option value="EXPENSE">{isBn ? "খরচ (Expense)" : "Expense"}</option>
               <option value="INCOME">{isBn ? "আয় (Income)" : "Income"}</option>
@@ -229,7 +229,7 @@ export const TxCategorySettingsSection: React.FC<{
             <button
               type="submit"
               disabled={isSubmitting || !newName.trim()}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg shadow-2xs disabled:opacity-50 transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-[var(--accent)] hover:opacity-90 text-white text-xs font-bold rounded-lg shadow-2xs disabled:opacity-50 transition-colors shrink-0"
             >
               <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>{isBn ? "যোগ করুন" : "Add"}</span>
@@ -238,9 +238,9 @@ export const TxCategorySettingsSection: React.FC<{
         </form>
 
         {/* Categories List */}
-        <div className="divide-y divide-slate-100 max-h-72 overflow-y-auto pr-1">
+        <div className="divide-y divide-[var(--rule)] max-h-72 overflow-y-auto pr-1">
           {filteredCategories.length === 0 ? (
-            <div className="py-8 text-center text-slate-400">
+            <div className="py-8 text-center text-[var(--ink-3)]">
               <p className="text-xs font-medium">
                 {isBn ? "কোনো ক্যাটেগরি পাওয়া যায়নি।" : "No categories found."}
               </p>
@@ -253,7 +253,7 @@ export const TxCategorySettingsSection: React.FC<{
               return (
                 <div
                   key={c.id}
-                  className="py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 px-2 rounded-lg transition-colors"
+                  className="py-2.5 flex items-center justify-between gap-3 hover:bg-[var(--well)]/70 px-2 rounded-lg transition-colors"
                 >
                   {isEditing ? (
                     <div className="flex items-center gap-2 flex-1">
@@ -272,7 +272,7 @@ export const TxCategorySettingsSection: React.FC<{
                         type="button"
                         onClick={() => handleUpdate(c.id)}
                         disabled={isSubmitting || !editingName.trim()}
-                        className="p-1 text-emerald-600 hover:bg-emerald-50 rounded"
+                        className="p-1 text-[var(--green)] hover:bg-[var(--green-soft)] rounded"
                         title={isBn ? "সংরক্ষণ" : "Save"}
                       >
                         <Check className="w-4 h-4 stroke-[2.5]" />
@@ -280,7 +280,7 @@ export const TxCategorySettingsSection: React.FC<{
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="p-1 text-slate-400 hover:bg-slate-100 rounded"
+                        className="p-1 text-[var(--ink-3)] hover:bg-[var(--well)] rounded"
                         title={isBn ? "বাতিল" : "Cancel"}
                       >
                         <X className="w-4 h-4" />
@@ -290,19 +290,19 @@ export const TxCategorySettingsSection: React.FC<{
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={cn(
-                          "text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded tracking-wider shrink-0",
+                          "text-xs font-bold px-1.5 py-0.5 rounded shrink-0",
                           isExpense
-                            ? "bg-rose-50 text-rose-700 border border-rose-200/60"
-                            : "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                            ? "bg-[var(--red-soft)] text-[var(--red)] border border-[var(--red-soft)]/60"
+                            : "bg-[var(--green-soft)] text-[var(--green)] border border-[var(--green-soft)]/60"
                         )}
                       >
                         {isExpense ? (isBn ? "ব্যয়" : "EXPENSE") : isBn ? "আয়" : "INCOME"}
                       </span>
-                      <span className="font-bold text-slate-900 text-xs truncate">
+                      <span className="font-bold text-[var(--ink)] text-xs truncate">
                         {c.name}
                       </span>
                       {c.txCount !== undefined && c.txCount > 0 && (
-                        <span className="text-[10px] text-slate-400 font-mono bg-slate-100 px-1.5 py-0.5 rounded">
+                        <span className="text-xs text-[var(--ink-3)] font-mono bg-[var(--well)] px-1.5 py-0.5 rounded">
                           {isBn ? `${toBnDigits(c.txCount)}টি লেনদেন` : `${c.txCount} txs`}
                         </span>
                       )}
@@ -317,7 +317,7 @@ export const TxCategorySettingsSection: React.FC<{
                           setEditingId(c.id);
                           setEditingName(c.name);
                         }}
-                        className="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                        className="p-1 text-[var(--ink-3)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] rounded transition-colors"
                         title={isBn ? "সম্পাদনা" : "Edit"}
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -325,7 +325,7 @@ export const TxCategorySettingsSection: React.FC<{
                       <button
                         type="button"
                         onClick={() => setDeletingCategory(c)}
-                        className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors"
+                        className="p-1 text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] rounded transition-colors"
                         title={isBn ? "মুছুন" : "Delete"}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -350,13 +350,13 @@ export const TxCategorySettingsSection: React.FC<{
           isBn ? (
             <>
               আপনি কি নিশ্চিতভাবে{" "}
-              <strong className="text-slate-900">{deletingCategory?.name}</strong> মুছে
+              <strong className="text-[var(--ink)]">{deletingCategory?.name}</strong> মুছে
               ফেলতে চান? এর সাথে যুক্ত বিদ্যমান লেনদেনগুলো আনক্যাটেগোরাইজড হবে।
             </>
           ) : (
             <>
               Are you sure you want to delete category{" "}
-              <strong className="text-slate-900">{deletingCategory?.name}</strong>? Any
+              <strong className="text-[var(--ink)]">{deletingCategory?.name}</strong>? Any
               recorded transactions under this category will remain intact as uncategorized.
             </>
           )

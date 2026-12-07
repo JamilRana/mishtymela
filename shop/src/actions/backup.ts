@@ -4,6 +4,7 @@ import { prisma, TX_OPTIONS } from "@/lib/prisma";
 import { requireRole } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import { put, list, del } from "@vercel/blob";
+import { encryptBackup, decryptBackup, hasBackupKey, BACKUP_PREFIX } from "@/lib/backup-crypto";
 
 export interface BackupMetadata {
   version: string;
@@ -110,6 +111,9 @@ export async function createDatabaseBackupAction() {
     prisma.payrollRecord.findMany({ where: { organizationId: orgId } }),
   ]);
 
+  // Password hashes never leave the database, not even in backups.
+  const safeUsers = users.map(({ passwordHash: _ph, ...u }) => u);
+
   const timestamp = new Date().toISOString();
   const dateFormatted = timestamp.slice(0, 10);
   const timeFormatted = timestamp.slice(11, 19).replace(/:/g, "-");
@@ -136,7 +140,7 @@ export async function createDatabaseBackupAction() {
     },
     data: {
       organization: org,
-      users,
+      users: safeUsers,
       categories,
       brands,
       units,
@@ -173,9 +177,13 @@ export async function createDatabaseBackupAction() {
   // Upload to Vercel Blob Storage if configured
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
-      const blob = await put(filename, jsonString, {
-        access: "public",
-        contentType: "application/json",
+      if (!hasBackupKey()) {
+        throw new Error("BACKUP_ENCRYPTION_KEY is not set: the cloud copy was skipped. Download the file instead.");
+      }
+      const blob = await put(`${filename}.enc`, encryptBackup(jsonString), {
+        access: "public", // the file is AES-256-GCM encrypted; the key stays on the server
+        contentType: "application/octet-stream",
+        addRandomSuffix: true,
       });
       blobUrl = blob.url;
     } catch (err: any) {
@@ -275,6 +283,13 @@ export async function restoreDatabaseBackupAction(input: {
 
   // If URL provided, fetch from Blob
   if (!content && input.backupUrl) {
+    let host = "";
+    try {
+      host = new URL(input.backupUrl).hostname;
+    } catch {}
+    if (!host.endsWith(".blob.vercel-storage.com")) {
+      throw new Error("Backup URL must point to your Vercel Blob storage.");
+    }
     const res = await fetch(input.backupUrl);
     if (!res.ok) {
       throw new Error(`Failed to download backup file from storage (HTTP ${res.status})`);
@@ -284,6 +299,9 @@ export async function restoreDatabaseBackupAction(input: {
 
   if (!content) {
     throw new Error("No backup content provided to restore");
+  }
+  if (content.startsWith(BACKUP_PREFIX)) {
+    content = decryptBackup(content);
   }
 
   let payload: BackupPayload;
@@ -412,10 +430,12 @@ export async function restoreDatabaseBackupAction(input: {
 
       // 5. Restore Contacts
       for (const c of data.contacts || []) {
+        // Keep every column (dues, credit limits, salary data), not just the contact details.
+        const { id, organizationId: _org, ...fields } = c;
         await tx.contact.upsert({
-          where: { id: c.id },
-          create: { id: c.id, name: c.name, type: c.type, phone: c.phone, email: c.email, address: c.address, organizationId: targetOrgId },
-          update: { name: c.name, type: c.type, phone: c.phone, email: c.email, address: c.address },
+          where: { id },
+          create: { id, ...fields, organizationId: targetOrgId },
+          update: fields,
         });
       }
 
@@ -484,6 +504,30 @@ export async function restoreDatabaseBackupAction(input: {
           skipDuplicates: true,
         });
       }
+
+      // 11b. These tables are wiped above, so they must be restored too (they were silently lost before).
+      if (data.daySessions?.length) {
+        await tx.daySession.createMany({ data: data.daySessions.map((d: any) => ({ ...d, organizationId: targetOrgId })), skipDuplicates: true });
+      }
+      if (data.dayAccountClosings?.length) {
+        await tx.dayAccountClosing.createMany({ data: data.dayAccountClosings, skipDuplicates: true });
+      }
+      if (data.salesReturns?.length) {
+        await tx.salesReturn.createMany({ data: data.salesReturns.map((r: any) => ({ ...r, organizationId: targetOrgId })), skipDuplicates: true });
+      }
+      if (data.salesReturnItems?.length) {
+        await tx.salesReturnItem.createMany({ data: data.salesReturnItems, skipDuplicates: true });
+      }
+      if (data.purchaseReturns?.length) {
+        await tx.purchaseReturn.createMany({ data: data.purchaseReturns.map((r: any) => ({ ...r, organizationId: targetOrgId })), skipDuplicates: true });
+      }
+      if (data.payrollRecords?.length) {
+        await tx.payrollRecord.createMany({ data: data.payrollRecords.map((r: any) => ({ ...r, organizationId: targetOrgId })), skipDuplicates: true });
+      }
+      await tx.organization.update({
+        where: { id: targetOrgId },
+        data: { booksClosedThrough: data.organization?.booksClosedThrough ?? null },
+      });
 
       // 12. Restore Invoice Sequences
       for (const seq of data.invoiceSequences || []) {

@@ -28,7 +28,7 @@ const PaySupplierDueSchema = z.object({
 
 export async function getDueOverview() {
   return withDbRetry(async () => {
-    const session = await requireAuth();
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
 
     const contacts = await prisma.contact.findMany({
@@ -72,7 +72,7 @@ export async function getDueOverview() {
 
 export async function getCustomerDues(options?: { search?: string }) {
   return withDbRetry(async () => {
-    const session = await requireAuth();
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
 
     const where: any = {
@@ -115,7 +115,7 @@ export async function getCustomerDues(options?: { search?: string }) {
 
 export async function getSupplierDues(options?: { search?: string }) {
   return withDbRetry(async () => {
-    const session = await requireAuth();
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
 
     const where: any = {

@@ -1,4 +1,6 @@
 import React from "react";
+import { Alert } from "react-native";
+import { discardMutation, getPendingCount, getRejectedMutations, type RejectedMutation } from "@/db/database";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { RefreshCw, LogOut, PlayCircle } from "lucide-react-native";
 import { useAuthStore } from "@/stores/authStore";
@@ -9,8 +11,61 @@ import { COLORS } from "@/theme/tokens";
 
 export function TodayScreen() {
   const { user, organization, logout } = useAuthStore();
+
+  const confirmLogout = async () => {
+    const pending = (await getPendingCount()) + (await getRejectedMutations()).length;
+    if (pending > 0) {
+      Alert.alert(
+        "লগআউট",
+        `${pending}টি এন্ট্রি এখনো সার্ভারে যায়নি। লগআউট করলে এগুলো হারিয়ে যাবে। আগে সিঙ্ক করুন।`,
+        [
+          { text: "বাতিল", style: "cancel" },
+          { text: "সিঙ্ক করুন", onPress: () => void useSyncStore.getState().syncNow() },
+          { text: "তবুও লগআউট", style: "destructive", onPress: () => void logout() },
+        ]
+      );
+    } else {
+      Alert.alert("লগআউট", "লগআউট করবেন?", [
+        { text: "বাতিল", style: "cancel" },
+        { text: "লগআউট", onPress: () => void logout() },
+      ]);
+    }
+  };
   const { snapshot, pendingCount, isOnline, isSyncing, lastError, syncNow } = useSyncStore();
   const { todaySummary, daySession } = snapshot;
+
+  const [rejected, setRejected] = React.useState<RejectedMutation[]>([]);
+  React.useEffect(() => {
+    void getRejectedMutations().then(setRejected);
+  }, [pendingCount, snapshot.lastSyncedAt, lastError]);
+
+  const TYPE_LABEL: Record<string, string> = {
+    CREATE_SALE: "বিক্রয়",
+    CREATE_TX: "আয়/খরচ",
+    CREATE_ORDER: "অর্ডার",
+    UPDATE_ORDER_STATUS: "অর্ডার স্ট্যাটাস",
+    COLLECT_DUE: "বাকি আদায়",
+    OPEN_DAY: "দিন শুরু",
+  };
+
+  const confirmDiscard = (key: string) => {
+    Alert.alert(
+      "এন্ট্রি বাদ দেবেন?",
+      "বাদ দিলে এটি আর সার্ভারে যাবে না। আগে ম্যানেজারকে জানান।",
+      [
+        { text: "বাতিল", style: "cancel" },
+        {
+          text: "বাদ দিন",
+          style: "destructive",
+          onPress: async () => {
+            await discardMutation(key);
+            setRejected(await getRejectedMutations());
+            await useSyncStore.getState().refreshLocal();
+          },
+        },
+      ]
+    );
+  };
 
   const lowStockCount = snapshot.products.filter(
     (p) => p.isSellable && p.stockQty <= p.reorderLevel
@@ -30,7 +85,7 @@ export function TodayScreen() {
           </Text>
         </View>
         <Pressable
-          onPress={logout}
+          onPress={confirmLogout}
           accessibilityLabel="লগআউট"
           style={styles.logoutBtn}
         >
@@ -38,6 +93,25 @@ export function TodayScreen() {
           <Text style={styles.logoutText}>লগআউট</Text>
         </Pressable>
       </View>
+
+      {rejected.length > 0 && (
+        <View style={styles.attentionCard}>
+          <Text style={styles.attentionTitle}>{toBnDigits(rejected.length)}টি এন্ট্রি সার্ভার গ্রহণ করেনি</Text>
+          {rejected.map((r) => (
+            <View key={r.idempotencyKey} style={styles.attentionRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.attentionText}>
+                  {TYPE_LABEL[r.type] || r.type} · {new Date(r.createdAt).toLocaleString()}
+                </Text>
+                <Text style={styles.attentionReason}>{r.lastError}</Text>
+              </View>
+              <Pressable onPress={() => confirmDiscard(r.idempotencyKey)} style={styles.attentionBtn}>
+                <Text style={styles.attentionBtnText}>বাদ দিন</Text>
+              </Pressable>
+            </View>
+          ))}
+        </View>
+      )}
 
       {/* Day Session Banner */}
       <View style={styles.sessionCard}>
@@ -122,6 +196,13 @@ export function TodayScreen() {
 }
 
 const styles = StyleSheet.create({
+  attentionCard: { backgroundColor: "#FEF2F2", borderColor: "#FECACA", borderWidth: 1, borderRadius: 10, padding: 12, gap: 8 },
+  attentionTitle: { fontSize: 14, fontWeight: "700", color: COLORS.red },
+  attentionRow: { flexDirection: "row", alignItems: "center", gap: 8 },
+  attentionText: { fontSize: 13, fontWeight: "600", color: "#111827" },
+  attentionReason: { fontSize: 12, color: "#6B7280" },
+  attentionBtn: { minHeight: 44, paddingHorizontal: 12, alignItems: "center", justifyContent: "center" },
+  attentionBtnText: { fontSize: 13, fontWeight: "700", color: COLORS.red },
   root: { flex: 1, backgroundColor: COLORS.bg },
   content: { padding: 14, gap: 12 },
   headerCard: {

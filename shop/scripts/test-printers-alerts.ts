@@ -1,12 +1,12 @@
 import { PrismaClient } from "@prisma/client";
 import { EscPosBuilder, buildTestReceiptEscPos } from "../src/lib/escpos.js";
-import { encodeCode128B, generateBarcodeSvg } from "../src/lib/barcode.js";
+import { generateQrSvg } from "../src/lib/qr.js";
 import { getSmartAlerts } from "../src/actions/alerts.js";
 
 const prisma = new PrismaClient();
 
 async function run() {
-  console.log("--- Testing Hardware, ESC/POS, Barcodes & Smart Alerts ---");
+  console.log("--- Testing Hardware, ESC/POS, QR codes & Smart Alerts ---");
 
   const org = await prisma.organization.findFirstOrThrow();
   console.log("Organization:", org.name);
@@ -28,14 +28,15 @@ async function run() {
     .join(" ");
   console.log("Header ESC/POS Hex Sample:", hexSample);
 
-  // 2. Test Code128 Barcode Generation
+  // 2. Test QR code generation (the product sticker label)
   const testSku = "DEMO-001";
-  const pattern = encodeCode128B(testSku);
-  const svg = generateBarcodeSvg(testSku, { height: 40, includeText: true });
-  console.log("Encoded Code128 Pattern length:", pattern.length);
-  console.log("Generated Barcode SVG length:", svg.length);
-  if (!svg.includes("<svg") || !svg.includes(testSku)) {
-    throw new Error("Invalid Code128 SVG generated.");
+  const svg = generateQrSvg(testSku);
+  console.log("Generated QR SVG length:", svg.length);
+  const hasQrModules =
+    (svg.match(/<rect/g) || []).length >= 50 ||
+    (svg.includes("<path") && svg.length > 500);
+  if (!svg.startsWith("<svg") || !svg.includes("viewBox") || !hasQrModules) {
+    throw new Error("Invalid QR SVG generated.");
   }
 
   // 3. Test Printer Settings in Database
@@ -60,7 +61,7 @@ async function run() {
     console.log("Using existing printer configuration:", printer.name, `${printer.paperWidth}mm`, printer.connectionType);
   }
 
-  console.log("✅ Hardware, ESC/POS & Barcode tests passed successfully!");
+  console.log("✅ Hardware, ESC/POS & QR tests passed successfully!");
 }
 
 run()

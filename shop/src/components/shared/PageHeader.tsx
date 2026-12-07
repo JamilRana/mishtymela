@@ -102,7 +102,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   return (
     <div className={cn("flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-[var(--rule)] mb-5", className)}>
       <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tracking-tight">{displayTitle}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tracking-tight">{displayTitle}</h1>
         {displayDescription && (
           <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1 font-normal leading-relaxed">{displayDescription}</p>
         )}

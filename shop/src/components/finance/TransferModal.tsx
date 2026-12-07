@@ -81,24 +81,24 @@ export const TransferModal: React.FC<TransferModalProps> = ({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white rounded-xl shadow-2xl p-6 z-50 border border-slate-100 animate-in zoom-in-95">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[var(--sheet)] rounded-[var(--r-sm)] shadow-2xl p-6 z-50 border border-[var(--rule)] animate-in zoom-in-95">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
             <div className="flex items-center gap-2">
               <div className="p-2 bg-indigo-50 text-indigo-700 rounded-lg">
                 <ArrowLeftRight className="w-5 h-5" />
               </div>
-              <Dialog.Title className="text-base font-bold text-slate-900">
+              <Dialog.Title className="text-base font-bold text-[var(--ink)]">
                 {isBn ? "অ্যাকাউন্ট ট্রান্সফার" : "Transfer Funds"}
               </Dialog.Title>
             </div>
-            <Dialog.Close className="text-slate-400 hover:text-slate-600 p-1 rounded-md">
+            <Dialog.Close className="text-[var(--ink-3)] hover:text-[var(--ink-2)] p-1 rounded-md">
               <X className="w-5 h-5" />
             </Dialog.Close>
           </div>
 
           {error && (
-            <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded-lg flex items-start gap-2 text-rose-700 text-xs">
+            <div className="mt-4 p-3 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded-lg flex items-start gap-2 text-[var(--red)] text-xs">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -106,13 +106,13 @@ export const TransferModal: React.FC<TransferModalProps> = ({
 
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">
+              <label className="text-xs font-bold text-[var(--ink-2)] block mb-1">
                 {isBn ? "যে অ্যাকাউন্ট থেকে যাবে (উৎস)" : "From Account (Source)"}
               </label>
               <select
                 value={fromId}
                 onChange={(e) => setFromId(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800"
+                className="w-full h-10 px-3 bg-[var(--well)] border border-[var(--rule)] rounded-lg text-sm font-semibold text-[var(--ink)]"
               >
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -121,7 +121,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                 ))}
               </select>
               {fromAcc && (
-                <span className="text-[11px] text-slate-600 block mt-1">
+                <span className="text-xs text-[var(--ink-2)] block mt-1">
                   {isBn ? "বর্তমান ব্যালেন্স:" : "Current Balance:"} ৳
                   {isBn ? toBnDigits(fromAcc.balance.toFixed(2)) : fromAcc.balance.toFixed(2)}
                 </span>
@@ -129,13 +129,13 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">
+              <label className="text-xs font-bold text-[var(--ink-2)] block mb-1">
                 {isBn ? "যে অ্যাকাউন্টে জমা হবে (গন্তব্য)" : "To Account (Destination)"}
               </label>
               <select
                 value={toId}
                 onChange={(e) => setToId(e.target.value)}
-                className="w-full h-10 px-3 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800"
+                className="w-full h-10 px-3 bg-[var(--well)] border border-[var(--rule)] rounded-lg text-sm font-semibold text-[var(--ink)]"
               >
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -144,7 +144,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                 ))}
               </select>
               {toAcc && (
-                <span className="text-[11px] text-slate-600 block mt-1">
+                <span className="text-xs text-[var(--ink-2)] block mt-1">
                   {isBn ? "বর্তমান ব্যালেন্স:" : "Current Balance:"} ৳
                   {isBn ? toBnDigits(toAcc.balance.toFixed(2)) : toAcc.balance.toFixed(2)}
                 </span>
@@ -152,7 +152,7 @@ export const TransferModal: React.FC<TransferModalProps> = ({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">
+              <label className="text-xs font-bold text-[var(--ink-2)] block mb-1">
                 {isBn ? "টাকার পরিমাণ (৳)" : "Amount (৳)"}
               </label>
               <input
@@ -163,12 +163,12 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                 value={amount}
                 placeholder="0.00"
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-lg text-base font-bold text-slate-900"
+                className="w-full h-10 px-3 bg-[var(--sheet)] border border-[var(--rule)] rounded-lg text-base font-bold text-[var(--ink)]"
               />
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">
+              <label className="text-xs font-bold text-[var(--ink-2)] block mb-1">
                 {isBn ? "বিবরণ বা নোট (ঐচ্ছিক)" : "Note / Description (Optional)"}
               </label>
               <input
@@ -177,15 +177,15 @@ export const TransferModal: React.FC<TransferModalProps> = ({
                 value={note}
                 placeholder={isBn ? "যেমন: ব্যাংকে জমা, ক্যাশ ড্রয়ার ট্রান্সফার" : "e.g., Bank deposit, Drawer float transfer"}
                 onChange={(e) => setNote(e.target.value)}
-                className="w-full h-10 px-3 bg-white border border-slate-200 rounded-lg text-xs font-medium text-slate-800"
+                className="w-full h-10 px-3 bg-[var(--sheet)] border border-[var(--rule)] rounded-lg text-xs font-medium text-[var(--ink)]"
               />
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--rule)]">
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-4 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                className="h-9 px-4 rounded-lg border border-[var(--rule)] text-xs font-semibold text-[var(--ink-2)] hover:bg-[var(--well)]"
               >
                 {isBn ? "বাতিল" : "Cancel"}
               </button>

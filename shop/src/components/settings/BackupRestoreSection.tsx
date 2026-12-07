@@ -215,7 +215,7 @@ export function BackupRestoreSection() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--rule)]">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+          <div className="p-2.5 rounded-[var(--r-sm)] bg-[var(--accent-soft)] text-[var(--accent)]">
             <Database className="w-5 h-5" />
           </div>
           <div>
@@ -232,11 +232,11 @@ export function BackupRestoreSection() {
 
         {/* Free Tier Badges */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="bramble-tag good text-[11px] font-semibold py-1 px-2.5">
+          <span className="bramble-tag good text-xs font-semibold py-1 px-2.5">
             <Server className="w-3.5 h-3.5" />
             <span>Neon DB Free Tier</span>
           </span>
-          <span className={`bramble-tag ${blobConfigured ? "info" : "plain"} text-[11px] font-semibold py-1 px-2.5`}>
+          <span className={`bramble-tag ${blobConfigured ? "info" : "plain"} text-xs font-semibold py-1 px-2.5`}>
             <Cloud className="w-3.5 h-3.5" />
             <span>{blobConfigured ? "Vercel Blob 1GB Free" : "Blob Ready"}</span>
           </span>
@@ -246,7 +246,7 @@ export function BackupRestoreSection() {
       {/* Status Alert Banner */}
       {statusMessage && (
         <div
-          className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 animate-in fade-in ${
+          className={`p-3.5 rounded-[var(--r-sm)] border text-xs flex items-start gap-2.5 animate-in fade-in ${
             statusMessage.type === "success"
               ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-200"
               : statusMessage.type === "error"
@@ -255,9 +255,9 @@ export function BackupRestoreSection() {
           }`}
         >
           {statusMessage.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 text-[var(--green)] shrink-0 mt-0.5" />
           ) : (
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-[var(--red)] shrink-0 mt-0.5" />
           )}
           <span className="font-medium leading-relaxed">{statusMessage.text}</span>
         </div>
@@ -265,13 +265,13 @@ export function BackupRestoreSection() {
 
       {/* Informational Service Banner */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--rule)] flex items-start gap-3">
+        <div className="p-3.5 rounded-[var(--r-sm)] bg-[var(--well)] border border-[var(--rule)] flex items-start gap-3">
           <Clock className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
           <div>
             <h4 className="text-xs font-bold text-[var(--ink)]">
               {isBn ? "দৈনিক স্বয়ংক্রিয় ব্যাকআপ" : "Daily Automated Cron"}
             </h4>
-            <p className="text-[11px] text-[var(--ink-3)] mt-0.5">
+            <p className="text-xs text-[var(--ink-3)] mt-0.5">
               {isBn
                 ? "প্রতিদিন রাত ৩:০০ টায় Vercel Cron-এর মাধ্যমে সম্পূর্ণ ব্যাকআপ তৈরি হয়।"
                 : "Runs daily at 03:00 AM (Dhaka) via Vercel Cron into Blob Storage."}
@@ -279,13 +279,13 @@ export function BackupRestoreSection() {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--rule)] flex items-start gap-3">
-          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-[var(--r-sm)] bg-[var(--well)] border border-[var(--rule)] flex items-start gap-3">
+          <ShieldCheck className="w-4 h-4 text-[var(--green)] shrink-0 mt-0.5" />
           <div>
             <h4 className="text-xs font-bold text-[var(--ink)]">
               {isBn ? "৩০ দিনের ব্যাকআপ সংরক্ষণ" : "30-Day Retention"}
             </h4>
-            <p className="text-[11px] text-[var(--ink-3)] mt-0.5">
+            <p className="text-xs text-[var(--ink-3)] mt-0.5">
               {isBn
                 ? "ফ্রি টিয়ার স্টোরেজ নিরাপদ রাখতে ৩০ দিনের বেশি পুরনো ব্যাকআপ নিজে থেকেই পরিষ্কার হয়।"
                 : "Auto-prunes backups older than 30 days to strictly fit in Vercel 1GB Free quota."}
@@ -293,13 +293,13 @@ export function BackupRestoreSection() {
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[var(--well)] border border-[var(--rule)] flex items-start gap-3">
+        <div className="p-3.5 rounded-[var(--r-sm)] bg-[var(--well)] border border-[var(--rule)] flex items-start gap-3">
           <HardDriveDownload className="w-4 h-4 text-[var(--accent-2)] shrink-0 mt-0.5" />
           <div>
             <h4 className="text-xs font-bold text-[var(--ink)]">
               {isBn ? "লোকাল ও ক্লাউড রিস্টোর" : "Local & Cloud Restore"}
             </h4>
-            <p className="text-[11px] text-[var(--ink-3)] mt-0.5">
+            <p className="text-xs text-[var(--ink-3)] mt-0.5">
               {isBn
                 ? "ক্লাউড থেকে অথবা আপনার কম্পিউটার থেকে যেকোনো ফাইল এক ক্লিকে রিস্টোর করা যায়।"
                 : "Restore directly from Vercel Blob cloud snapshots or upload any JSON file."}
@@ -328,7 +328,7 @@ export function BackupRestoreSection() {
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={loading || isRestoring}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-xs font-semibold text-[var(--ink)] transition-colors disabled:opacity-50"
         >
           <UploadCloud className="w-4 h-4 text-[var(--ink-2)]" />
           <span>{isBn ? "কম্পিউটার থেকে ফাইল আপলোড করে রিস্টোর" : "Upload File & Restore"}</span>
@@ -337,7 +337,7 @@ export function BackupRestoreSection() {
         <button
           type="button"
           onClick={fetchBackups}
-          className="p-2.5 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors ml-auto"
+          className="p-2.5 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-[var(--ink-3)] hover:text-[var(--ink)] transition-colors ml-auto"
           title={isBn ? "তালিকা রিফ্রেশ করুন" : "Refresh List"}
         >
           <RefreshCw className="w-4 h-4" />
@@ -347,16 +347,16 @@ export function BackupRestoreSection() {
       {/* Cloud Backups Table */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-bold text-[var(--ink)] uppercase tracking-wider">
+          <h3 className="text-xs font-bold text-[var(--ink)]">
             {isBn ? "Vercel Blob ক্লাউড ব্যাকআপ তালিকা" : "Available Cloud Backups (Vercel Blob)"}
           </h3>
-          <span className="text-[11px] text-[var(--ink-3)] font-mono">
+          <span className="text-xs text-[var(--ink-3)] font-mono">
             {isBn ? `মোট: ${toBnDigits(backups.length)}টি ব্যাকআপ` : `Total: ${backups.length} snapshots`}
           </span>
         </div>
 
         {backups.length === 0 ? (
-          <div className="py-8 text-center rounded-xl bg-[var(--well)] border border-[var(--rule)] text-xs text-[var(--ink-3)]">
+          <div className="py-8 text-center rounded-[var(--r-sm)] bg-[var(--well)] border border-[var(--rule)] text-xs text-[var(--ink-3)]">
             <FileJson className="w-8 h-8 mx-auto mb-2 opacity-40 text-[var(--ink-3)]" />
             <p className="font-medium">
               {blobConfigured
@@ -369,7 +369,7 @@ export function BackupRestoreSection() {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[var(--rule)] bg-[var(--well)]">
+          <div className="overflow-x-auto rounded-[var(--r-sm)] border border-[var(--rule)] bg-[var(--well)]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-[var(--rule)] text-[var(--ink-3)] font-semibold">
@@ -382,7 +382,7 @@ export function BackupRestoreSection() {
               <tbody className="divide-y divide-[var(--rule)]">
                 {backups.map((b) => (
                   <tr key={b.url} className="hover:bg-[var(--hover)] transition-colors">
-                    <td className="py-2.5 px-3 font-mono text-[11px] font-semibold text-[var(--ink)] flex items-center gap-2">
+                    <td className="py-2.5 px-3 font-mono text-xs font-semibold text-[var(--ink)] flex items-center gap-2">
                       <FileJson className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
                       <span className="truncate max-w-[220px] sm:max-w-xs">{b.filename}</span>
                     </td>
@@ -395,7 +395,7 @@ export function BackupRestoreSection() {
                         minute: "2-digit",
                       })}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--ink-3)]">
+                    <td className="py-2.5 px-3 font-mono text-xs text-[var(--ink-3)]">
                       {b.sizeFormatted}
                     </td>
                     <td className="py-2.5 px-3 text-right">
@@ -417,14 +417,14 @@ export function BackupRestoreSection() {
                             });
                             setRestoreModalOpen(true);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] hover:opacity-90 text-[var(--accent)] text-[11px] font-bold transition-opacity"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] hover:opacity-90 text-[var(--accent)] text-xs font-bold transition-opacity"
                         >
                           {isBn ? "রিস্টোর" : "Restore"}
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteBackup(b.url)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                          className="p-1.5 rounded-lg text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] dark:hover:bg-rose-950/30 transition-colors"
                           title={isBn ? "মুছে ফেলুন" : "Delete"}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -442,17 +442,17 @@ export function BackupRestoreSection() {
       {/* Safety Confirmation Dialog for Restore */}
       <Dialog.Root open={restoreModalOpen} onOpenChange={setRestoreModalOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 animate-in fade-in" />
-          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-white dark:bg-[#0c0e18] rounded-2xl p-6 shadow-2xl border border-[var(--rule-strong)] z-50 animate-in zoom-in-95 focus:outline-none text-xs text-[var(--ink)]">
+          <Dialog.Overlay className="fixed inset-0 bg-slate-900/60 z-50 animate-in fade-in" />
+          <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md bg-[var(--sheet)] dark:bg-[#0c0e18] rounded-[var(--r)] p-6 shadow-2xl border border-[var(--rule-strong)] z-50 animate-in zoom-in-95 focus:outline-none text-xs text-[var(--ink)]">
             <div className="flex items-center gap-3 pb-3 border-b border-[var(--rule)]">
-              <div className="p-2.5 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+              <div className="p-2.5 rounded-[var(--r-sm)] bg-amber-500/15 text-[var(--amber)] dark:text-amber-400">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-[var(--ink)]">
                   {isBn ? "ব্যাকআপ রিস্টোর নিশ্চিতকরণ" : "Confirm Database Restore"}
                 </h3>
-                <p className="text-[11px] text-[var(--ink-3)] font-mono truncate max-w-[260px]">
+                <p className="text-xs text-[var(--ink-3)] font-mono truncate max-w-[260px]">
                   {selectedBackupForRestore?.filename}
                 </p>
               </div>
@@ -465,7 +465,7 @@ export function BackupRestoreSection() {
                   : "Warning: Restoring this snapshot will sync all sales, orders, and inventory tables back to the exact state saved in this backup. All operations run in an atomic database transaction."}
               </p>
 
-              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-100 text-[11px]">
+              <div className="p-3 rounded-[var(--r-sm)] bg-[var(--amber-soft)] dark:bg-amber-950/40 border border-[var(--amber-soft)] dark:border-amber-900/60 text-amber-900 dark:text-amber-100 text-xs">
                 <strong>{isBn ? "পরামর্শ:" : "Tip:"}</strong>{" "}
                 {isBn
                   ? "রিস্টোর করার আগে বর্তমান ডাটার একটি নতুন ব্যাকআপ ডাউনলোড করে নেওয়া নিরাপদ।"
@@ -478,7 +478,7 @@ export function BackupRestoreSection() {
                 type="button"
                 onClick={() => setRestoreModalOpen(false)}
                 disabled={isRestoring}
-                className="px-4 py-2 rounded-xl border border-[var(--rule)] text-[var(--ink-2)] hover:bg-[var(--well)] transition-colors font-medium text-xs disabled:opacity-50"
+                className="px-4 py-2 rounded-[var(--r-sm)] border border-[var(--rule)] text-[var(--ink-2)] hover:bg-[var(--well)] transition-colors font-medium text-xs disabled:opacity-50"
               >
                 {isBn ? "বাতিল" : "Cancel"}
               </button>
@@ -486,7 +486,7 @@ export function BackupRestoreSection() {
                 type="button"
                 onClick={handleConfirmRestore}
                 disabled={isRestoring}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-[var(--r-sm)] bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors disabled:opacity-50"
               >
                 {isRestoring ? (
                   <>

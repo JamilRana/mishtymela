@@ -5,6 +5,12 @@ import { SESSION_COOKIE_NAME, verifyToken } from "@/lib/session";
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // The mobile API and the cron job authenticate themselves (bearer token / cron secret).
+  // Without this they are redirected to /login because they carry no session cookie.
+  if (pathname.startsWith("/api/mobile/") || pathname.startsWith("/api/cron/")) {
+    return NextResponse.next();
+  }
+
   // Ignore static assets, internal paths, and API/Server Action headers if any
   if (
     pathname.startsWith("/_next") ||

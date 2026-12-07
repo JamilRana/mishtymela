@@ -53,7 +53,7 @@ export const BrambleSalesAreaChart: React.FC<SalesChartProps> = ({
 
         {/* Range Pill Selectors */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-0.5 bg-[var(--well)] p-1 rounded-xl border border-[var(--rule)]">
+          <div className="flex items-center gap-0.5 bg-[var(--well)] p-1 rounded-[var(--r-sm)] border border-[var(--rule)]">
             {(["7D", "30D", "90D", "12M"] as const).map((r) => (
               <button
                 key={r}
@@ -61,7 +61,7 @@ export const BrambleSalesAreaChart: React.FC<SalesChartProps> = ({
                 onClick={() => setRange(r)}
                 className={`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all ${
                   range === r
-                    ? "bg-[var(--sheet-solid)] text-[var(--ink)] shadow-xs"
+                    ? "bg-[var(--sheet-solid)] text-[var(--ink)]"
                     : "text-[var(--ink-3)] hover:text-[var(--ink)]"
                 }`}
               >
@@ -82,7 +82,7 @@ export const BrambleSalesAreaChart: React.FC<SalesChartProps> = ({
 
       {/* Big Figure */}
       <div className="flex items-baseline gap-3 mb-4">
-        <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)] tabular-nums">
+        <span className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--ink)] tabular-nums">
           ৳ {isBn ? toBnDigits(Math.round(sumRevenue).toLocaleString("en-US")) : Math.round(sumRevenue).toLocaleString()}
         </span>
       </div>
@@ -90,7 +90,7 @@ export const BrambleSalesAreaChart: React.FC<SalesChartProps> = ({
       {/* Smooth Area Chart */}
       <div className="h-64 w-full">
         {chartData.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-xs text-[var(--ink-3)] border border-dashed border-[var(--rule)] rounded-xl">
+          <div className="h-full flex items-center justify-center text-xs text-[var(--ink-3)] border border-dashed border-[var(--rule)] rounded-[var(--r-sm)]">
             {isBn ? "এই সময়কালে কোনো বিক্রয় তথ্য নেই" : "No sales data for this period"}
           </div>
         ) : (
@@ -132,12 +132,12 @@ export const BrambleSalesAreaChart: React.FC<SalesChartProps> = ({
                 if (active && payload && payload.length) {
                   const item = payload[0].payload;
                   return (
-                    <div className="glass-solid p-3 rounded-xl shadow-lg border border-[var(--rule-strong)] text-xs">
+                    <div className="glass-solid p-3 rounded-[var(--r-sm)] shadow-lg border border-[var(--rule-strong)] text-xs">
                       <p className="font-semibold text-[var(--ink)]">{item.day}</p>
                       <p className="text-[var(--accent)] font-bold mt-1 text-sm tabular-nums">
                         ৳ {isBn ? toBnDigits(Math.round(item.revenue)) : Math.round(item.revenue)}
                       </p>
-                      <p className="text-[var(--ink-3)] text-[11px] mt-0.5">
+                      <p className="text-[var(--ink-3)] text-xs mt-0.5">
                         {isBn ? `${toBnDigits(item.orders || 0)}টি অর্ডার` : `${item.orders} orders`}
                       </p>
                     </div>

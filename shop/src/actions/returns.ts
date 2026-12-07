@@ -39,7 +39,7 @@ export async function getReturnsOverview(options?: {
   endDate?: string;
 }) {
   return withDbRetry(async () => {
-    const session = await requireAuth();
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
 
     const filterType = options?.type ?? "ALL";
@@ -168,7 +168,7 @@ export async function getReturnsOverview(options?: {
 
 export async function searchSaleForReturn(invoiceNo: string) {
   return withDbRetry(async () => {
-    const session = await requireAuth();
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
 
     const sale = await prisma.sale.findFirst({
@@ -234,7 +234,7 @@ export async function searchSaleForReturn(invoiceNo: string) {
 
 export async function createSalesReturnAction(rawData: z.infer<typeof CreateSalesReturnSchema>) {
   return handleAction("createSalesReturnAction", async () => {
-    const session = await requireRole(["OWNER", "ADMIN", "MANAGER", "CASHIER"]);
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
     const validated = CreateSalesReturnSchema.parse(rawData);
 

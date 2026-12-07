@@ -41,8 +41,8 @@ export const DueRepaymentReceiptModal: React.FC<DueRepaymentReceiptModalProps> =
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4 print:hidden">
             <div className="flex items-center gap-2 text-emerald-600">
@@ -54,7 +54,7 @@ export const DueRepaymentReceiptModal: React.FC<DueRepaymentReceiptModalProps> =
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-[var(--r-sm)] transition"
               >
                 <Printer className="w-4 h-4" />
                 <span>{isBn ? "প্রিন্ট" : "Print"}</span>
@@ -69,13 +69,13 @@ export const DueRepaymentReceiptModal: React.FC<DueRepaymentReceiptModalProps> =
           </div>
 
           {/* Printable Voucher Paper */}
-          <div className="p-4 border-2 border-dashed border-slate-200 rounded-xl bg-slate-50/50 space-y-4 text-xs font-sans">
+          <div className="p-4 border-2 border-dashed border-slate-200 rounded-[var(--r-sm)] bg-slate-50/50 space-y-4 text-xs font-sans">
             {/* Store Name Header */}
             <div className="text-center pb-3 border-b border-slate-200">
-              <div className="text-base font-black text-slate-900">{shopInfo.name || "মিষ্টি মেলা"}</div>
-              {shopInfo.address && <div className="text-[11px] text-slate-500">{shopInfo.address}</div>}
-              {shopInfo.phone && <div className="text-[11px] text-slate-500 font-mono">মোবাইল: {shopInfo.phone}</div>}
-              <div className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">
+              <div className="text-base font-bold text-slate-900">{shopInfo.name || "মিষ্টি মেলা"}</div>
+              {shopInfo.address && <div className="text-xs text-slate-500">{shopInfo.address}</div>}
+              {shopInfo.phone && <div className="text-xs text-slate-500 font-mono">মোবাইল: {shopInfo.phone}</div>}
+              <div className="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
                 {isBn ? "বাকি আদায় মানি রিসিট" : "Money Receipt"}
               </div>
             </div>
@@ -103,11 +103,11 @@ export const DueRepaymentReceiptModal: React.FC<DueRepaymentReceiptModalProps> =
             </div>
 
             {/* Amount Box */}
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
-              <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">
+            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-[var(--r-sm)] text-center">
+              <span className="text-xs font-bold text-emerald-800 block">
                 {isBn ? "আদায়কৃত মোট টাকা" : "Amount Received"}
               </span>
-              <div className="text-2xl font-black text-emerald-700 font-mono mt-1">
+              <div className="text-2xl font-bold text-emerald-700 font-mono mt-1">
                 <MoneyText amount={data.amount} />
               </div>
             </div>
@@ -121,7 +121,7 @@ export const DueRepaymentReceiptModal: React.FC<DueRepaymentReceiptModalProps> =
             </div>
 
             {/* Footer Signature */}
-            <div className="pt-6 flex justify-between items-end text-[10px] text-slate-400">
+            <div className="pt-6 flex justify-between items-end text-xs text-slate-400">
               <div>
                 <div className="w-24 border-b border-slate-300 mb-1" />
                 <span>{isBn ? "কাস্টমারের স্বাক্ষর" : "Customer Signature"}</span>

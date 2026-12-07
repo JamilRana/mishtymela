@@ -7,27 +7,37 @@
     "start": "expo start",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "ios": "expo run:ios"
+    "ios": "expo run:ios",
+    "start:dev": "expo start --dev-client",
+    "android:release": "expo run:android --variant release",
+    "test:printing": "node scripts/test-printing.mjs",
+    "test:mobile": "node scripts/test-printing.mjs && node scripts/test-sync.mjs",
+    "postinstall": "node scripts/patch-bt-classic.mjs"
   },
   "dependencies": {
-    "@react-native-community/netinfo": "11.4.1",
-    "expo": "~53.0.0",
-    "expo-asset": "~11.1.7",
-    "expo-background-fetch": "~13.1.6",
-    "expo-secure-store": "~14.2.3",
-    "expo-sqlite": "~15.2.9",
-    "expo-status-bar": "~2.2.3",
-    "expo-task-manager": "~13.1.6",
+    "@react-native-community/netinfo": "12.0.1",
+    "expo": "~58.1.1",
+    "expo-asset": "~58.0.21",
+    "expo-background-task": "~58.0.14",
+    "expo-camera": "~58.0.14",
+    "expo-secure-store": "~58.0.3",
+    "expo-sqlite": "~58.0.18",
+    "expo-status-bar": "~58.0.5",
+    "expo-task-manager": "~58.0.15",
+    "fast-png": "^8.0.0",
     "lucide-react-native": "^0.511.0",
-    "react": "19.0.0",
-    "react-native": "0.79.2",
-    "react-native-safe-area-context": "5.4.0",
-    "react-native-svg": "15.11.2",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-bluetooth-classic": "^1.73.0-rc.17",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-tcp-socket": "^6.4.3",
+    "react-native-view-shot": "^6.1.1",
     "zustand": "^5.0.5"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
-    "@types/react": "~19.0.10",
-    "typescript": "~5.8.3"
+    "@types/react": "^19.3.0",
+    "typescript": "~5.9.3"
   }
 }

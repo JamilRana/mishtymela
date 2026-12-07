@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { signMobileToken, verifyPassword } from "@/lib/auth";
+import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 12);
 const MAX_FAILS = 5;
@@ -15,6 +16,14 @@ export async function POST(req: Request) {
 
     if (!email || !password) {
       return NextResponse.json({ success: false, error: "Email and password are required." }, { status: 400 });
+    }
+
+    const limited = await rateLimit(`login-ip:${clientIp(req.headers)}`, 20, 15 * 60);
+    if (!limited.ok) {
+      return NextResponse.json(
+        { success: false, error: "Too many attempts from this network. Try again in a few minutes." },
+        { status: 429, headers: { "Retry-After": String(limited.retryAfterSec) } }
+      );
     }
 
     const user = await prisma.user.findUnique({
@@ -57,6 +66,8 @@ export async function POST(req: Request) {
       email: user.email,
       role: user.role,
       organizationId: user.organizationId,
+      tv: user.tokenVersion,
+      authAt: Date.now(),
     });
 
     return NextResponse.json({

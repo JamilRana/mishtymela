@@ -115,23 +115,23 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Action & Overview Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-4 border border-slate-200 rounded-md">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-[var(--sheet)] p-4 border border-[var(--rule)] rounded-md">
         <div className="flex items-center gap-6">
           <div>
-            <span className="text-xs text-slate-500 uppercase font-semibold">
+            <span className="text-xs text-[var(--ink-3)] font-semibold">
               {language === "bn" ? "মোট স্টক মূল্য" : "Total Inventory Value"}
             </span>
-            <div className="text-xl font-bold text-slate-900 mt-0.5">
+            <div className="text-xl font-bold text-[var(--ink)] mt-0.5">
               <MoneyText amount={totalStockValuation} />
             </div>
           </div>
-          <div className="h-8 w-px bg-slate-200" />
+          <div className="h-8 w-px bg-[var(--rule)]" />
           <div>
-            <span className="text-xs text-slate-500 uppercase font-semibold">
+            <span className="text-xs text-[var(--ink-3)] font-semibold">
               {language === "bn" ? "স্বল্প স্টক আইটেম" : "Low Stock SKUs"}
             </span>
-            <div className="text-xl font-bold text-amber-600 mt-0.5">
-              {lowStockCount} <span className="text-xs font-normal text-slate-500">{language === "bn" ? "আইটেমে রি-অর্ডার প্রয়োজন" : "items need reorder"}</span>
+            <div className="text-xl font-bold text-[var(--amber)] mt-0.5">
+              {lowStockCount} <span className="text-xs font-normal text-[var(--ink-3)]">{language === "bn" ? "আইটেমে রি-অর্ডার প্রয়োজন" : "items need reorder"}</span>
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           {/* 1. Receive Produced Sweets from Factory (Bulk / Batch) */}
           <button
             onClick={() => setIsMultiProductionOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded transition-colors"
             title={language === "bn" ? "কারখানায় তৈরিকৃত মিষ্টি কাউন্টারে যোগ করুন" : "Receive produced sweets from kitchen into counter stock"}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           {/* 2. Bulk Issue Raw Materials to Factory */}
           <button
             onClick={() => setIsBulkIssueOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[var(--accent)] hover:opacity-90 text-white text-xs font-semibold rounded transition-colors"
             title={language === "bn" ? "একত্রে চিনি, তেল, দুধ ইত্যাদি কারখানায় বরাদ্দ" : "Bulk allocate raw materials to kitchen"}
           >
             <ChefHat className="w-3.5 h-3.5" />
@@ -163,7 +163,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               setPreselectedId(undefined);
               setIsReceiveOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-[var(--accent)] hover:opacity-90 text-white text-xs font-semibold rounded transition-colors"
           >
             <ArrowDownRight className="w-3.5 h-3.5" />
             <span>{language === "bn" ? "মালামাল রিসিভ" : "Receive Stock"}</span>
@@ -172,19 +172,19 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
           {/* 4. Spoilage / Wastage */}
           <button
             onClick={() => setIsReportWastageOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold rounded transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 bg-[var(--sheet)] hover:bg-[var(--red-soft)] text-[var(--red)] border border-[var(--red-soft)] text-xs font-semibold rounded transition-colors"
             title={language === "bn" ? "নষ্ট বা ক্ষতিগ্রস্থ পণ্যের হিসাব লিখুন" : "Record damaged or spoiled items"}
           >
-            <Trash2 className="w-3.5 h-3.5 text-rose-500" />
+            <Trash2 className="w-3.5 h-3.5 text-[var(--red)]" />
             <span>{language === "bn" ? "অপচয় / নষ্ট" : "Wastage"}</span>
           </button>
 
           {/* 5. Adjust Stock */}
           <button
             onClick={() => setIsAdjustOpen(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-semibold rounded transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 bg-[var(--sheet)] hover:bg-[var(--well)] text-[var(--ink-2)] border border-[var(--rule)] text-xs font-semibold rounded transition-colors"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-slate-400" />
+            <RefreshCw className="w-3.5 h-3.5 text-[var(--ink-3)]" />
             <span>{language === "bn" ? "সমন্বয়" : "Adjust"}</span>
           </button>
         </div>
@@ -192,14 +192,14 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* Tabs & Search */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <div className="flex items-center border-b border-slate-200 gap-6">
+        <div className="flex items-center border-b border-[var(--rule)] gap-6">
           <button
             onClick={() => setActiveTab("levels")}
             className={cn(
               "pb-3 text-sm font-semibold flex items-center gap-2 border-b-2 transition-colors",
               activeTab === "levels"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-blue-600 text-[var(--accent)]"
+                : "border-transparent text-[var(--ink-3)] hover:text-[var(--ink)]"
             )}
           >
             <Boxes className="w-4 h-4" />
@@ -210,8 +210,8 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
             className={cn(
               "pb-3 text-sm font-semibold flex items-center gap-2 border-b-2 transition-colors",
               activeTab === "ledger"
-                ? "border-blue-600 text-blue-600"
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-blue-600 text-[var(--accent)]"
+                : "border-transparent text-[var(--ink-3)] hover:text-[var(--ink)]"
             )}
           >
             <History className="w-4 h-4" />
@@ -220,7 +220,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
         </div>
 
         <div className="relative max-w-xs">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={language === "bn" ? "পণ্য বা SKU দিয়ে খুঁজুন..." : "Filter by product or SKU..."}
@@ -230,17 +230,17 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
               setLevelsPage(1);
               setLedgerPage(1);
             }}
-            className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
           />
         </div>
       </div>
 
       {/* TAB 1: Stock Levels */}
       {activeTab === "levels" && (
-        <div className="bg-white border border-slate-200 rounded-md overflow-x-auto shadow-xs">
+        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md overflow-x-auto">
           <table className="w-full min-w-[700px] text-left text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs tracking-wider font-semibold">
+              <tr className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] text-xs font-semibold">
                 <th className="py-3 px-4">{language === "bn" ? "পণ্য ও SKU" : "Item & SKU"}</th>
                 <th className="py-3 px-4 text-right">{language === "bn" ? "মজুদ পরিমাণ" : "Stock Qty"}</th>
                 <th className="py-3 px-4 text-right">{language === "bn" ? "একক গড় খরচ" : "Avg Unit Cost"}</th>
@@ -249,19 +249,19 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 <th className="py-3 px-4 text-right">{language === "bn" ? "অ্যাকশন" : "Action"}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[var(--rule)]">
               {paginatedProducts.map((p) => {
                 const stockVal = p.stockQty * p.avgCost;
                 const isOutOfStock = p.stockQty <= 0;
                 const isLow = p.stockQty <= p.reorderLevel && !isOutOfStock;
 
                 return (
-                  <tr key={p.id} className="hover:bg-slate-50/70 transition-colors">
+                  <tr key={p.id} className="hover:bg-[var(--well)]/70 transition-colors">
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-semibold text-slate-900">{p.name}</span>
+                        <span className="font-semibold text-[var(--ink)]">{p.name}</span>
                         {p.productType === "RAW_MATERIAL" && (
-                          <span className="bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded text-xs font-semibold">
+                          <span className="bg-[var(--amber-soft)] text-amber-800 border border-[var(--amber-soft)] px-2 py-0.5 rounded text-xs font-semibold">
                             {language === "bn" ? "কাঁচামাল" : "Raw Material"}
                           </span>
                         )}
@@ -271,20 +271,20 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                           </span>
                         )}
                         {p.isSellable && (
-                          <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded text-xs font-semibold">
+                          <span className="bg-[var(--green-soft)] text-emerald-800 border border-[var(--green-soft)] px-2 py-0.5 rounded text-xs font-semibold">
                             POS
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-500 font-mono mt-0.5">{p.sku}</div>
+                      <div className="text-xs text-[var(--ink-3)] font-mono mt-0.5">{p.sku}</div>
                     </td>
-                    <td className="py-3 px-4 text-right font-bold text-slate-900">
+                    <td className="py-3 px-4 text-right font-bold text-[var(--ink)]">
                       <QuantityText quantity={p.stockQty} unit={p.unit} />
                     </td>
-                    <td className="py-3 px-4 text-right font-medium text-slate-600">
+                    <td className="py-3 px-4 text-right font-medium text-[var(--ink-2)]">
                       <MoneyText amount={p.avgCost} />
                     </td>
-                    <td className="py-3 px-4 text-right font-bold text-slate-900">
+                    <td className="py-3 px-4 text-right font-bold text-[var(--ink)]">
                       <MoneyText amount={stockVal} />
                     </td>
                     <td className="py-3 px-4 text-center">
@@ -304,7 +304,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                               setPreselectedId(p.id);
                               setIsIssueKitchenOpen(true);
                             }}
-                            className="px-2 py-1 text-xs font-semibold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 rounded transition-colors"
+                            className="px-2 py-1 text-xs font-semibold text-[var(--amber)] hover:text-amber-800 bg-[var(--amber-soft)] hover:bg-amber-100 rounded transition-colors"
                             title="Issue to Kitchen"
                           >
                             {language === "bn" ? "কিচেন ইস্যু" : "Issue"}
@@ -315,7 +315,7 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                             setPreselectedId(p.id);
                             setIsReceiveOpen(true);
                           }}
-                          className="px-2.5 py-1 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded transition-colors"
+                          className="px-2.5 py-1 text-xs font-semibold text-[var(--accent)] hover:text-[var(--accent)] bg-[var(--accent-soft)] hover:bg-blue-100 rounded transition-colors"
                         >
                           Stock In
                         </button>
@@ -341,10 +341,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* TAB 2: Movements Ledger */}
       {activeTab === "ledger" && (
-        <div className="bg-white border border-slate-200 rounded-md overflow-x-auto shadow-xs">
+        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md overflow-x-auto">
           <table className="w-full min-w-[780px] text-left text-xs">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs tracking-wider font-semibold">
+              <tr className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] text-xs font-semibold">
                 <th className="py-3 px-4">{language === "bn" ? "তারিখ ও সময়" : "Date & Time"}</th>
                 <th className="py-3 px-4">{language === "bn" ? "পণ্য ও SKU" : "Item & SKU"}</th>
                 <th className="py-3 px-4">{language === "bn" ? "মুভমেন্টের ধরন" : "Movement Type"}</th>
@@ -354,10 +354,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 <th className="py-3 px-4">{language === "bn" ? "বিবরণ / কারণ" : "Note / Reason"}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[var(--rule)]">
               {paginatedMovements.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400">
+                  <td colSpan={7} className="py-12 text-center text-[var(--ink-3)]">
                     {language === "bn" ? "কোন স্টক মুভমেন্ট রেকর্ড নেই" : "No stock movements recorded"}
                   </td>
                 </tr>
@@ -365,22 +365,22 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                 paginatedMovements.map((m) => {
                   const isPositive = m.quantityDelta > 0;
                   return (
-                    <tr key={m.id} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={m.id} className="hover:bg-[var(--well)]/70 transition-colors">
                       <td className="py-3 px-4">
                         <DateTimeText date={m.createdAt} />
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-semibold text-slate-900">{m.productName}</div>
-                        <div className="text-xs text-slate-500 font-mono mt-0.5">{m.sku}</div>
+                        <div className="font-semibold text-[var(--ink)]">{m.productName}</div>
+                        <div className="text-xs text-[var(--ink-3)] font-mono mt-0.5">{m.sku}</div>
                       </td>
                       <td className="py-3 px-4">
                         <span
                           className={cn(
                             "inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold",
-                            m.type === "PURCHASE" && "bg-blue-50 text-blue-700 border border-blue-200",
-                            m.type === "SALE" && "bg-slate-100 text-slate-700 border border-slate-200",
-                            m.type === "SALE_VOID" && "bg-emerald-50 text-emerald-700 border border-emerald-200",
-                            m.type === "ADJUSTMENT" && "bg-amber-50 text-amber-700 border border-amber-200",
+                            m.type === "PURCHASE" && "bg-[var(--accent-soft)] text-[var(--accent)] border border-blue-200",
+                            m.type === "SALE" && "bg-[var(--well)] text-[var(--ink-2)] border border-[var(--rule)]",
+                            m.type === "SALE_VOID" && "bg-[var(--green-soft)] text-[var(--green)] border border-[var(--green-soft)]",
+                            m.type === "ADJUSTMENT" && "bg-[var(--amber-soft)] text-[var(--amber)] border border-[var(--amber-soft)]",
                             m.type === "PRODUCTION" && "bg-purple-50 text-purple-700 border border-purple-200"
                           )}
                         >
@@ -388,17 +388,17 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right font-bold tabular-nums">
-                        <span className={isPositive ? "text-emerald-600" : "text-rose-600"}>
+                        <span className={isPositive ? "text-[var(--green)]" : "text-[var(--red)]"}>
                           {isPositive ? `+${m.quantityDelta}` : m.quantityDelta}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right font-medium text-slate-600">
+                      <td className="py-3 px-4 text-right font-medium text-[var(--ink-2)]">
                         <MoneyText amount={m.unitCost} />
                       </td>
-                      <td className="py-3 px-4 text-right font-bold text-slate-900 tabular-nums">
+                      <td className="py-3 px-4 text-right font-bold text-[var(--ink)] tabular-nums">
                         {m.balanceAfter}
                       </td>
-                      <td className="py-3 px-4 text-slate-500 max-w-xs truncate">
+                      <td className="py-3 px-4 text-[var(--ink-3)] max-w-xs truncate">
                         {m.note || "-"}
                       </td>
                     </tr>

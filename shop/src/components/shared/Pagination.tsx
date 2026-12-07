@@ -52,28 +52,28 @@ export const Pagination: React.FC<PaginationProps> = ({
   return (
     <div
       className={cn(
-        "flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 bg-white border-t border-slate-200 text-xs text-slate-600 select-none",
+        "flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 bg-[var(--sheet)] border-t border-[var(--rule)] text-xs text-[var(--ink-2)] select-none",
         className
       )}
     >
       {/* Left: Summary and Page Size */}
       <div className="flex items-center gap-3">
         <span>
-          Showing <strong className="font-semibold text-slate-900">{from}</strong> to{" "}
-          <strong className="font-semibold text-slate-900">{to}</strong> of{" "}
-          <strong className="font-semibold text-slate-900">{totalItems}</strong> entries
+          Showing <strong className="font-semibold text-[var(--ink)]">{from}</strong> to{" "}
+          <strong className="font-semibold text-[var(--ink)]">{to}</strong> of{" "}
+          <strong className="font-semibold text-[var(--ink)]">{totalItems}</strong> entries
         </span>
 
         {onPageSizeChange && (
           <div className="flex items-center gap-1.5 ml-2">
-            <span className="text-slate-400">Rows per page:</span>
+            <span className="text-[var(--ink-3)]">Rows per page:</span>
             <select
               value={pageSize}
               onChange={(e) => {
                 onPageSizeChange(Number(e.target.value));
                 onPageChange(1);
               }}
-              className="px-2 py-1 bg-slate-50 border border-slate-200 rounded text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+              className="px-2 py-1 bg-[var(--well)] border border-[var(--rule)] rounded text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-medium"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={opt}>
@@ -92,7 +92,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage <= 1}
           onClick={() => onPageChange(currentPage - 1)}
           className={cn(
-            "p-1.5 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors",
+            "p-1.5 rounded border border-[var(--rule)] text-[var(--ink-2)] hover:bg-[var(--well)] transition-colors",
             currentPage <= 1 && "opacity-40 cursor-not-allowed hover:bg-transparent"
           )}
           title="Previous page"
@@ -103,7 +103,7 @@ export const Pagination: React.FC<PaginationProps> = ({
         {getPageNumbers().map((p, idx) => {
           if (p === "ellipsis") {
             return (
-              <span key={`el-${idx}`} className="px-2 text-slate-400">
+              <span key={`el-${idx}`} className="px-2 text-[var(--ink-3)]">
                 …
               </span>
             );
@@ -117,8 +117,8 @@ export const Pagination: React.FC<PaginationProps> = ({
               className={cn(
                 "min-w-[28px] h-7 px-2 text-xs font-semibold rounded transition-colors",
                 isActive
-                  ? "bg-blue-600 text-white shadow-xs"
-                  : "border border-slate-200 text-slate-700 hover:bg-slate-50"
+                  ? "bg-[var(--accent)] text-white"
+                  : "border border-[var(--rule)] text-[var(--ink-2)] hover:bg-[var(--well)]"
               )}
             >
               {p}
@@ -131,7 +131,7 @@ export const Pagination: React.FC<PaginationProps> = ({
           disabled={currentPage >= totalPages}
           onClick={() => onPageChange(currentPage + 1)}
           className={cn(
-            "p-1.5 rounded border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors",
+            "p-1.5 rounded border border-[var(--rule)] text-[var(--ink-2)] hover:bg-[var(--well)] transition-colors",
             currentPage >= totalPages && "opacity-40 cursor-not-allowed hover:bg-transparent"
           )}
           title="Next page"

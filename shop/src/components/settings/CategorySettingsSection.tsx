@@ -86,23 +86,23 @@ export const CategorySettingsSection: React.FC<{
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-md p-5 flex flex-col justify-between">
+    <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md p-5 flex flex-col justify-between">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)] mb-4">
           <div className="flex items-center gap-2">
-            <Tags className="w-4 h-4 text-slate-500" />
-            <h2 className="text-sm font-semibold text-slate-900">
+            <Tags className="w-4 h-4 text-[var(--ink-3)]" />
+            <h2 className="text-sm font-semibold text-[var(--ink)]">
               {isBn ? "মিষ্টি ও পণ্যের ক্যাটেগরি" : "Product Categories"}
             </h2>
           </div>
-          <span className="text-xs text-slate-500 font-medium">
+          <span className="text-xs text-[var(--ink-3)] font-medium">
             {isBn ? `${toBnDigits(categories.length)} টি ক্যাটেগরি` : `${categories.length} ${categories.length === 1 ? "category" : "categories"}`}
           </span>
         </div>
 
         {error && (
-          <div className="mb-3 p-2.5 bg-rose-50 border border-rose-200 rounded text-xs text-rose-700 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+          <div className="mb-3 p-2.5 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded text-xs text-[var(--red)] flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
             <span>{error}</span>
           </div>
         )}
@@ -115,12 +115,12 @@ export const CategorySettingsSection: React.FC<{
             placeholder={isBn ? "নতুন ক্যাটেগরির নাম..." : "New category name..."}
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
-            className="flex-1 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="flex-1 px-3 py-1.5 text-xs bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
           />
           <button
             type="submit"
             disabled={isSubmitting || !newCategoryName.trim()}
-            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold shadow-xs disabled:opacity-50 flex items-center gap-1 transition-colors"
+            className="px-3 py-1.5 bg-[var(--accent)] hover:opacity-90 text-white rounded text-xs font-semibold disabled:opacity-50 flex items-center gap-1 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{isBn ? "যোগ করুন" : "Add"}</span>
@@ -130,7 +130,7 @@ export const CategorySettingsSection: React.FC<{
         {/* Categories List */}
         <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
           {categories.length === 0 ? (
-            <p className="text-xs text-slate-400 py-4 text-center">
+            <p className="text-xs text-[var(--ink-3)] py-4 text-center">
               {isBn ? "কোন ক্যাটেগরি তৈরি করা হয়নি।" : "No categories created yet."}
             </p>
           ) : (
@@ -140,7 +140,7 @@ export const CategorySettingsSection: React.FC<{
               return (
                 <div
                   key={cat.id}
-                  className="flex items-center justify-between p-2 bg-slate-50 border border-slate-200 rounded text-xs hover:bg-slate-100/70 transition-colors"
+                  className="flex items-center justify-between p-2 bg-[var(--well)] border border-[var(--rule)] rounded text-xs hover:bg-[var(--well)]/70 transition-colors"
                 >
                   {isEditing ? (
                     <div className="flex items-center gap-1.5 flex-1 mr-2">
@@ -153,19 +153,19 @@ export const CategorySettingsSection: React.FC<{
                           if (e.key === "Escape") setEditingId(null);
                         }}
                         autoFocus
-                        className="flex-1 px-2 py-0.5 text-xs bg-white border border-blue-400 rounded focus:outline-none"
+                        className="flex-1 px-2 py-0.5 text-xs bg-[var(--sheet)] border border-blue-400 rounded focus:outline-none"
                       />
                       <button
                         onClick={() => handleUpdate(cat.id)}
                         disabled={isSubmitting || !editingName.trim()}
-                        className="p-1 text-emerald-600 hover:bg-emerald-50 rounded"
+                        className="p-1 text-[var(--green)] hover:bg-[var(--green-soft)] rounded"
                         title="Save"
                       >
                         <Check className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => setEditingId(null)}
-                        className="p-1 text-slate-400 hover:bg-slate-200 rounded"
+                        className="p-1 text-[var(--ink-3)] hover:bg-[var(--rule)] rounded"
                         title="Cancel"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -174,8 +174,8 @@ export const CategorySettingsSection: React.FC<{
                   ) : (
                     <>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-800">{cat.name}</span>
-                        <span className="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">
+                        <span className="font-semibold text-[var(--ink)]">{cat.name}</span>
+                        <span className="text-xs bg-[var(--rule)] text-[var(--ink-2)] px-2 py-0.5 rounded font-medium">
                           {cat.productCount} {cat.productCount === 1 ? "item" : "items"}
                         </span>
                       </div>
@@ -185,14 +185,14 @@ export const CategorySettingsSection: React.FC<{
                             setEditingId(cat.id);
                             setEditingName(cat.name);
                           }}
-                          className="p-1 text-slate-400 hover:text-blue-600 rounded"
+                          className="p-1 text-[var(--ink-3)] hover:text-[var(--accent)] rounded"
                           title="Rename category"
                         >
                           <Edit2 className="w-3 h-3" />
                         </button>
                         <button
                           onClick={() => setDeletingCategory(cat)}
-                          className="p-1 text-slate-400 hover:text-rose-600 rounded"
+                          className="p-1 text-[var(--ink-3)] hover:text-[var(--red)] rounded"
                           title="Delete category"
                         >
                           <Trash2 className="w-3 h-3" />

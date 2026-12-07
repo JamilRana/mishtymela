@@ -41,7 +41,7 @@ export async function getPayrollOverview(options?: {
   status?: string;
 }) {
   return withDbRetry(async () => {
-    const session = await requireAuth();
+    const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
     const orgId = session.organizationId;
 
     const now = new Date();

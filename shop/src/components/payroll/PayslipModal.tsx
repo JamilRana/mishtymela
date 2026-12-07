@@ -58,8 +58,8 @@ export function PayslipModal({ isOpen, onClose, record }: PayslipModalProps) {
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border max-h-[90vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border max-h-[90vh] overflow-y-auto">
           {/* Modal Header */}
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div>
@@ -73,7 +73,7 @@ export function PayslipModal({ isOpen, onClose, record }: PayslipModalProps) {
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg shadow-sm hover:bg-primary/90 print:hidden font-medium"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 print:hidden font-medium"
               >
                 <Printer className="w-3.5 h-3.5" />
                 প্রিন্ট (Print)
@@ -91,7 +91,7 @@ export function PayslipModal({ isOpen, onClose, record }: PayslipModalProps) {
           <div ref={printRef} className="p-4 space-y-4 text-xs font-sans bg-white text-zinc-900 rounded-lg border">
             {/* Header */}
             <div className="text-center pb-3 border-b border-dashed border-zinc-300">
-              <h2 className="text-xl font-black tracking-tight">মিষ্টি মেলা সুইটস ও বেকারি</h2>
+              <h2 className="text-xl font-bold tracking-tight">মিষ্টি মেলা সুইটস ও বেকারি</h2>
               <p className="text-xs text-zinc-600">উন্নত মানের মিষ্টি ও কনফেকশনারি পণ্য বিক্রেতা</p>
               <div className="mt-2 inline-block px-3 py-1 bg-zinc-100 rounded-md font-mono text-xs font-bold">
                 মাসিক বেতন ভাউচার: {monthName} {record.year}
@@ -199,7 +199,7 @@ export function PayslipModal({ isOpen, onClose, record }: PayslipModalProps) {
               </div>
             </div>
 
-            <p className="text-[10px] text-center text-zinc-400 pt-2 font-mono">
+            <p className="text-xs text-center text-zinc-400 pt-2 font-mono">
               সিস্টেম জেনারেটেড বেতন ভাউচার • মিষ্টি মেলা
             </p>
           </div>

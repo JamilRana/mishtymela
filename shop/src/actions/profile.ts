@@ -119,8 +119,8 @@ export async function changeSelfPasswordAction(data: {
     const newPass = data.newPassword.trim();
     const confirmPass = data.confirmPassword.trim();
 
-    if (newPass.length < 6) {
-      throw new Error("New password must be at least 6 characters long.");
+    if (newPass.length < 8) {
+      throw new Error("New password must be at least 8 characters long.");
     }
 
     if (newPass !== confirmPass) {
@@ -149,14 +149,29 @@ export async function changeSelfPasswordAction(data: {
 
     const hashed = await hashPassword(newPass);
 
-    await prisma.user.update({
+    // A new password ends every other session of this user (phones, other browsers) ...
+    const updated = await prisma.user.update({
       where: { id: session.userId },
       data: {
         passwordHash: hashed,
+        tokenVersion: { increment: 1 },
         failedLogins: 0,
         lockedUntil: null,
       },
+      select: { tokenVersion: true },
     });
+
+    // ... while this browser stays signed in with a fresh session.
+    const token = await signToken({
+      userId: session.userId,
+      name: session.name,
+      email: session.email,
+      role: session.role,
+      organizationId: session.organizationId,
+      tv: updated.tokenVersion,
+      authAt: Date.now(),
+    });
+    await setSessionCookie(token);
 
     return {
       success: true,

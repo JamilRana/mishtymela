@@ -32,7 +32,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
       {icon && <span className="shrink-0 text-[var(--ink-3)] [&_svg]:w-4 [&_svg]:h-4">{icon}</span>}
     </div>
     <div className="flex items-baseline justify-between gap-2 my-0.5">
-      <div className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] tabular-nums tracking-tight">
+      <div className="text-2xl sm:text-3xl font-bold text-[var(--ink)] tabular-nums tracking-tight">
         {value}
       </div>
       {badge}

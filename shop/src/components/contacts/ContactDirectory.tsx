@@ -128,74 +128,74 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {/* Customers */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-[var(--sheet)] p-4 rounded-[var(--r)] border border-[var(--rule)] flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[var(--ink-3)] block mb-1">
               {isBn ? "কাস্টমার সংখ্যা" : "Total Customers"}
             </span>
-            <div className="text-2xl font-black text-slate-900">{metrics.customerCount}</div>
-            <div className="text-xs font-medium text-amber-600 mt-1">
+            <div className="text-2xl font-bold text-[var(--ink)]">{metrics.customerCount}</div>
+            <div className="text-xs font-medium text-[var(--amber)] mt-1">
               {isBn ? "বাকি আছে: " : "Total Due: "}
               <MoneyText amount={metrics.totalCustomerDue} />
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-[var(--r-sm)] bg-[var(--amber-soft)] text-[var(--amber)] flex items-center justify-center">
             <UserCheck className="w-6 h-6" />
           </div>
         </div>
 
         {/* Suppliers */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-[var(--sheet)] p-4 rounded-[var(--r)] border border-[var(--rule)] flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[var(--ink-3)] block mb-1">
               {isBn ? "সাপ্লাইয়ার সংখ্যা" : "Total Suppliers"}
             </span>
-            <div className="text-2xl font-black text-slate-900">{metrics.supplierCount}</div>
-            <div className="text-xs font-medium text-blue-600 mt-1">
+            <div className="text-2xl font-bold text-[var(--ink)]">{metrics.supplierCount}</div>
+            <div className="text-xs font-medium text-[var(--accent)] mt-1">
               {isBn ? "প্রদেয় বাকি: " : "Payable: "}
               <MoneyText amount={metrics.totalSupplierPayable} />
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-[var(--r-sm)] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
             <Truck className="w-6 h-6" />
           </div>
         </div>
 
         {/* Employees */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-[var(--sheet)] p-4 rounded-[var(--r)] border border-[var(--rule)] flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[var(--ink-3)] block mb-1">
               {isBn ? "কর্মচারী সংখ্যা" : "Active Staff"}
             </span>
-            <div className="text-2xl font-black text-slate-900">{metrics.employeeCount}</div>
-            <div className="text-xs font-medium text-emerald-600 mt-1">
+            <div className="text-2xl font-bold text-[var(--ink)]">{metrics.employeeCount}</div>
+            <div className="text-xs font-medium text-[var(--green)] mt-1">
               {isBn ? "কারিগর ও স্টাফ" : "Staff Directory"}
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-[var(--r-sm)] bg-[var(--green-soft)] text-[var(--green)] flex items-center justify-center">
             <Briefcase className="w-6 h-6" />
           </div>
         </div>
 
         {/* Total Contacts */}
-        <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
+        <div className="bg-[var(--sheet)] p-4 rounded-[var(--r)] border border-[var(--rule)] flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[var(--ink-3)] block mb-1">
               {isBn ? "মোট কন্টাক্টস" : "Total Profiles"}
             </span>
-            <div className="text-2xl font-black text-slate-900">{initialContacts.length}</div>
+            <div className="text-2xl font-bold text-[var(--ink)]">{initialContacts.length}</div>
             <div className="text-xs font-medium text-purple-600 mt-1">
               {isBn ? "সকল সংরক্ষিত তথ্য" : "All Directory Entries"}
             </div>
           </div>
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-[var(--r-sm)] bg-purple-50 text-purple-600 flex items-center justify-center">
             <Users className="w-6 h-6" />
           </div>
         </div>
       </div>
 
       {/* Control Bar: Tabs, Search, Add Button */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[var(--sheet)] p-4 rounded-[var(--r)] border border-[var(--rule)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
           {[
@@ -207,10 +207,10 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`px-3.5 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition ${
+              className={`px-3.5 py-2 text-xs font-bold rounded-[var(--r-sm)] whitespace-nowrap transition ${
                 activeTab === tab.id
-                  ? "bg-amber-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  ? "bg-[var(--accent)] text-white"
+                  : "bg-[var(--well)] text-[var(--ink-2)] hover:bg-[var(--rule)]"
               }`}
             >
               {isBn ? tab.labelBn : tab.labelEn}
@@ -221,19 +221,19 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
         {/* Search & Actions */}
         <div className="flex items-center gap-3">
           <div className="relative flex-1 md:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-3" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isBn ? "নাম বা ফোন অনুসন্ধান..." : "Search name or phone..."}
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
             />
           </div>
 
           <button
             onClick={() => handleOpenAdd(activeTab === "ALL" ? "CUSTOMER" : activeTab)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-md transition whitespace-nowrap"
+            className="flex items-center gap-1.5 px-4 py-2 bg-[var(--accent)] hover:opacity-90 text-white font-bold text-xs rounded-[var(--r-sm)] transition whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             <span>{isBn ? "নতুন কন্টাক্ট" : "Add Contact"}</span>
@@ -242,21 +242,21 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
       </div>
 
       {/* Contacts Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-[var(--sheet)] rounded-[var(--r)] border border-[var(--rule)] overflow-hidden">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center text-slate-500">
-            <Users className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <div className="text-sm font-bold text-slate-700">
+          <div className="p-12 text-center text-[var(--ink-3)]">
+            <Users className="w-10 h-10 text-[var(--ink-3)] mx-auto mb-3" />
+            <div className="text-sm font-bold text-[var(--ink-2)]">
               {isBn ? "কোন কন্টাক্ট পাওয়া যায়নি" : "No contacts found"}
             </div>
-            <p className="text-xs text-slate-500 mt-1">
+            <p className="text-xs text-[var(--ink-3)] mt-1">
               {isBn ? "নতুন কাস্টমার বা সাপ্লাইয়ার যোগ করতে উপরের বাটনে চাপ দিন" : "Click 'Add Contact' to create one"}
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
+              <thead className="bg-[var(--well)] text-[var(--ink-2)] font-bold text-xs border-b border-[var(--rule)]">
                 <tr>
                   <th className="py-3 px-4">{isBn ? "নাম ও পদবি" : "Name & Title"}</th>
                   <th className="py-3 px-4">{isBn ? "ধরণ" : "Type"}</th>
@@ -271,20 +271,20 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
                   <th className="py-3 px-4 text-center">{isBn ? "অ্যাকশন" : "Actions"}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-[var(--rule)] font-medium">
                 {filtered.map((c) => {
                   const isCustomer = c.type === "CUSTOMER";
                   const isSupplier = c.type === "SUPPLIER";
                   const isEmployee = c.type === "EMPLOYEE";
 
                   return (
-                    <tr key={c.id} className="hover:bg-slate-50/80 transition">
+                    <tr key={c.id} className="hover:bg-[var(--well)]/80 transition">
                       {/* Name & Title */}
                       <td className="py-3 px-4">
-                        <div className="font-bold text-slate-900 text-sm">{c.name}</div>
+                        <div className="font-bold text-[var(--ink)] text-sm">{c.name}</div>
                         {c.designation && (
-                          <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                            <Briefcase className="w-3 h-3 text-emerald-600" />
+                          <div className="text-xs text-[var(--ink-3)] flex items-center gap-1 mt-0.5">
+                            <Briefcase className="w-3 h-3 text-[var(--green)]" />
                             <span>{c.designation}</span>
                           </div>
                         )}
@@ -293,7 +293,7 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
                       {/* Type Badge */}
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-block px-2.5 py-1 text-[10px] font-bold rounded-lg ${
+                          className={`inline-block px-2.5 py-1 text-xs font-bold rounded-lg ${
                             isCustomer
                               ? "bg-amber-100 text-amber-800"
                               : isSupplier
@@ -311,13 +311,13 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
 
                       {/* Phone & Address */}
                       <td className="py-3 px-4">
-                        <div className="font-mono text-slate-800 flex items-center gap-1">
-                          <Phone className="w-3 h-3 text-slate-400" />
+                        <div className="font-mono text-[var(--ink)] flex items-center gap-1">
+                          <Phone className="w-3 h-3 text-[var(--ink-3)]" />
                           <span>{c.phone}</span>
                         </div>
                         {c.address && (
-                          <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                            <MapPin className="w-3 h-3 text-slate-400" />
+                          <div className="text-xs text-[var(--ink-3)] flex items-center gap-1 mt-0.5">
+                            <MapPin className="w-3 h-3 text-[var(--ink-3)]" />
                             <span className="truncate max-w-xs">{c.address}</span>
                           </div>
                         )}
@@ -327,43 +327,43 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
                       <td className="py-3 px-4 text-right font-mono">
                         {isCustomer ? (
                           c.creditLimit ? (
-                            <span className="text-slate-700">
+                            <span className="text-[var(--ink-2)]">
                               <MoneyText amount={c.creditLimit} />
                             </span>
                           ) : (
-                            <span className="text-slate-400">—</span>
+                            <span className="text-[var(--ink-3)]">—</span>
                           )
                         ) : isEmployee ? (
                           c.monthlySalary ? (
-                            <span className="text-emerald-700 font-semibold">
+                            <span className="text-[var(--green)] font-semibold">
                               <MoneyText amount={c.monthlySalary} />
                             </span>
                           ) : (
-                            <span className="text-slate-400">—</span>
+                            <span className="text-[var(--ink-3)]">—</span>
                           )
                         ) : (
-                          <span className="text-slate-400">—</span>
+                          <span className="text-[var(--ink-3)]">—</span>
                         )}
                       </td>
 
                       {/* Current Due */}
                       <td className="py-3 px-4 text-right font-mono font-bold text-sm">
                         {c.currentDue > 0 ? (
-                          <span className={isCustomer ? "text-red-600" : "text-blue-700"}>
+                          <span className={isCustomer ? "text-[var(--red)]" : "text-[var(--accent)]"}>
                             <MoneyText amount={c.currentDue} />
                           </span>
                         ) : (
-                          <span className="text-slate-400">৳০.০০</span>
+                          <span className="text-[var(--ink-3)]">৳০.০০</span>
                         )}
                       </td>
 
                       {/* Status */}
                       <td className="py-3 px-4 text-center">
                         <span
-                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
                             c.active
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : "bg-slate-100 text-slate-500 border-slate-200"
+                              ? "bg-[var(--green-soft)] text-[var(--green)] border-[var(--green-soft)]"
+                              : "bg-[var(--well)] text-[var(--ink-3)] border-[var(--rule)]"
                           }`}
                         >
                           {c.active
@@ -379,7 +379,7 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
                           <button
                             title={isBn ? "খাতার বিবরণী দেখুন" : "View Ledger"}
                             onClick={() => setLedgerContactId(c.id)}
-                            className="p-1.5 text-slate-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg transition"
+                            className="p-1.5 text-[var(--ink-3)] hover:text-[var(--amber)] hover:bg-[var(--amber-soft)] rounded-lg transition"
                           >
                             <BookOpen className="w-4 h-4" />
                           </button>
@@ -388,7 +388,7 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
                           <button
                             title={isBn ? "সংশোধন করুন" : "Edit"}
                             onClick={() => handleOpenEdit(c)}
-                            className="p-1.5 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition"
+                            className="p-1.5 text-[var(--ink-3)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] rounded-lg transition"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
@@ -397,7 +397,7 @@ export const ContactDirectory: React.FC<ContactDirectoryProps> = ({
                           <button
                             title={isBn ? "মুছে ফেলুন" : "Delete"}
                             onClick={() => setDeleteTargetId(c.id)}
-                            className="p-1.5 text-slate-400 hover:text-red-700 hover:bg-red-50 rounded-lg transition"
+                            className="p-1.5 text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] rounded-lg transition"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

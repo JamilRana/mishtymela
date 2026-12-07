@@ -73,11 +73,11 @@ export function BatchDisburseModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border">
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-[var(--r-sm)] bg-emerald-500/10 text-[var(--green)] flex items-center justify-center font-bold">
                 <CheckCheck className="w-5 h-5" />
               </div>
               <div>
@@ -111,7 +111,7 @@ export function BatchDisburseModal({
                 <span className="text-muted-foreground">বকেয়া কর্মী সংখ্যা:</span>
                 <span className="font-semibold text-foreground font-mono">{unpaidStaffCount} জন</span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-rose-600 pt-1 border-t">
+              <div className="flex justify-between text-sm font-bold text-[var(--red)] pt-1 border-t">
                 <span>সর্বমোট বকেয়া বেতন:</span>
                 <span className="font-mono text-base">
                   <MoneyText amount={totalPendingAmount} />

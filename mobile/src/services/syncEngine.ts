@@ -1,4 +1,6 @@
 import NetInfo from "@react-native-community/netinfo";
+import { byName, mergeById, pullCursorParam, stripActive } from "@/services/snapshotMerge";
+import type { Product } from "@/types/models";
 import { AppState } from "react-native";
 import { create } from "zustand";
 import {
@@ -6,7 +8,10 @@ import {
   getPendingMutations,
   loadSnapshot,
   markMutationFailed,
+  markMutationRejected,
   markMutationSynced,
+  pruneSyncedMutations,
+  withSnapshotLock,
   saveSnapshot,
   type CachedSnapshot,
 } from "@/db/database";
@@ -97,6 +102,7 @@ export const useSyncStore = create<SyncState>((set, get) => ({
             method: "POST",
             headers: { Authorization: `Bearer ${auth.token}` },
           });
+          if (refRes.status === 401) throw new Error("Session ended. Please log in again.");
           if (refRes.ok) {
             const refJson = await refRes.json();
             if (refJson.token) {
@@ -135,43 +141,57 @@ export const useSyncStore = create<SyncState>((set, get) => ({
         if (pushData.success && Array.isArray(pushData.results)) {
           for (const r of pushData.results) {
             if (r.status === "synced" || r.status === "already_synced") {
-              await markMutationSynced(r.idempotencyKey);
+              await markMutationSynced(r.idempotencyKey, r.refNo ?? null);
             } else if (r.status === "error") {
-              await markMutationFailed(r.idempotencyKey, r.error || "Sync error");
+              // A permanent rejection will never succeed on retry: park it for a person to review.
+              if (r.permanent) await markMutationRejected(r.idempotencyKey, r.error || "Rejected by the server");
+              else await markMutationFailed(r.idempotencyKey, r.error || "Sync error");
             }
           }
         }
       }
 
       // 3. Pull fresh snapshot from Neon PostgreSQL
-      const pullRes = await fetch(`${auth.apiUrl}/api/mobile/sync/pull`, {
+      const since = pullCursorParam(get().snapshot);
+      const pullRes = await fetch(`${auth.apiUrl}/api/mobile/sync/pull${since ? `?since=${encodeURIComponent(since)}` : ""}`, {
         headers: { Authorization: `Bearer ${activeToken}` },
       });
 
+      if (pullRes.status === 401) throw new Error("Session expired. Please log in again when convenient.");
       if (pullRes.ok) {
         const pullData = await pullRes.json();
         if (pullData.success) {
-          const nextSnap: CachedSnapshot = {
-            products: pullData.products || [],
-            categories: pullData.categories || [],
-            accounts: pullData.accounts || [],
-            txCategories: pullData.txCategories || [],
-            contacts: pullData.contacts || [],
-            orders: pullData.orders || [],
-            daySession: pullData.daySession || null,
-            todaySummary: pullData.todaySummary || {
-              revenue: 0,
-              collected: 0,
-              due: 0,
-              ordersCount: 0,
-              expenses: 0,
-            },
-            lastSyncedAt: pullData.serverTime || new Date().toISOString(),
-          };
-          await saveSnapshot(nextSnap);
+          const isDelta = pullData.mode === "delta";
+          const serverTime: string = pullData.serverTime || new Date().toISOString();
+          // Replace the local copy only when nothing is waiting to be sent. Otherwise the phone's own
+          // unsynced sales would disappear from the screen until they sync.
+          await withSnapshotLock(async () => {
+            if ((await getPendingCount()) !== 0) return;
+            const current = await loadSnapshot();
+            const products = isDelta
+              ? mergeById(current.products, pullData.products || [], byName)
+              : stripActive<Product>(pullData.products || []);
+            // A different number of active products means something was removed or missed: ask for everything next time.
+            const countMatches = typeof pullData.productCount !== "number" || pullData.productCount === products.length;
+            const nextSnap: CachedSnapshot = {
+              products,
+              categories: pullData.categories || [],
+              accounts: pullData.accounts || [],
+              txCategories: pullData.txCategories || [],
+              contacts: pullData.contacts || [],
+              orders: pullData.orders || [],
+              daySession: pullData.daySession || null,
+              todaySummary: pullData.todaySummary || { revenue: 0, collected: 0, due: 0, ordersCount: 0, expenses: 0 },
+              lastSyncedAt: serverTime,
+              pullCursor: countMatches ? serverTime : null,
+              lastFullPullAt: isDelta ? current.lastFullPullAt ?? null : serverTime,
+            };
+            await saveSnapshot(nextSnap);
+          });
         }
       }
 
+      await pruneSyncedMutations();
       await get().refreshLocal();
       await auth.touchActivity();
     } catch (err: any) {

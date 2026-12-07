@@ -116,8 +116,8 @@ export function OrderDetailModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border max-h-[90vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b mb-4">
             <div>
@@ -179,7 +179,7 @@ export function OrderDetailModal({
                         {isPassed && !isCurrent ? <CheckCircle className="w-4 h-4" /> : idx + 1}
                       </div>
                       <span
-                        className={`text-[10px] mt-1 text-center font-medium ${
+                        className={`text-xs mt-1 text-center font-medium ${
                           isCurrent
                             ? "text-primary font-bold"
                             : isPassed
@@ -195,7 +195,7 @@ export function OrderDetailModal({
               </div>
             </div>
           ) : (
-            <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400 rounded-lg text-xs flex items-center gap-2">
+            <div className="mb-4 p-3 bg-rose-500/10 border border-rose-500/20 text-[var(--red)] dark:text-rose-400 rounded-lg text-xs flex items-center gap-2">
               <Ban className="w-4 h-4 shrink-0" />
               <span>এই অর্ডারটি বাতিল (CANCELLED) করা হয়েছে।</span>
             </div>
@@ -216,7 +216,7 @@ export function OrderDetailModal({
             </div>
             <div className="space-y-1">
               <span className="text-muted-foreground block font-medium">ডেলিভারির সময় (Delivery Schedule):</span>
-              <p className="font-bold text-sm text-amber-600 flex items-center gap-1.5">
+              <p className="font-bold text-sm text-[var(--amber)] flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5" />
                 <DateTimeText date={order.deliveryDate} showTime={false} />
               </p>
@@ -243,7 +243,7 @@ export function OrderDetailModal({
                     <td className="py-2 px-3">
                       <span className="font-medium text-foreground">{item.productName}</span>
                       {item.sku && (
-                        <span className="block text-[10px] text-muted-foreground font-mono">
+                        <span className="block text-xs text-muted-foreground font-mono">
                           {item.sku}
                         </span>
                       )}
@@ -272,7 +272,7 @@ export function OrderDetailModal({
               </span>
             </div>
             {order.discount > 0 && (
-              <div className="flex justify-between text-emerald-600">
+              <div className="flex justify-between text-[var(--green)]">
                 <span>ছাড়:</span>
                 <span className="font-mono font-semibold">
                   -<MoneyText amount={order.discount} />
@@ -285,13 +285,13 @@ export function OrderDetailModal({
                 <MoneyText amount={order.total} />
               </span>
             </div>
-            <div className="flex justify-between text-emerald-600 font-semibold">
+            <div className="flex justify-between text-[var(--green)] font-semibold">
               <span>অগ্রিম পরিশোধ (Advance Paid):</span>
               <span className="font-mono">
                 <MoneyText amount={order.advancePaid} />
               </span>
             </div>
-            <div className="flex justify-between text-sm font-bold text-rose-600 pt-1 border-t">
+            <div className="flex justify-between text-sm font-bold text-[var(--red)] pt-1 border-t">
               <span>ডেলিভারি বাকি (Due on Delivery):</span>
               <span className="font-mono">
                 <MoneyText amount={order.dueBalance} />
@@ -315,7 +315,7 @@ export function OrderDetailModal({
               <button
                 onClick={() => handleStatusChange(OrderStatus.CANCELLED)}
                 disabled={loading}
-                className="px-3 py-1.5 text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20 rounded-lg font-medium"
+                className="px-3 py-1.5 text-xs text-[var(--red)] hover:bg-[var(--red-soft)] dark:hover:bg-rose-950/20 rounded-lg font-medium"
               >
                 অর্ডার বাতিল করুন
               </button>
@@ -337,7 +337,7 @@ export function OrderDetailModal({
                 <button
                   onClick={() => handleStatusChange(OrderStatus.IN_PREPARATION)}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-amber-600 text-white rounded-lg hover:bg-amber-700 font-medium"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[var(--accent)] text-white rounded-lg hover:opacity-90 font-medium"
                 >
                   {loading && <Loader2 className="w-3 h-3 animate-spin" />}
                   প্রস্তুতি শুরু করুন (In Preparation)
@@ -361,7 +361,7 @@ export function OrderDetailModal({
                     onClose();
                     onOpenDelivery();
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-bold shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-bold"
                 >
                   <Truck className="w-4 h-4" />
                   ডেলিভারি সম্পন্ন করুন (Deliver)
@@ -369,7 +369,7 @@ export function OrderDetailModal({
               )}
 
               {order.status === "DELIVERED" && (
-                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-medium text-xs rounded-lg">
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-emerald-500/10 text-[var(--green)] dark:text-emerald-400 font-medium text-xs rounded-lg">
                   <CheckCircle className="w-4 h-4" /> সম্পন্ন ও ডেলিভার্ড
                 </span>
               )}

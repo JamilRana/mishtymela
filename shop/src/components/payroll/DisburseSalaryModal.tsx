@@ -88,11 +88,11 @@ export function DisburseSalaryModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border">
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-[var(--r-sm)] bg-emerald-500/10 text-[var(--green)] flex items-center justify-center font-bold">
                 <DollarSign className="w-5 h-5" />
               </div>
               <div>
@@ -128,13 +128,13 @@ export function DisburseSalaryModal({
                   <MoneyText amount={record.netPayable} />
                 </span>
               </div>
-              <div className="flex justify-between text-emerald-600">
+              <div className="flex justify-between text-[var(--green)]">
                 <span>পূর্বে পরিশোধিত:</span>
                 <span className="font-mono font-semibold">
                   <MoneyText amount={record.paidAmount} />
                 </span>
               </div>
-              <div className="flex justify-between text-sm font-bold text-rose-600 pt-1 border-t">
+              <div className="flex justify-between text-sm font-bold text-[var(--red)] pt-1 border-t">
                 <span>বর্তমান বকেয়া (Pending):</span>
                 <span className="font-mono">
                   <MoneyText amount={record.pendingAmount} />
@@ -149,7 +149,7 @@ export function DisburseSalaryModal({
                 <button
                   type="button"
                   onClick={() => setAmount(record.pendingAmount)}
-                  className="text-[10px] text-primary hover:underline font-medium"
+                  className="text-xs text-primary hover:underline font-medium"
                 >
                   সম্পূর্ণ বকেয়া (Full Due)
                 </button>

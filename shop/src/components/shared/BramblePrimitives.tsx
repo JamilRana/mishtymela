@@ -74,8 +74,8 @@ export function BrambleSwatch({
 }: BrambleSwatchProps) {
   const sizeClasses = {
     sm: "w-10 h-10 rounded-lg",
-    md: "w-12 h-12 rounded-xl",
-    lg: "w-14 h-14 rounded-xl",
+    md: "w-12 h-12 rounded-[var(--r-sm)]",
+    lg: "w-14 h-14 rounded-[var(--r-sm)]",
   }[size];
 
   const iconSize = {
@@ -218,7 +218,7 @@ export function BrambleStatStrip({ items, className = "" }: BrambleStatStripProp
               <span
                 className={`bramble-tag ${
                   item.badge.isPositive !== false ? "good" : "bad"
-                } text-[11px] font-semibold py-0.5 px-1.5`}
+                } text-xs font-semibold py-0.5 px-1.5`}
               >
                 {item.badge.text}
               </span>
@@ -338,7 +338,7 @@ export function BrambleGoalRing({
 
         {/* Center Percentage Text */}
         <div className="absolute top-[40px] text-center">
-          <div className="text-3xl font-extrabold text-[var(--ink)] tracking-tight tabular-nums">
+          <div className="text-3xl font-bold text-[var(--ink)] tracking-tight tabular-nums">
             {toBnDigits(progress)}%
           </div>
           <div className="text-xs text-[var(--ink-3)] font-medium">
@@ -423,7 +423,7 @@ export function BrambleThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggleTheme}
-      className={`p-2 rounded-xl text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors ${className}`}
+      className={`p-2 rounded-[var(--r-sm)] text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors ${className}`}
       title={theme === "light" ? "ডার্ক মোড চালু করুন" : "লাইট মোড চালু করুন"}
       aria-label="Toggle theme"
     >

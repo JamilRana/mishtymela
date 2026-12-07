@@ -81,11 +81,11 @@ export function SalaryAdjustmentModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border">
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold">
+              <div className="w-9 h-9 rounded-[var(--r-sm)] bg-purple-500/10 text-purple-600 flex items-center justify-center font-bold">
                 <SlidersHorizontal className="w-5 h-5" />
               </div>
               <div>
@@ -123,7 +123,7 @@ export function SalaryAdjustmentModal({
 
             {/* Bonus Input */}
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-emerald-600 block">
+              <label className="text-xs font-semibold text-[var(--green)] block">
                 + বোনাস / ইনসেন্টিভ (Bonus / Incentive) ৳:
               </label>
               <input
@@ -138,7 +138,7 @@ export function SalaryAdjustmentModal({
 
             {/* Deduction Input */}
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-rose-600 block">
+              <label className="text-xs font-semibold text-[var(--red)] block">
                 - অনুপস্থিতি / ঋণ কর্তন (Deductions) ৳:
               </label>
               <input

@@ -160,7 +160,7 @@ export function PayrollManager({
   return (
     <div className="space-y-6">
       {/* Top Period Selector Bar & Actions */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 bg-card rounded-xl border shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 bg-card rounded-[var(--r-sm)] border">
         <div className="flex items-center gap-2">
           <Calendar className="w-5 h-5 text-primary shrink-0" />
           <div className="flex items-center gap-2">
@@ -195,7 +195,7 @@ export function PayrollManager({
             <button
               onClick={handleGenerateSheet}
               disabled={generating}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium disabled:opacity-50"
             >
               {generating ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -209,7 +209,7 @@ export function PayrollManager({
               {metrics.totalPending > 0 && (
                 <button
                   onClick={() => setIsBatchOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
                   এক ক্লিকে সকল বকেয়া পরিশোধ
@@ -242,7 +242,7 @@ export function PayrollManager({
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">মোট প্রদেয় বেতন</span>
             <DollarSign className="w-4 h-4 text-primary" />
@@ -250,38 +250,38 @@ export function PayrollManager({
           <div className="text-xl font-bold font-mono">
             <MoneyText amount={metrics.totalPayable} />
           </div>
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {records.length} জন কর্মীর নিট বেতন
           </span>
         </div>
 
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">পরিশোধিত অর্থ</span>
-            <CheckCircle className="w-4 h-4 text-emerald-600" />
+            <CheckCircle className="w-4 h-4 text-[var(--green)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-emerald-600">
+          <div className="text-xl font-bold font-mono text-[var(--green)]">
             <MoneyText amount={metrics.totalPaid} />
           </div>
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {metrics.paidStaffCount} জনের বেতন সম্পন্ন
           </span>
         </div>
 
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">বকেয়া বেতন</span>
-            <AlertCircle className="w-4 h-4 text-rose-600" />
+            <AlertCircle className="w-4 h-4 text-[var(--red)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-rose-600">
+          <div className="text-xl font-bold font-mono text-[var(--red)]">
             <MoneyText amount={metrics.totalPending} />
           </div>
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {metrics.unpaidStaffCount} জনের বকেয়া আছে
           </span>
         </div>
 
-        <div className="p-3.5 bg-card rounded-xl border shadow-sm">
+        <div className="p-3.5 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">মোট সক্রিয় কর্মী</span>
             <Users className="w-4 h-4 text-indigo-600" />
@@ -289,7 +289,7 @@ export function PayrollManager({
           <div className="text-xl font-bold font-mono text-indigo-600">
             {metrics.activeEmployeesCount} জন
           </div>
-          <span className="text-[10px] text-muted-foreground">কন্টাক্ট ডিরেক্টরিতে রক্ষিত</span>
+          <span className="text-xs text-muted-foreground">কন্টাক্ট ডিরেক্টরিতে রক্ষিত</span>
         </div>
       </div>
 
@@ -307,7 +307,7 @@ export function PayrollManager({
               onClick={() => handleStatusFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
                 selectedStatus === tab.id
-                  ? "bg-primary text-primary-foreground shadow-sm"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-muted/50 hover:bg-muted text-muted-foreground"
               }`}
             >
@@ -329,7 +329,7 @@ export function PayrollManager({
       </div>
 
       {/* Payroll Table */}
-      <div className="border rounded-xl bg-card overflow-hidden shadow-sm">
+      <div className="border rounded-[var(--r-sm)] bg-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead className="bg-muted/50 border-b text-muted-foreground font-semibold">
@@ -373,7 +373,7 @@ export function PayrollManager({
                         <span className="font-semibold text-foreground block">
                           {r.employeeName}
                         </span>
-                        <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-0.5">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                           <span className="font-medium text-primary/80">{r.designation}</span>
                           <span>•</span>
                           <span className="font-mono">{r.employeePhone}</span>
@@ -384,7 +384,7 @@ export function PayrollManager({
                         <MoneyText amount={r.baseSalary} />
                       </td>
 
-                      <td className="py-3 px-3 text-right font-mono text-emerald-600">
+                      <td className="py-3 px-3 text-right font-mono text-[var(--green)]">
                         {r.bonus > 0 ? (
                           <>+<MoneyText amount={r.bonus} /></>
                         ) : (
@@ -392,7 +392,7 @@ export function PayrollManager({
                         )}
                       </td>
 
-                      <td className="py-3 px-3 text-right font-mono text-rose-600">
+                      <td className="py-3 px-3 text-right font-mono text-[var(--red)]">
                         {r.deduction > 0 ? (
                           <>-<MoneyText amount={r.deduction} /></>
                         ) : (
@@ -405,11 +405,11 @@ export function PayrollManager({
                       </td>
 
                       <td className="py-3 px-3 text-right font-mono">
-                        <span className={r.paidAmount > 0 ? "text-emerald-600 font-semibold" : "text-muted-foreground"}>
+                        <span className={r.paidAmount > 0 ? "text-[var(--green)] font-semibold" : "text-muted-foreground"}>
                           <MoneyText amount={r.paidAmount} />
                         </span>
                         {r.pendingAmount > 0 && (
-                          <span className="block text-[10px] text-rose-600 font-medium">
+                          <span className="block text-xs text-[var(--red)] font-medium">
                             বাকি: <MoneyText amount={r.pendingAmount} />
                           </span>
                         )}
@@ -417,12 +417,12 @@ export function PayrollManager({
 
                       <td className="py-3 px-3 text-center">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[10px] font-semibold border ${
+                          className={`inline-block px-2 py-0.5 rounded text-xs font-semibold border ${
                             isPaid
-                              ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                              ? "bg-emerald-500/10 text-[var(--green)] dark:text-emerald-400 border-emerald-500/30"
                               : isPartial
-                              ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30"
-                              : "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/30"
+                              ? "bg-amber-500/10 text-[var(--amber)] dark:text-amber-400 border-amber-500/30"
+                              : "bg-rose-500/10 text-[var(--red)] dark:text-rose-400 border-rose-500/30"
                           }`}
                         >
                           {isPaid ? "পরিশোধিত" : isPartial ? "আংশিক" : "বকেয়া"}
@@ -450,7 +450,7 @@ export function PayrollManager({
                           {!isPaid && (
                             <button
                               onClick={() => setDisburseRecord(r)}
-                              className="px-2 py-1 text-[11px] bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 flex items-center gap-1 shadow-sm"
+                              className="px-2 py-1 text-xs bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 flex items-center gap-1"
                             >
                               <DollarSign className="w-3 h-3" />
                               পরিশোধ

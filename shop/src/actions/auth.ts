@@ -10,6 +10,8 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
+import { rateLimit, clientIp } from "@/lib/rate-limit";
 import bcrypt from "bcryptjs";
 
 const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 12); // equalises timing for unknown emails
@@ -22,6 +24,10 @@ export async function loginAction(formData: { email?: string; password?: string 
     const email = formData.email?.trim().toLowerCase();
     const password = formData.password ?? "";
     if (!email || !password) return fail("Email and password are required.");
+
+    const ip = clientIp(await headers());
+    const limited = await rateLimit(`login-ip:${ip}`, 20, 15 * 60);
+    if (!limited.ok) return fail("Too many attempts from this network. Try again in a few minutes.");
 
     const user = await prisma.user.findUnique({ where: { email } });
     if (user?.lockedUntil && user.lockedUntil > new Date()) {
@@ -47,7 +53,7 @@ export async function loginAction(formData: { email?: string; password?: string 
     }
 
     const token = await signToken({
-      userId: user.id, name: user.name, email: user.email, role: user.role, organizationId: user.organizationId,
+      userId: user.id, name: user.name, email: user.email, role: user.role, organizationId: user.organizationId, tv: user.tokenVersion, authAt: Date.now(),
     });
     await setSessionCookie(token);
     return {
@@ -70,4 +76,18 @@ export async function logoutAction() {
 
 export async function getCurrentSessionAction() {
   return await getSession();
+}
+
+/** Ends every session of the signed-in user on every device (web and mobile). */
+export async function signOutEverywhereAction() {
+  try {
+    const session = await getSession();
+    if (!session?.userId) return fail("You are not signed in.");
+    await prisma.user.update({ where: { id: session.userId }, data: { tokenVersion: { increment: 1 } } });
+    await clearSessionCookie();
+    return { success: true as const };
+  } catch (err) {
+    console.error("signOutEverywhereAction error:", err);
+    return fail("Could not sign out everywhere. Please try again.");
+  }
 }

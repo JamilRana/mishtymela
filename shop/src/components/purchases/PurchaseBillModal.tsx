@@ -44,12 +44,12 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4 print:hidden">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-[var(--r-sm)] bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
@@ -64,7 +64,7 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-[var(--r-sm)] transition"
               >
                 <Printer className="w-4 h-4" />
                 <span>{isBn ? "প্রিন্ট" : "Print"}</span>
@@ -92,9 +92,9 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
             ) : (
               <div>
                 {/* Supplier & Bill Info Card */}
-                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 gap-3 mb-4">
+                <div className="p-4 bg-slate-50 rounded-[var(--r-sm)] border border-slate-200 grid grid-cols-2 gap-3 mb-4">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-slate-400 block">
                       {isBn ? "সাপ্লাইয়ার বিবরণ" : "Supplier Information"}
                     </span>
                     <div className="font-bold text-slate-900 text-sm mt-0.5">{data.supplierName}</div>
@@ -103,7 +103,7 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
                   </div>
 
                   <div className="text-right">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                    <span className="text-xs font-bold text-slate-400 block">
                       {isBn ? "চালান নম্বর ও তারিখ" : "Bill Details"}
                     </span>
                     <div className="font-mono font-bold text-slate-900 text-sm mt-0.5">#{data.billNo}</div>
@@ -115,9 +115,9 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
                 </div>
 
                 {/* Items Table */}
-                <div className="border border-slate-200 rounded-xl overflow-hidden mb-4">
+                <div className="border border-slate-200 rounded-[var(--r-sm)] overflow-hidden mb-4">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100 text-slate-600 uppercase font-semibold text-[10px] tracking-wider border-b border-slate-200">
+                    <thead className="bg-slate-100 text-slate-600 font-semibold text-xs border-b border-slate-200">
                       <tr>
                         <th className="py-2.5 px-3">#</th>
                         <th className="py-2.5 px-3">{isBn ? "পণ্য / কাঁচামাল" : "Item / Raw Material"}</th>
@@ -135,7 +135,7 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
                           <td className="py-2 px-3 text-slate-900 font-semibold">
                             {it.productName}
                             {it.batchNo && (
-                              <span className="text-[10px] text-slate-400 font-mono block">
+                              <span className="text-xs text-slate-400 font-mono block">
                                 Batch: {it.batchNo}
                               </span>
                             )}
@@ -156,7 +156,7 @@ export const PurchaseBillModal: React.FC<PurchaseBillModalProps> = ({
                 </div>
 
                 {/* Financial Summary */}
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5 max-w-xs ml-auto text-xs">
+                <div className="bg-slate-50 p-4 rounded-[var(--r-sm)] border border-slate-200 space-y-1.5 max-w-xs ml-auto text-xs">
                   <div className="flex justify-between py-0.5">
                     <span className="text-slate-500">{isBn ? "সাবটোটাল:" : "Subtotal:"}</span>
                     <span className="font-mono font-bold text-slate-800">

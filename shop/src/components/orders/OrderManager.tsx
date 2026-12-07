@@ -98,13 +98,13 @@ const STATUS_BADGES: Record<
     labelBn: "অপেক্ষমান",
     labelEn: "Pending",
     bg: "bg-amber-500/10 border-amber-500/30",
-    text: "text-amber-700 dark:text-amber-400",
+    text: "text-[var(--amber)] dark:text-amber-400",
   },
   CONFIRMED: {
     labelBn: "নিশ্চিত",
     labelEn: "Confirmed",
     bg: "bg-blue-500/10 border-blue-500/30",
-    text: "text-blue-700 dark:text-blue-400",
+    text: "text-[var(--accent)] dark:text-blue-400",
   },
   IN_PREPARATION: {
     labelBn: "প্রস্তুতি চলছে",
@@ -122,13 +122,13 @@ const STATUS_BADGES: Record<
     labelBn: "ডেলিভার্ড",
     labelEn: "Delivered",
     bg: "bg-emerald-500/10 border-emerald-500/30",
-    text: "text-emerald-700 dark:text-emerald-400",
+    text: "text-[var(--green)] dark:text-emerald-400",
   },
   CANCELLED: {
     labelBn: "বাতিল",
     labelEn: "Cancelled",
     bg: "bg-rose-500/10 border-rose-500/30",
-    text: "text-rose-700 dark:text-rose-400",
+    text: "text-[var(--red)] dark:text-rose-400",
   },
 };
 
@@ -206,27 +206,27 @@ export function OrderManager({
 
     if (diffDays < 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/30">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-rose-500/10 text-[var(--red)] dark:text-rose-400 border border-rose-500/30">
           <AlertCircle className="w-2.5 h-2.5" /> মেয়াদোত্তীর্ণ ({Math.abs(diffDays)} দিন পার)
         </span>
       );
     }
     if (diffDays === 0) {
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40">
           <Clock className="w-2.5 h-2.5" /> আজই ডেলিভারি (Today)
         </span>
       );
     }
     if (diffDays === 1) {
       return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30">
+        <span className="inline-flex items-center gap-1 text-xs font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-[var(--accent)] dark:text-blue-300 border border-blue-500/30">
           <Calendar className="w-2.5 h-2.5" /> আগামীকাল (Tomorrow)
         </span>
       );
     }
     return (
-      <span className="text-[10px] text-muted-foreground">
+      <span className="text-xs text-muted-foreground">
         {diffDays} দিন পর
       </span>
     );
@@ -236,27 +236,27 @@ export function OrderManager({
     <div className="space-y-6">
       {/* Metric Cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        <div className="p-3 bg-card rounded-xl border shadow-sm">
+        <div className="p-3 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">মোট অর্ডার</span>
             <Sparkles className="w-4 h-4 text-primary" />
           </div>
           <div className="text-xl font-bold font-mono">{totalCount}</div>
-          <span className="text-[10px] text-muted-foreground">সর্বমোট বুকিং</span>
+          <span className="text-xs text-muted-foreground">সর্বমোট বুকিং</span>
         </div>
 
-        <div className="p-3 bg-card rounded-xl border shadow-sm">
+        <div className="p-3 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">অপেক্ষমান</span>
-            <Clock className="w-4 h-4 text-amber-600" />
+            <Clock className="w-4 h-4 text-[var(--amber)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-amber-600">
+          <div className="text-xl font-bold font-mono text-[var(--amber)]">
             {metrics.pendingCount}
           </div>
-          <span className="text-[10px] text-muted-foreground">প্রস্তুতি ও কনফার্মেশন</span>
+          <span className="text-xs text-muted-foreground">প্রস্তুতি ও কনফার্মেশন</span>
         </div>
 
-        <div className="p-3 bg-card rounded-xl border shadow-sm">
+        <div className="p-3 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">ডেলিভারির জন্য প্রস্তুত</span>
             <PackageCheck className="w-4 h-4 text-indigo-600" />
@@ -264,29 +264,29 @@ export function OrderManager({
           <div className="text-xl font-bold font-mono text-indigo-600">
             {metrics.readyCount}
           </div>
-          <span className="text-[10px] text-muted-foreground">প্যাকেট রেডি</span>
+          <span className="text-xs text-muted-foreground">প্যাকেট রেডি</span>
         </div>
 
-        <div className="p-3 bg-card rounded-xl border shadow-sm">
+        <div className="p-3 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">অগ্রিম জমা</span>
-            <DollarSign className="w-4 h-4 text-emerald-600" />
+            <DollarSign className="w-4 h-4 text-[var(--green)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-emerald-600">
+          <div className="text-xl font-bold font-mono text-[var(--green)]">
             <MoneyText amount={metrics.totalAdvanceCollected} />
           </div>
-          <span className="text-[10px] text-muted-foreground">সংগৃহীত ক্যাশ</span>
+          <span className="text-xs text-muted-foreground">সংগৃহীত ক্যাশ</span>
         </div>
 
-        <div className="p-3 bg-card rounded-xl border shadow-sm">
+        <div className="p-3 bg-card rounded-[var(--r-sm)] border">
           <div className="flex items-center justify-between text-muted-foreground mb-1">
             <span className="text-xs font-medium">বকেয়া বাকি</span>
-            <AlertCircle className="w-4 h-4 text-rose-600" />
+            <AlertCircle className="w-4 h-4 text-[var(--red)]" />
           </div>
-          <div className="text-xl font-bold font-mono text-rose-600">
+          <div className="text-xl font-bold font-mono text-[var(--red)]">
             <MoneyText amount={metrics.totalOutstandingDue} />
           </div>
-          <span className="text-[10px] text-muted-foreground">ডেলিভারিতে আদায়যোগ্য</span>
+          <span className="text-xs text-muted-foreground">ডেলিভারিতে আদায়যোগ্য</span>
         </div>
       </div>
 
@@ -307,7 +307,7 @@ export function OrderManager({
               onClick={() => handleStatusFilter(tab.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
                 selectedStatus === tab.id
-                  ? "bg-primary text-primary-foreground shadow-sm"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-muted/50 hover:bg-muted text-muted-foreground"
               }`}
             >
@@ -331,7 +331,7 @@ export function OrderManager({
 
           <button
             onClick={() => setIsNewOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium shadow-sm whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium whitespace-nowrap"
           >
             <Plus className="w-4 h-4" />
             নতুন অর্ডার বুকিং
@@ -340,7 +340,7 @@ export function OrderManager({
       </div>
 
       {/* Orders Table */}
-      <div className="border rounded-xl bg-card overflow-hidden shadow-sm">
+      <div className="border rounded-[var(--r-sm)] bg-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
             <thead className="bg-muted/50 border-b text-muted-foreground font-semibold">
@@ -372,7 +372,7 @@ export function OrderManager({
                         <span className="font-mono font-bold text-foreground block">
                           {o.orderNo}
                         </span>
-                        <span className="text-[10px] text-muted-foreground font-mono">
+                        <span className="text-xs text-muted-foreground font-mono">
                           <DateTimeText date={o.createdAt} showTime={false} />
                         </span>
                       </td>
@@ -381,7 +381,7 @@ export function OrderManager({
                         <span className="font-semibold text-foreground block">
                           {o.customerName}
                         </span>
-                        <span className="text-[11px] text-muted-foreground flex items-center gap-1 font-mono">
+                        <span className="text-xs text-muted-foreground flex items-center gap-1 font-mono">
                           <Phone className="w-3 h-3 text-muted-foreground/60" />
                           {o.customerPhone}
                         </span>
@@ -401,7 +401,7 @@ export function OrderManager({
                         <span className="line-clamp-1 font-medium text-foreground">
                           {o.items.map((i) => `${i.productName} (${i.quantity} ${i.unit})`).join(", ")}
                         </span>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {o.itemCount} টি পণ্য তালিকাভুক্ত
                         </span>
                       </td>
@@ -411,15 +411,15 @@ export function OrderManager({
                       </td>
 
                       <td className="py-3 px-3 text-right font-mono">
-                        <span className="text-emerald-600 block">
+                        <span className="text-[var(--green)] block">
                           অগ্রিম: <MoneyText amount={o.advancePaid} />
                         </span>
                         {o.dueBalance > 0 ? (
-                          <span className="text-rose-600 font-semibold block">
+                          <span className="text-[var(--red)] font-semibold block">
                             বাকি: <MoneyText amount={o.dueBalance} />
                           </span>
                         ) : (
-                          <span className="text-muted-foreground text-[10px] block">
+                          <span className="text-muted-foreground text-xs block">
                             পরিশোধিত
                           </span>
                         )}
@@ -427,7 +427,7 @@ export function OrderManager({
 
                       <td className="py-3 px-3 text-center">
                         <span
-                          className={`inline-block px-2 py-0.5 rounded text-[11px] font-medium border ${badge.bg} ${badge.text}`}
+                          className={`inline-block px-2 py-0.5 rounded text-xs font-medium border ${badge.bg} ${badge.text}`}
                         >
                           {badge.labelBn}
                         </span>
@@ -455,7 +455,7 @@ export function OrderManager({
                             <button
                               onClick={() => setDeliveryOrder(o)}
                               title="ডেলিভারি সম্পন্ন করুন"
-                              className="px-2 py-1 text-[11px] bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 flex items-center gap-1 shadow-sm"
+                              className="px-2 py-1 text-xs bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 flex items-center gap-1"
                             >
                               <Truck className="w-3 h-3" />
                               ডেলিভারি

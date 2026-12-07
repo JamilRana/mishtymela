@@ -134,6 +134,7 @@ export async function updateUserAction(data: {
       role: Role;
       active?: boolean;
       passwordHash?: string;
+      tokenVersion?: { increment: number };
     } = {
       name: data.name.trim(),
       email: data.email.trim().toLowerCase(),
@@ -143,10 +144,11 @@ export async function updateUserAction(data: {
     };
 
     if (data.password && data.password.trim().length > 0) {
-      if (data.password.trim().length < 6) {
-        throw new Error("Password must be at least 6 characters long.");
+      if (data.password.trim().length < 8) {
+        throw new Error("Password must be at least 8 characters long.");
       }
       updatePayload.passwordHash = await hashPassword(data.password.trim());
+      updatePayload.tokenVersion = { increment: 1 }; // a new password ends the old sessions
     }
 
     const updated = await prisma.user.update({
@@ -247,7 +249,7 @@ export async function resetUserPasswordAction(data: {
 
     const newPass = data.newPassword?.trim() ?? "";
     if (newPass.length < 6) {
-      throw new Error("Password must be at least 6 characters long.");
+      throw new Error("Password must be at least 8 characters long.");
     }
 
     const user = await prisma.user.findFirst({
@@ -264,6 +266,7 @@ export async function resetUserPasswordAction(data: {
       where: { id: user.id },
       data: {
         passwordHash: hashedPassword,
+        tokenVersion: { increment: 1 }, // a reset ends the old sessions
         failedLogins: 0,
         lockedUntil: null,
       },

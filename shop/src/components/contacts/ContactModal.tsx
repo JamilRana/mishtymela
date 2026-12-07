@@ -138,16 +138,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-lg translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-[var(--sheet)] p-6 shadow-2xl border border-[var(--rule)] max-h-[90vh] overflow-y-auto">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--rule)] mb-5">
             <div>
-              <Dialog.Title className="text-xl font-bold text-slate-900">
+              <Dialog.Title className="text-xl font-bold text-[var(--ink)]">
                 {contactToEdit
                   ? (isBn ? "কন্টাক্ট তথ্য সংশোধন" : "Edit Contact")
                   : (isBn ? "নতুন কন্টাক্ট যোগ করুন" : "Add New Contact")}
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-slate-500 mt-0.5">
+              <Dialog.Description className="text-xs text-[var(--ink-3)] mt-0.5">
                 {isBn
                   ? "কাস্টমার, কাঁচামাল সাপ্লাইয়ার অথবা স্টাফের প্রোফাইল তৈরি করুন"
                   : "Create or update customer, supplier or employee profiles"}
@@ -155,14 +155,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             </div>
             <button
               onClick={() => onOpenChange(false)}
-              className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
+              className="p-2 text-[var(--ink-3)] hover:text-[var(--ink-2)] rounded-full hover:bg-[var(--well)] transition"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-xl border border-red-200 flex items-center gap-2">
+            <div className="mb-4 p-3 bg-[var(--red-soft)] text-[var(--red)] text-sm rounded-[var(--r-sm)] border border-[var(--red-soft)] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -171,7 +171,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Contact Type Selector (disabled on edit) */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1.5">
                 {isBn ? "কন্টাক্ট ধরণ" : "Contact Type"} *
               </label>
               <div className="grid grid-cols-3 gap-2">
@@ -185,10 +185,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     type="button"
                     disabled={!!contactToEdit}
                     onClick={() => setType(item.value as ContactType)}
-                    className={`py-2 px-3 text-xs font-semibold rounded-xl border text-center transition ${
+                    className={`py-2 px-3 text-xs font-semibold rounded-[var(--r-sm)] border text-center transition ${
                       type === item.value
-                        ? "bg-amber-600 border-amber-600 text-white shadow-sm"
-                        : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                        ? "bg-[var(--accent)] border-amber-600 text-white"
+                        : "bg-[var(--well)] border-[var(--rule)] text-[var(--ink-2)] hover:bg-[var(--well)]"
                     } ${contactToEdit ? "opacity-60 cursor-not-allowed" : ""}`}
                   >
                     {isBn ? item.labelBn : item.labelEn}
@@ -199,36 +199,36 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
             {/* Name */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                 {isBn ? "নাম" : "Full Name"} *
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                <User className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-3" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={isBn ? "যেমন: আব্দুর রহিম" : "e.g. John Doe"}
-                  className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+                  className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
                 />
               </div>
             </div>
 
             {/* Phone */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                 {isBn ? "মোবাইল নম্বর" : "Phone Number"} *
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                <Phone className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-3" />
                 <input
                   type="text"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="01XXXXXXXXX"
-                  className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium font-mono"
+                  className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium font-mono"
                 />
               </div>
             </div>
@@ -236,33 +236,33 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             {/* Email & Address */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "ইমেইল (ঐচ্ছিক)" : "Email (Optional)"}
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <Mail className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-3" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="example@mail.com"
-                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "ঠিকানা (ঐচ্ছিক)" : "Address"}
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <MapPin className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-3" />
                   <input
                     type="text"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder={isBn ? "বাজার রোড, ত্রিশাল" : "Location / Town"}
-                    className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -270,7 +270,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
             {/* Role-specific fields */}
             {type === "CUSTOMER" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-amber-50/50 rounded-xl border border-amber-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[var(--amber-soft)]/50 rounded-[var(--r-sm)] border border-[var(--amber-soft)]">
                 {!contactToEdit && (
                   <div>
                     <label className="block text-xs font-semibold text-amber-900 mb-1">
@@ -282,7 +282,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                       value={openingBalance}
                       onChange={(e) => setOpeningBalance(e.target.value)}
                       placeholder="0"
-                      className="w-full px-3 py-2 text-sm bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono font-medium"
+                      className="w-full px-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--amber-soft)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono font-medium"
                     />
                   </div>
                 )}
@@ -296,9 +296,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     value={creditLimit}
                     onChange={(e) => setCreditLimit(e.target.value)}
                     placeholder={isBn ? "যেমন: ৫০০০" : "e.g. 5000"}
-                    className="w-full px-3 py-2 text-sm bg-white border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono font-medium"
+                    className="w-full px-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--amber-soft)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono font-medium"
                   />
-                  <span className="text-[10px] text-amber-700 mt-1 block">
+                  <span className="text-xs text-[var(--amber)] mt-1 block">
                     {isBn ? "এই সীমার বেশি বাকি হলে ক্যাশিয়ার সতর্কতা পাবেন" : "Cashier gets warning if dues exceed this limit"}
                   </span>
                 </div>
@@ -306,7 +306,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             )}
 
             {type === "SUPPLIER" && !contactToEdit && (
-              <div className="p-3.5 bg-blue-50/50 rounded-xl border border-blue-100">
+              <div className="p-3.5 bg-[var(--accent-soft)]/50 rounded-[var(--r-sm)] border border-blue-100">
                 <label className="block text-xs font-semibold text-blue-900 mb-1">
                   {isBn ? "সাপ্লাইয়ারকে প্রদেয় পূর্বের বাকি (৳)" : "Opening Payable to Supplier (৳)"}
                 </label>
@@ -316,25 +316,25 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   value={openingBalance}
                   onChange={(e) => setOpeningBalance(e.target.value)}
                   placeholder="0"
-                  className="w-full px-3 py-2 text-sm bg-white border border-blue-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono font-medium"
+                  className="w-full px-3 py-2 text-sm bg-[var(--sheet)] border border-blue-200 rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono font-medium"
                 />
               </div>
             )}
 
             {type === "EMPLOYEE" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-emerald-50/50 rounded-xl border border-emerald-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-[var(--green-soft)]/50 rounded-[var(--r-sm)] border border-[var(--green-soft)]">
                 <div>
                   <label className="block text-xs font-semibold text-emerald-900 mb-1">
                     {isBn ? "পদবি" : "Designation"}
                   </label>
                   <div className="relative">
-                    <Briefcase className="w-4 h-4 text-emerald-600 absolute left-3 top-3" />
+                    <Briefcase className="w-4 h-4 text-[var(--green)] absolute left-3 top-3" />
                     <input
                       type="text"
                       value={designation}
                       onChange={(e) => setDesignation(e.target.value)}
                       placeholder={isBn ? "যেমন: প্রধান মিষ্টি কারিগর" : "e.g. Sweet Maker"}
-                      className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                      className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--green-soft)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
                     />
                   </div>
                 </div>
@@ -344,14 +344,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     {isBn ? "নির্ধারিত মাসিক বেতন (৳)" : "Monthly Salary (৳)"}
                   </label>
                   <div className="relative">
-                    <DollarSign className="w-4 h-4 text-emerald-600 absolute left-3 top-3" />
+                    <DollarSign className="w-4 h-4 text-[var(--green)] absolute left-3 top-3" />
                     <input
                       type="number"
                       step="any"
                       value={monthlySalary}
                       onChange={(e) => setMonthlySalary(e.target.value)}
                       placeholder={isBn ? "যেমন: ১৮০০০" : "e.g. 18000"}
-                      className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono font-medium"
+                      className="w-full pl-9 pr-3 py-2 text-sm bg-[var(--sheet)] border border-[var(--green-soft)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono font-medium"
                     />
                   </div>
                 </div>
@@ -366,27 +366,27 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   id="contact-active"
                   checked={active}
                   onChange={(e) => setActive(e.target.checked)}
-                  className="w-4 h-4 text-amber-600 rounded border-slate-300 focus:ring-amber-500"
+                  className="w-4 h-4 text-[var(--amber)] rounded border-[var(--rule-strong)] focus:ring-amber-500"
                 />
-                <label htmlFor="contact-active" className="text-sm font-semibold text-slate-800">
+                <label htmlFor="contact-active" className="text-sm font-semibold text-[var(--ink)]">
                   {isBn ? "সক্রিয় কন্টাক্ট (Active Profile)" : "Active Profile"}
                 </label>
               </div>
             )}
 
             {/* Actions */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--rule)]">
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition"
+                className="px-4 py-2 text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--well)] rounded-[var(--r-sm)] transition"
               >
                 {isBn ? "বাতিল" : "Cancel"}
               </button>
               <button
                 type="submit"
                 disabled={isPending}
-                className="px-5 py-2 text-xs font-semibold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[var(--accent)] hover:opacity-90 rounded-[var(--r-sm)] transition disabled:opacity-50 flex items-center gap-1.5"
               >
                 {isPending && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                 {contactToEdit

@@ -171,7 +171,7 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
         </div>
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium shadow-sm"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           নতুন প্রিন্টার যোগ করুন
@@ -181,7 +181,7 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
       {/* Printer List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {printers.length === 0 ? (
-          <div className="col-span-2 p-8 border border-dashed rounded-xl text-center text-xs text-muted-foreground">
+          <div className="col-span-2 p-8 border border-dashed rounded-[var(--r-sm)] text-center text-xs text-muted-foreground">
             <Printer className="w-8 h-8 mx-auto mb-2 opacity-30" />
             কোন প্রিন্টার সেটআপ করা নেই। ডিফল্ট ব্রাউজার প্রিন্টার ব্যবহৃত হচ্ছে।
           </div>
@@ -189,9 +189,9 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
           printers.map((p) => (
             <div
               key={p.id}
-              className={`p-4 rounded-xl border transition-all ${
+              className={`p-4 rounded-[var(--r-sm)] border transition-all ${
                 p.isDefault
-                  ? "bg-card border-primary/40 ring-1 ring-primary/20 shadow-sm"
+                  ? "bg-card border-primary/40 ring-1 ring-primary/20"
                   : "bg-card hover:bg-muted/30"
               }`}
             >
@@ -200,7 +200,7 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-sm text-foreground">{p.name}</span>
                     {p.isDefault && (
-                      <span className="inline-flex items-center gap-1 text-[10px] bg-primary/10 text-primary px-1.5 py-0.5 rounded font-semibold border border-primary/20">
+                      <span className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary px-1.5 py-0.5 rounded font-semibold border border-primary/20">
                         <CheckCircle className="w-2.5 h-2.5" /> ডিফল্ট
                       </span>
                     )}
@@ -221,7 +221,7 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
                     {p.ipAddress && (
                       <>
                         <span>•</span>
-                        <span className="font-mono text-[11px]">{p.ipAddress}:{p.port || 9100}</span>
+                        <span className="font-mono text-xs">{p.ipAddress}:{p.port || 9100}</span>
                       </>
                     )}
                   </div>
@@ -247,12 +247,12 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
 
               {/* Hardware Features & Actions */}
               <div className="mt-3 pt-3 border-t flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-[10px] text-muted-foreground">
-                  <span className={p.autoCut ? "text-emerald-600 font-medium" : ""}>
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span className={p.autoCut ? "text-[var(--green)] font-medium" : ""}>
                     {p.autoCut ? "✓ অটো-কাট সক্রিয়" : "অটো-কাট বন্ধ"}
                   </span>
                   <span>•</span>
-                  <span className={p.openCashDrawer ? "text-emerald-600 font-medium" : ""}>
+                  <span className={p.openCashDrawer ? "text-[var(--green)] font-medium" : ""}>
                     {p.openCashDrawer ? "✓ ক্যাশ ড্রয়ার কিক" : "ড্রয়ার বন্ধ"}
                   </span>
                 </div>
@@ -260,7 +260,7 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleTestPrint(p)}
-                    className="px-2 py-1 text-[11px] border rounded hover:bg-muted font-medium inline-flex items-center gap-1"
+                    className="px-2 py-1 text-xs border rounded hover:bg-muted font-medium inline-flex items-center gap-1"
                   >
                     <Play className="w-2.5 h-2.5" />
                     টেস্ট প্রিন্ট
@@ -268,7 +268,7 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
                   {!p.isDefault && (
                     <button
                       onClick={() => handleSetDefault(p.id)}
-                      className="px-2 py-1 text-[11px] text-primary hover:bg-primary/10 rounded font-medium"
+                      className="px-2 py-1 text-xs text-primary hover:bg-primary/10 rounded font-medium"
                     >
                       ডিফল্ট করুন
                     </button>
@@ -283,11 +283,11 @@ export function PrinterSettingsSection({ printers }: PrinterSettingsSectionProps
       {/* Add / Edit Printer Modal */}
       <Dialog.Root open={isModalOpen} onOpenChange={setIsModalOpen}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-          <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border">
+          <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+          <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border">
             <div className="flex items-center justify-between pb-3 border-b mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-bold">
+                <div className="w-9 h-9 rounded-[var(--r-sm)] bg-primary/10 text-primary flex items-center justify-center font-bold">
                   <Printer className="w-5 h-5" />
                 </div>
                 <div>

@@ -18,6 +18,7 @@ import {
   X,
   Store,
   LogOut,
+  ShieldOff,
   User as UserIcon,
   Users,
   Truck,
@@ -36,7 +37,7 @@ import { useHydratedLanguage } from "@/stores/language";
 import { useHydratedOrganization } from "@/stores/organization";
 import { LanguageToggle } from "./LanguageToggle";
 import { SmartAlertsPopover } from "./SmartAlertsPopover";
-import { getCurrentSessionAction, logoutAction } from "@/actions/auth";
+import { getCurrentSessionAction, logoutAction, signOutEverywhereAction } from "@/actions/auth";
 import { getOrganizationAction } from "@/actions/organization";
 import { BrambleStage, BrambleThemeToggle } from "./BramblePrimitives";
 
@@ -171,6 +172,15 @@ export const AppShell: React.FC<AppShellProps> = ({
     window.location.href = "/login";
   };
 
+  const handleSignOutEverywhere = async () => {
+    const ok = window.confirm(
+      isBn ? "সব ডিভাইস থেকে লগআউট করবেন? এই কম্পিউটারসহ সব জায়গায় লগইন বন্ধ হবে।" : "Sign out on every device, including this one?"
+    );
+    if (!ok) return;
+    await signOutEverywhereAction();
+    window.location.href = "/login";
+  };
+
   const getCurrentModule = (path: string): string => {
     if (path.startsWith("/pos")) return "pos";
     if (path.startsWith("/sales")) return "sales";
@@ -252,7 +262,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <span className="font-bold text-[var(--ink)] text-sm leading-tight truncate max-w-[140px]">
               {shopName}
             </span>
-            <span className="text-[11px] text-[var(--ink-3)] font-medium">
+            <span className="text-xs text-[var(--ink-3)] font-medium">
               {activeRole}
             </span>
           </div>
@@ -262,7 +272,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           <LanguageToggle />
           <Link
             href="/pos"
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent)] hover:opacity-90 text-white rounded-xl text-xs font-semibold shadow-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent)] hover:opacity-90 text-white rounded-[var(--r-sm)] text-xs font-semibold"
           >
             <Store className="w-3.5 h-3.5" />
             POS
@@ -280,7 +290,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden md:flex flex-col m-3 lg:m-4 rounded-xl glass shrink-0 sticky top-4 h-[calc(100vh-2rem)] z-30 transition-all duration-200 select-none overflow-hidden",
+          "hidden md:flex flex-col m-3 lg:m-4 rounded-[var(--r-sm)] glass shrink-0 sticky top-4 h-[calc(100vh-2rem)] z-30 transition-all duration-200 select-none overflow-hidden",
           collapsed ? "w-[72px]" : "w-[240px]"
         )}
       >
@@ -289,7 +299,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           {!collapsed ? (
             <>
               <Link href="/dashboard" className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base shrink-0">
+                <div className="w-9 h-9 rounded-[var(--r-sm)] bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base shrink-0">
                   মি
                 </div>
                 <div className="flex flex-col min-w-0">
@@ -315,7 +325,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(false)}
-                className="w-9 h-9 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm transition-opacity hover:opacity-90"
+                className="w-9 h-9 rounded-[var(--r-sm)] bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm transition-opacity hover:opacity-90"
                 title="সাইডবার প্রসারিত করুন"
               >
                 মি
@@ -333,7 +343,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             return (
               <div key={gIdx} className="space-y-1">
                 {!collapsed && (
-                  <p className="px-3 text-[11px] font-bold text-[var(--ink-3)] tracking-wider uppercase mb-1">
+                  <p className="px-3 text-xs font-bold text-[var(--ink-3)] mb-1">
                     {isBn ? group.groupNameBn : group.groupNameEn}
                   </p>
                 )}
@@ -350,7 +360,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       href={item.href}
                       title={collapsed ? (isBn ? item.labelBn : item.labelEn) : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all group relative",
+                        "flex items-center gap-3 px-3 py-2 rounded-[var(--r-sm)] text-xs sm:text-sm font-medium transition-all group relative",
                         isActive
                           ? "bg-[var(--well)] text-[var(--ink)] font-semibold shadow-[inset_0_1px_0_var(--rim-top),inset_0_0_0_1px_var(--rule)]"
                           : "text-[var(--ink-2)] hover:bg-[var(--hover)] hover:text-[var(--ink)]",
@@ -371,7 +381,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                       {!collapsed && item.badgeCount && (
                         <span
                           className={cn(
-                            "px-1.5 py-0.5 rounded-full text-[10px] font-bold",
+                            "px-1.5 py-0.5 rounded-full text-xs font-bold",
                             item.badgeType === "warn"
                               ? "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"
                               : "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300"
@@ -433,7 +443,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <span className="font-semibold text-[var(--ink)] truncate leading-tight">
                     {activeUserName}
                   </span>
-                  <span className="text-[10px] text-[var(--accent)] font-bold">
+                  <span className="text-xs text-[var(--accent)] font-bold">
                     {activeRole}
                   </span>
                 </div>
@@ -441,10 +451,18 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={handleLogout}
-                className="p-1 text-[var(--ink-3)] hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded transition-colors"
+                className="p-1 text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] dark:hover:bg-red-950/30 rounded transition-colors"
                 title={isBn ? "লগআউট" : "Sign out"}
               >
                 <LogOut className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleSignOutEverywhere}
+                className="p-1 text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] rounded transition-colors"
+                title={isBn ? "সব ডিভাইস থেকে লগআউট" : "Sign out everywhere"}
+              >
+                <ShieldOff className="w-3.5 h-3.5" />
               </button>
             </div>
           )}
@@ -454,7 +472,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col p-3 lg:p-4 z-10">
         {/* Topbar */}
-        <header className="rounded-xl bg-[var(--sheet-solid)] border border-[var(--rule)] shadow-xs px-4 py-2.5 flex items-center justify-between gap-3 mb-4 shrink-0">
+        <header className="rounded-[var(--r-sm)] bg-[var(--sheet-solid)] border border-[var(--rule)] px-4 py-2.5 flex items-center justify-between gap-3 mb-4 shrink-0">
           {/* Quick Navigation Search (Cmd/Ctrl + K) */}
           <div ref={searchContainerRef} className="flex-1 max-w-md relative flex items-center">
             <Search className="w-4 h-4 text-[var(--ink-3)] absolute left-3 pointer-events-none" />
@@ -491,9 +509,9 @@ export const AppShell: React.FC<AppShellProps> = ({
               }}
               aria-label={isBn ? "মডিউল খুঁজুন" : "Quick jump to module"}
               placeholder={isBn ? "পেজ বা মডিউলে যান..." : "Jump to page or module..."}
-              className="w-full bg-[var(--well)] hover:bg-[var(--hover)] focus:bg-[var(--sheet-solid)] border border-[var(--rule)] rounded-xl pl-9 pr-12 py-1.5 text-xs text-[var(--ink)] placeholder-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all"
+              className="w-full bg-[var(--well)] hover:bg-[var(--hover)] focus:bg-[var(--sheet-solid)] border border-[var(--rule)] rounded-[var(--r-sm)] pl-9 pr-12 py-1.5 text-xs text-[var(--ink)] placeholder-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all"
             />
-            <kbd className="absolute right-3 px-1.5 py-0.5 text-[10px] font-mono text-[var(--ink-3)] bg-[var(--well)] border border-[var(--rule)] rounded pointer-events-none">
+            <kbd className="absolute right-3 px-1.5 py-0.5 text-xs font-mono text-[var(--ink-3)] bg-[var(--well)] border border-[var(--rule)] rounded pointer-events-none">
               ⌘K
             </kbd>
 
@@ -501,7 +519,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <div
                 role="listbox"
                 aria-label={isBn ? "নেভিগেশন ফলাফল" : "Navigation results"}
-                className="absolute left-0 right-0 top-full mt-1.5 bg-[var(--sheet-solid)] border border-[var(--rule-strong)] rounded-xl shadow-lg py-1.5 z-50 max-h-72 overflow-y-auto"
+                className="absolute left-0 right-0 top-full mt-1.5 bg-[var(--sheet-solid)] border border-[var(--rule-strong)] rounded-[var(--r-sm)] shadow-lg py-1.5 z-50 max-h-72 overflow-y-auto"
               >
                 {searchableItems.length === 0 ? (
                   <div className="px-3 py-4 text-center text-xs text-[var(--ink-3)]">
@@ -534,7 +552,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                           <Icon className="w-4 h-4 shrink-0" />
                           <span className="truncate">{isBn ? item.labelBn : item.labelEn}</span>
                         </span>
-                        <span className="text-[10px] text-[var(--ink-3)] shrink-0">
+                        <span className="text-xs text-[var(--ink-3)] shrink-0">
                           {isBn ? item.groupBn : item.groupEn}
                         </span>
                       </button>
@@ -568,7 +586,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             {/* User Profile Avatar Pill */}
             <Link
               href="/profile"
-              className="flex items-center gap-1.5 p-1 rounded-xl hover:bg-[var(--hover)] transition-colors"
+              className="flex items-center gap-1.5 p-1 rounded-[var(--r-sm)] hover:bg-[var(--hover)] transition-colors"
               title={activeUserName}
             >
               <div className="w-7 h-7 rounded-full bg-[var(--well)] border border-[var(--rule-strong)] text-[var(--ink)] flex items-center justify-center font-bold text-xs">
@@ -584,7 +602,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             children
           ) : (
             <div className="bramble-card p-12 text-center max-w-lg mx-auto my-12">
-              <div className="w-14 h-14 rounded-2xl bg-red-100 dark:bg-red-900/30 text-red-600 flex items-center justify-center mx-auto mb-4">
+              <div className="w-14 h-14 rounded-[var(--r)] bg-red-100 dark:bg-red-900/30 text-[var(--red)] flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-7 h-7" />
               </div>
               <h2 className="text-lg font-bold text-[var(--ink)] mb-1">
@@ -595,7 +613,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               </p>
               <Link
                 href="/pos"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-white rounded-xl text-xs font-semibold shadow-md hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-white rounded-[var(--r-sm)] text-xs font-semibold hover:opacity-90 transition-opacity"
               >
                 <Store className="w-4 h-4" />
                 <span>{t("goToPos")}</span>
@@ -607,7 +625,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex">
+        <div className="md:hidden fixed inset-0 z-50 bg-black/40 flex">
           <div className="w-72 bg-[var(--sheet-solid)] h-full p-4 flex flex-col justify-between shadow-2xl">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
@@ -617,7 +635,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                   </div>
                   <div>
                     <span className="font-bold text-[var(--ink)] text-sm">{shopName}</span>
-                    <p className="text-[10px] text-[var(--accent)] font-bold">{activeRole}</p>
+                    <p className="text-xs text-[var(--accent)] font-bold">{activeRole}</p>
                   </div>
                 </div>
                 <button
@@ -645,7 +663,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium",
+                          "flex items-center gap-3 px-3 py-2 rounded-[var(--r-sm)] text-xs font-medium",
                           isActive
                             ? "bg-[var(--well)] text-[var(--accent)] font-bold"
                             : "text-[var(--ink-2)] hover:bg-[var(--hover)]"
@@ -663,11 +681,14 @@ export const AppShell: React.FC<AppShellProps> = ({
               <span className="font-semibold text-[var(--ink)]">{activeUserName}</span>
               <button
                 onClick={handleLogout}
-                className="text-red-500 font-medium hover:underline"
+                className="text-[var(--red)] font-medium hover:underline"
               >
                 {isBn ? "লগআউট" : "Sign out"}
               </button>
             </div>
+            <button type="button" onClick={handleSignOutEverywhere} className="text-xs text-[var(--ink-3)] hover:underline text-left">
+              {isBn ? "সব ডিভাইস থেকে লগআউট" : "Sign out everywhere"}
+            </button>
           </div>
           <div className="flex-1" onClick={() => setMobileMenuOpen(false)} />
         </div>

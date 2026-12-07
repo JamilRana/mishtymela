@@ -41,7 +41,7 @@ export const DateTimeText: React.FC<DateTimeTextProps> = ({
   ...props
 }) => {
   return (
-    <span className={cn("text-slate-600 tabular-nums text-xs", className)} {...props}>
+    <span className={cn("text-[var(--ink-2)] tabular-nums text-xs", className)} {...props}>
       {formatDhakaDate(date, showTime, lang)}
     </span>
   );

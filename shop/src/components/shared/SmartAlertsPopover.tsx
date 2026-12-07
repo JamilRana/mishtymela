@@ -69,15 +69,15 @@ export function SmartAlertsPopover() {
     <Popover.Root open={open} onOpenChange={handleOpenChange}>
       <Popover.Trigger asChild>
         <button
-          className="relative p-2 rounded-xl bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-[var(--ink-2)] hover:text-[var(--ink)] transition-colors outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          className="relative p-2 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] text-[var(--ink-2)] hover:text-[var(--ink)] transition-colors outline-none focus:ring-2 focus:ring-[var(--accent)]"
           title={isBn ? "স্মার্ট সতর্কতা" : "Smart Alerts"}
           aria-label={isBn ? "স্মার্ট সতর্কতা" : "Smart Alerts"}
         >
           <Bell className="w-4 h-4" />
           {totalCount > 0 && (
             <span
-              className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full flex items-center justify-center text-white ${
-                criticalCount > 0 ? "bg-rose-600" : "bg-amber-600"
+              className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-xs font-bold rounded-full flex items-center justify-center text-white ${
+                criticalCount > 0 ? "bg-rose-600" : "bg-[var(--accent)]"
               }`}
             >
               {totalCount > 9 ? "9+" : totalCount}
@@ -88,7 +88,7 @@ export function SmartAlertsPopover() {
 
       <Popover.Portal>
         <Popover.Content
-          className="z-50 w-80 sm:w-96 rounded-xl bg-[var(--sheet-solid)] p-4 shadow-xl border border-[var(--rule-strong)] outline-none text-xs text-[var(--ink)]"
+          className="z-50 w-80 sm:w-96 rounded-[var(--r-sm)] bg-[var(--sheet-solid)] p-4 shadow-xl border border-[var(--rule-strong)] outline-none text-xs text-[var(--ink)]"
           sideOffset={8}
           align="end"
         >
@@ -103,7 +103,7 @@ export function SmartAlertsPopover() {
                   {isBn ? "স্মার্ট সতর্কতা" : "Smart Alerts"}
                 </span>
                 {totalCount > 0 && (
-                  <span className="ml-2 px-1.5 py-0.5 bg-[var(--well)] border border-[var(--rule)] text-[10px] font-mono rounded font-semibold text-[var(--ink-2)]">
+                  <span className="ml-2 px-1.5 py-0.5 bg-[var(--well)] border border-[var(--rule)] text-xs font-mono rounded font-semibold text-[var(--ink-2)]">
                     {totalCount}
                   </span>
                 )}
@@ -120,7 +120,7 @@ export function SmartAlertsPopover() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-[var(--well)] rounded-xl border border-[var(--rule)] mb-3">
+          <div className="flex items-center gap-1 p-1 bg-[var(--well)] rounded-[var(--r-sm)] border border-[var(--rule)] mb-3">
             {[
               { id: "ALL", label: isBn ? "সকল" : "All" },
               { id: "STOCK", label: isBn ? "স্টক" : "Stock" },
@@ -129,7 +129,7 @@ export function SmartAlertsPopover() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex-1 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                className={`flex-1 py-1 rounded-lg text-xs font-semibold transition-all ${
                   activeTab === tab.id
                     ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                     : "text-[var(--ink-3)] hover:text-[var(--ink)]"
@@ -156,10 +156,10 @@ export function SmartAlertsPopover() {
                 return (
                   <div
                     key={alert.id}
-                    className={`p-3 rounded-xl border transition-all ${
+                    className={`p-3 rounded-[var(--r-sm)] border transition-all ${
                       isCritical
-                        ? "bg-rose-50/90 dark:bg-rose-950/50 border-rose-200 dark:border-rose-900/60 text-rose-950 dark:text-rose-100"
-                        : "bg-amber-50/90 dark:bg-amber-950/50 border-amber-200 dark:border-amber-900/60 text-amber-950 dark:text-amber-100"
+                        ? "bg-[var(--red-soft)]/90 dark:bg-rose-950/50 border-[var(--red-soft)] dark:border-rose-900/60 text-rose-950 dark:text-rose-100"
+                        : "bg-[var(--amber-soft)]/90 dark:bg-amber-950/50 border-[var(--amber-soft)] dark:border-amber-900/60 text-amber-950 dark:text-amber-100"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-1.5 mb-1.5">
@@ -175,21 +175,21 @@ export function SmartAlertsPopover() {
                         className={`text-[9px] px-1.5 py-0.5 rounded-full font-mono font-bold shrink-0 ${
                           isCritical
                             ? "bg-rose-600 text-white"
-                            : "bg-amber-600 text-white"
+                            : "bg-[var(--accent)] text-white"
                         }`}
                       >
                         {alert.urgency}
                       </span>
                     </div>
 
-                    <p className="text-[11px] opacity-90 leading-relaxed mb-2.5">
+                    <p className="text-xs opacity-90 leading-relaxed mb-2.5">
                       {isBn ? alert.messageBn : alert.message}
                     </p>
 
                     <Link
                       href={alert.actionUrl}
                       onClick={() => setOpen(false)}
-                      className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--accent)] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent)] hover:underline"
                     >
                       <span>{isBn ? alert.actionLabelBn : alert.actionLabel}</span>
                       <ArrowRight className="w-3 h-3" />

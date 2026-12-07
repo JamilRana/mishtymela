@@ -54,12 +54,12 @@ function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md bg-[var(--sheet-solid)] rounded-2xl shadow-lg border border-[var(--rule)] overflow-hidden z-10">
+    <div className="w-full max-w-md bg-[var(--sheet-solid)] rounded-[var(--r)] shadow-lg border border-[var(--rule)] overflow-hidden z-10">
       {/* Header */}
       <div className="p-8 pb-6 border-b border-[var(--rule)] bg-[var(--well)]">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)]">
+            <div className="w-10 h-10 rounded-[var(--r-sm)] bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)]">
               <Store className="w-5 h-5" />
             </div>
             <div>
@@ -85,7 +85,7 @@ function LoginForm() {
 
       <div className="p-8 pt-6 space-y-6">
         {error && (
-          <div className="flex items-start gap-2.5 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs">
+          <div className="flex items-start gap-2.5 p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[var(--red)] dark:text-rose-300 text-xs">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
@@ -105,7 +105,7 @@ function LoginForm() {
                 placeholder="staff@sweetshop.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-3 bg-[var(--well)] border border-[var(--rule)] rounded-xl text-base text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all font-medium"
+                className="w-full pl-10 pr-3.5 py-3 bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] text-base text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all font-medium"
               />
             </div>
           </div>
@@ -123,7 +123,7 @@ function LoginForm() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-3 bg-[var(--well)] border border-[var(--rule)] rounded-xl text-base text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all font-medium"
+                className="w-full pl-10 pr-3.5 py-3 bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] text-base text-[var(--ink)] placeholder:text-[var(--ink-3)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all font-medium"
               />
             </div>
           </div>
@@ -131,7 +131,7 @@ function LoginForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] rounded-xl text-base font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[var(--accent)] hover:bg-[var(--primary-hover)] text-[var(--accent-ink)] rounded-[var(--r-sm)] text-base font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
           >
             {isLoading ? (
               <span>{t("signingIn")}</span>

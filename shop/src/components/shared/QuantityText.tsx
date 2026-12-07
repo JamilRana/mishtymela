@@ -36,7 +36,7 @@ export const QuantityText: React.FC<QuantityTextProps> = ({
   ...props
 }) => {
   return (
-    <span className={cn("tabular-nums text-slate-800", className)} {...props}>
+    <span className={cn("tabular-nums text-[var(--ink)]", className)} {...props}>
       {formatQuantity(quantity, unit, lang)}
     </span>
   );

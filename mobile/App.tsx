@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
-import { CalendarCheck, LayoutDashboard, Layers, Store, Wifi, WifiOff } from "lucide-react-native";
+import { CalendarCheck, LayoutDashboard, Layers, Settings, Store, Wifi, WifiOff } from "lucide-react-native";
 import { useAuthStore } from "@/stores/authStore";
 import { useSyncStore } from "@/services/syncEngine";
 import { registerBackgroundSync } from "@/services/backgroundSync";
@@ -11,10 +11,11 @@ import { TodayScreen } from "@/screens/TodayScreen";
 import { PosScreen } from "@/screens/PosScreen";
 import { OrdersScreen } from "@/screens/OrdersScreen";
 import { OperationsScreen } from "@/screens/OperationsScreen";
+import { PrinterSettingsScreen } from "@/screens/PrinterSettingsScreen";
 import { toBnDigits } from "@/utils/format";
 import { COLORS } from "@/theme/tokens";
 
-type TabKey = "TODAY" | "POS" | "ORDERS" | "MORE";
+type TabKey = "TODAY" | "POS" | "ORDERS" | "MORE" | "PRINTER";
 
 export default function App() {
   const { hydrated, isAuthenticated, hydrate } = useAuthStore();
@@ -91,6 +92,7 @@ export default function App() {
               {tab === "POS" && <PosScreen />}
               {tab === "ORDERS" && <OrdersScreen />}
               {tab === "MORE" && <OperationsScreen />}
+              {tab === "PRINTER" && <PrinterSettingsScreen />}
             </View>
 
             {/* Bottom Navigation */}
@@ -100,6 +102,7 @@ export default function App() {
                 { key: "POS" as const, label: "পিওএস", Icon: Store },
                 { key: "ORDERS" as const, label: "অর্ডার", Icon: CalendarCheck },
                 { key: "MORE" as const, label: "খরচ/বাকি", Icon: Layers },
+                { key: "PRINTER" as const, label: "সেটিংস", Icon: Settings },
               ].map(({ key, label, Icon }) => {
                 const active = tab === key;
                 return (

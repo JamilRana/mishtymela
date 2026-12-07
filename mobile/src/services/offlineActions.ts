@@ -1,9 +1,10 @@
+import { withSnapshotLock } from "@/db/database";
 import { enqueueMutation, loadSnapshot, saveSnapshot } from "@/db/database";
 import { useSyncStore } from "@/services/syncEngine";
 import type { LocalReceipt, Order } from "@/types/models";
 import { generateIdempotencyKey } from "@/utils/format";
 
-export async function recordOfflineSale(input: {
+async function recordOfflineSale_impl(input: {
   items: Array<{ productId: string; name: string; unit: string; unitPrice: number; quantity: number }>;
   boxes?: Array<{ productId: string; quantity: number }>;
   discount: number;
@@ -79,7 +80,7 @@ export async function recordOfflineSale(input: {
   };
 }
 
-export async function recordOfflineExpense(input: {
+async function recordOfflineExpense_impl(input: {
   amount: number;
   accountId: string;
   categoryId?: string | null;
@@ -104,7 +105,7 @@ export async function recordOfflineExpense(input: {
   useSyncStore.getState().syncNow();
 }
 
-export async function createOfflineOrder(input: {
+async function createOfflineOrder_impl(input: {
   customerName: string;
   customerPhone: string;
   deliveryDate: string;
@@ -144,7 +145,7 @@ export async function createOfflineOrder(input: {
   useSyncStore.getState().syncNow();
 }
 
-export async function updateOfflineOrderStatus(
+async function updateOfflineOrderStatus_impl(
   orderId: string,
   status: "CONFIRMED" | "IN_PREPARATION" | "READY" | "DELIVERED" | "CANCELLED"
 ): Promise<void> {
@@ -158,7 +159,7 @@ export async function updateOfflineOrderStatus(
   useSyncStore.getState().syncNow();
 }
 
-export async function collectOfflineDue(input: {
+async function collectOfflineDue_impl(input: {
   contactId: string;
   amount: number;
   accountId: string;
@@ -180,7 +181,7 @@ export async function collectOfflineDue(input: {
   useSyncStore.getState().syncNow();
 }
 
-export async function openOfflineDay(note?: string): Promise<void> {
+async function openOfflineDay_impl(note?: string): Promise<void> {
   const key = generateIdempotencyKey("day");
   const now = new Date().toISOString();
   await enqueueMutation(key, "OPEN_DAY", { note });
@@ -196,3 +197,11 @@ export async function openOfflineDay(note?: string): Promise<void> {
   await useSyncStore.getState().refreshLocal();
   useSyncStore.getState().syncNow();
 }
+
+// Every action runs inside the snapshot lock so quick successive entries cannot overwrite each other.
+export const recordOfflineSale = (...args: Parameters<typeof recordOfflineSale_impl>) => withSnapshotLock(() => recordOfflineSale_impl(...args));
+export const recordOfflineExpense = (...args: Parameters<typeof recordOfflineExpense_impl>) => withSnapshotLock(() => recordOfflineExpense_impl(...args));
+export const createOfflineOrder = (...args: Parameters<typeof createOfflineOrder_impl>) => withSnapshotLock(() => createOfflineOrder_impl(...args));
+export const updateOfflineOrderStatus = (...args: Parameters<typeof updateOfflineOrderStatus_impl>) => withSnapshotLock(() => updateOfflineOrderStatus_impl(...args));
+export const collectOfflineDue = (...args: Parameters<typeof collectOfflineDue_impl>) => withSnapshotLock(() => collectOfflineDue_impl(...args));
+export const openOfflineDay = (...args: Parameters<typeof openOfflineDay_impl>) => withSnapshotLock(() => openOfflineDay_impl(...args));

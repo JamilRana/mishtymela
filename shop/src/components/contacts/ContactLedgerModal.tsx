@@ -41,19 +41,19 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-3xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-3xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-[var(--sheet)] p-6 shadow-2xl border border-[var(--rule)] max-h-[90vh] flex flex-col">
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--rule)] mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-[var(--r-sm)] bg-[var(--amber-soft)] text-[var(--amber)] flex items-center justify-center font-bold">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <Dialog.Title className="text-lg font-bold text-slate-900">
+                <Dialog.Title className="text-lg font-bold text-[var(--ink)]">
                   {data?.name || (isBn ? "খাতার বিবরণী" : "Ledger Statement")}
                 </Dialog.Title>
-                <Dialog.Description className="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
+                <Dialog.Description className="text-xs text-[var(--ink-3)] flex items-center gap-2 mt-0.5">
                   <span className="font-mono">{data?.phone}</span>
                   {data?.address && <span>• {data.address}</span>}
                 </Dialog.Description>
@@ -61,7 +61,7 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
             </div>
             <button
               onClick={() => onOpenChange(false)}
-              className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
+              className="p-2 text-[var(--ink-3)] hover:text-[var(--ink-2)] rounded-full hover:bg-[var(--well)] transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -69,22 +69,22 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
 
           {/* KPI Strip */}
           {data && (
-            <div className="grid grid-cols-3 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 mb-4 text-center">
+            <div className="grid grid-cols-3 gap-3 p-3 bg-[var(--well)] rounded-[var(--r-sm)] border border-[var(--rule)] mb-4 text-center">
               <div>
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[var(--ink-3)]">
                   {isBn ? "প্রারম্ভিক জের" : "Opening Balance"}
                 </div>
-                <div className="text-sm font-bold text-slate-800 mt-0.5">
+                <div className="text-sm font-bold text-[var(--ink)] mt-0.5">
                   <MoneyText amount={data.openingBalance} />
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[var(--ink-3)]">
                   {data.type === "CUSTOMER"
                     ? (isBn ? "সর্বোচ্চ বাকি সীমা" : "Credit Limit")
                     : (isBn ? "পদবি" : "Designation")}
                 </div>
-                <div className="text-sm font-bold text-slate-800 mt-0.5">
+                <div className="text-sm font-bold text-[var(--ink)] mt-0.5">
                   {data.type === "CUSTOMER" ? (
                     data.creditLimit ? <MoneyText amount={data.creditLimit} /> : "—"
                   ) : (
@@ -93,10 +93,10 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
                 </div>
               </div>
               <div>
-                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                <div className="text-xs font-semibold text-[var(--ink-3)]">
                   {isBn ? "বর্তমান ব্যালেন্স / বাকি" : "Current Balance / Due"}
                 </div>
-                <div className={`text-base font-bold mt-0.5 ${data.currentDue > 0 ? "text-red-600" : "text-emerald-600"}`}>
+                <div className={`text-base font-bold mt-0.5 ${data.currentDue > 0 ? "text-[var(--red)]" : "text-[var(--green)]"}`}>
                   <MoneyText amount={data.currentDue} />
                 </div>
               </div>
@@ -104,19 +104,19 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
           )}
 
           {/* Table */}
-          <div className="flex-1 overflow-y-auto border border-slate-200 rounded-xl">
+          <div className="flex-1 overflow-y-auto border border-[var(--rule)] rounded-[var(--r-sm)]">
             {loading ? (
-              <div className="p-8 text-center text-slate-500 text-sm">
+              <div className="p-8 text-center text-[var(--ink-3)] text-sm">
                 <div className="w-6 h-6 border-2 border-amber-600 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
                 {isBn ? "বিবরণী লোড হচ্ছে..." : "Loading ledger statement..."}
               </div>
             ) : !data?.ledgerEntries || data.ledgerEntries.length === 0 ? (
-              <div className="p-8 text-center text-slate-500 text-sm">
+              <div className="p-8 text-center text-[var(--ink-3)] text-sm">
                 {isBn ? "কোন লেনদেনের রেকর্ড পাওয়া যায়নি" : "No ledger transactions recorded yet."}
               </div>
             ) : (
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100 text-slate-600 uppercase font-semibold text-[10px] tracking-wider border-b border-slate-200 sticky top-0">
+                <thead className="bg-[var(--well)] text-[var(--ink-2)] font-semibold text-xs border-b border-[var(--rule)] sticky top-0">
                   <tr>
                     <th className="py-2.5 px-3">{isBn ? "তারিখ" : "Date"}</th>
                     <th className="py-2.5 px-3">{isBn ? "বিবরণ" : "Description"}</th>
@@ -125,22 +125,22 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
                     <th className="py-2.5 px-3 text-right">{isBn ? "ব্যালেন্স (৳)" : "Balance (৳)"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-[var(--rule)]">
                   {data.ledgerEntries.map((l: any) => (
-                    <tr key={l.id} className="hover:bg-slate-50">
-                      <td className="py-2 px-3 text-slate-500 font-mono whitespace-nowrap">
+                    <tr key={l.id} className="hover:bg-[var(--well)]">
+                      <td className="py-2 px-3 text-[var(--ink-3)] font-mono whitespace-nowrap">
                         <DateTimeText date={l.date} showTime={false} />
                       </td>
-                      <td className="py-2 px-3 font-medium text-slate-800">
+                      <td className="py-2 px-3 font-medium text-[var(--ink)]">
                         {l.description || l.refType}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-medium text-red-600">
+                      <td className="py-2 px-3 text-right font-mono font-medium text-[var(--red)]">
                         {l.debit > 0 ? <MoneyText amount={l.debit} /> : "—"}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-medium text-emerald-600">
+                      <td className="py-2 px-3 text-right font-mono font-medium text-[var(--green)]">
                         {l.credit > 0 ? <MoneyText amount={l.credit} /> : "—"}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono font-bold text-slate-900">
+                      <td className="py-2 px-3 text-right font-mono font-bold text-[var(--ink)]">
                         <MoneyText amount={l.balanceAfter} />
                       </td>
                     </tr>
@@ -151,10 +151,10 @@ export const ContactLedgerModal: React.FC<ContactLedgerModalProps> = ({
           </div>
 
           {/* Footer */}
-          <div className="pt-4 mt-2 border-t border-slate-100 flex items-center justify-end">
+          <div className="pt-4 mt-2 border-t border-[var(--rule)] flex items-center justify-end">
             <button
               onClick={() => onOpenChange(false)}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition"
+              className="px-4 py-2 text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--well)] rounded-[var(--r-sm)] transition"
             >
               {isBn ? "বন্ধ করুন" : "Close"}
             </button>

@@ -30,6 +30,8 @@ export function LoginScreen() {
     }
     setError(null);
     setLoading(true);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
     try {
       const cleanUrl = serverUrl.trim().replace(/\/+$/, "");
       await setApiUrl(cleanUrl);
@@ -37,8 +39,20 @@ export function LoginScreen() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim(), password }),
+        signal: controller.signal,
       });
-      const data = await res.json();
+      const text = await res.text();
+      let data: any = null;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        // The server answered, but not with JSON (for example a web page). Say so, with the status.
+      }
+      if (!data) {
+        setError(`সার্ভার ঠিক উত্তর দেয়নি (HTTP ${res.status})। সার্ভার URL ও ডিপ্লয়মেন্ট পরীক্ষা করুন।`);
+        setLoading(false);
+        return;
+      }
       if (!res.ok || !data.success) {
         setError(data.error || "লগইন ব্যর্থ হয়েছে।");
         setLoading(false);
@@ -51,9 +65,15 @@ export function LoginScreen() {
         organization: data.organization,
       });
       await useSyncStore.getState().syncNow();
-    } catch {
-      setError("সার্ভারের সাথে সংযোগ করা যাচ্ছে না। ইন্টারনেট বা সার্ভার URL পরীক্ষা করুন।");
+    } catch (e: any) {
+      setError(
+        e?.name === "AbortError"
+          ? "সার্ভার ২০ সেকেন্ডেও সাড়া দেয়নি। আবার চেষ্টা করুন।"
+          : "ইন্টারনেট নেই, অথবা সার্ভারে পৌঁছানো যাচ্ছে না। সংযোগ ও সার্ভার URL পরীক্ষা করুন।"
+      );
       setLoading(false);
+    } finally {
+      clearTimeout(timer);
     }
   };
 

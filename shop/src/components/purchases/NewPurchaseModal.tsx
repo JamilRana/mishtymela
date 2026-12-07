@@ -169,19 +169,19 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 animate-in fade-in duration-200" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-4xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-white p-6 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 z-50 animate-in fade-in duration-200" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-4xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-[var(--sheet)] p-6 shadow-2xl border border-[var(--rule)] max-h-[92vh] overflow-y-auto">
           {/* Header */}
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+          <div className="flex items-center justify-between pb-4 border-b border-[var(--rule)] mb-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-[var(--r-sm)] bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center font-bold">
                 <Truck className="w-5 h-5" />
               </div>
               <div>
-                <Dialog.Title className="text-xl font-bold text-slate-900">
+                <Dialog.Title className="text-xl font-bold text-[var(--ink)]">
                   {isBn ? "নতুন ক্রয় ও স্টক গ্রহণ (New Purchase GRN)" : "New Purchase & Goods Receipt"}
                 </Dialog.Title>
-                <Dialog.Description className="text-xs text-slate-500 mt-0.5">
+                <Dialog.Description className="text-xs text-[var(--ink-3)] mt-0.5">
                   {isBn
                     ? "সাপ্লাইয়ার বিল, কাঁচামাল/মিষ্টির চালান এবং স্টক ইন এন্ট্রি করুন"
                     : "Receive supplier goods, update weighted-average cost, and record bills"}
@@ -190,14 +190,14 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
             </div>
             <button
               onClick={() => onOpenChange(false)}
-              className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition"
+              className="p-2 text-[var(--ink-3)] hover:text-[var(--ink-2)] rounded-full hover:bg-[var(--well)] transition"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200 flex items-center gap-2">
+            <div className="mb-4 p-3 bg-[var(--red-soft)] text-[var(--red)] text-xs rounded-[var(--r-sm)] border border-[var(--red-soft)] flex items-center gap-2">
               <AlertCircle className="w-4 h-4 flex-shrink-0" />
               <span>{error}</span>
             </div>
@@ -208,14 +208,14 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* Supplier Select */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "সাপ্লাইয়ার নির্বাচন করুন" : "Supplier"} *
                 </label>
                 <select
                   required
                   value={supplierId}
                   onChange={(e) => setSupplierId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold"
+                  className="w-full px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-semibold"
                 >
                   <option value="">{isBn ? "সাপ্লাইয়ার নির্বাচন করুন..." : "Select Supplier..."}</option>
                   {suppliers.map((s) => (
@@ -228,49 +228,49 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
 
               {/* Bill No */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "চালান / বিল নম্বর (ঐচ্ছিক)" : "Bill / Challan No (Optional)"}
                 </label>
                 <div className="relative">
-                  <Hash className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Hash className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-2.5" />
                   <input
                     type="text"
                     value={billNo}
                     onChange={(e) => setBillNo(e.target.value)}
                     placeholder={isBn ? "খালি রাখলে স্বয়ংক্রিয় হবে" : "Auto-generated if blank"}
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono"
                   />
                 </div>
               </div>
 
               {/* Date */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                   {isBn ? "গ্রহণের তারিখ" : "Received Date"} *
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Calendar className="w-4 h-4 text-[var(--ink-3)] absolute left-3 top-2.5" />
                   <input
                     type="date"
                     required
                     value={receivedDate}
                     onChange={(e) => setReceivedDate(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono"
                   />
                 </div>
               </div>
             </div>
 
             {/* Line Items Table */}
-            <div className="border border-slate-200 rounded-xl overflow-hidden">
-              <div className="bg-slate-100 px-4 py-2.5 flex items-center justify-between border-b border-slate-200">
-                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <div className="border border-[var(--rule)] rounded-[var(--r-sm)] overflow-hidden">
+              <div className="bg-[var(--well)] px-4 py-2.5 flex items-center justify-between border-b border-[var(--rule)]">
+                <span className="text-xs font-bold text-[var(--ink-2)]">
                   {isBn ? "মালামালের বিবরণ ও মূল্য" : "Goods Line Items & Costs"}
                 </span>
                 <button
                   type="button"
                   onClick={addLine}
-                  className="flex items-center gap-1 text-xs font-bold text-blue-700 hover:text-blue-800 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-xs"
+                  className="flex items-center gap-1 text-xs font-bold text-[var(--accent)] hover:text-blue-800 bg-[var(--sheet)] px-2.5 py-1 rounded-lg border border-[var(--rule)]"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{isBn ? "আইটেম যোগ করুন" : "Add Line"}</span>
@@ -285,7 +285,7 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="grid grid-cols-12 gap-2 p-2 rounded-xl bg-slate-50/80 border border-slate-200/80 items-center text-xs"
+                      className="grid grid-cols-12 gap-2 p-2 rounded-[var(--r-sm)] bg-[var(--well)]/80 border border-[var(--rule)]/80 items-center text-xs"
                     >
                       {/* Product Select */}
                       <div className="col-span-12 sm:col-span-4">
@@ -293,7 +293,7 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                           required
                           value={line.productId}
                           onChange={(e) => handleProductChange(idx, e.target.value)}
-                          className="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+                          className="w-full px-2 py-1.5 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-lg focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-medium"
                         >
                           {products.map((p) => (
                             <option key={p.id} value={p.id}>
@@ -312,7 +312,7 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                           value={line.quantity}
                           onChange={(e) => handleLineChange(idx, "quantity", e.target.value)}
                           placeholder={isBn ? "পরিমাণ" : "Qty"}
-                          className="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono font-medium"
+                          className="w-full px-2 py-1.5 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-lg focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-mono font-medium"
                         />
                       </div>
 
@@ -325,12 +325,12 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                           value={line.unitCost}
                           onChange={(e) => handleLineChange(idx, "unitCost", e.target.value)}
                           placeholder={isBn ? "দর (৳)" : "Rate"}
-                          className="w-full px-2 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono font-medium"
+                          className="w-full px-2 py-1.5 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-lg focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-mono font-medium"
                         />
                       </div>
 
                       {/* Line Total */}
-                      <div className="col-span-3 sm:col-span-3 text-right font-mono font-bold text-slate-800 pr-1">
+                      <div className="col-span-3 sm:col-span-3 text-right font-mono font-bold text-[var(--ink)] pr-1">
                         <MoneyText amount={lineTotal} />
                       </div>
 
@@ -340,7 +340,7 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                           type="button"
                           disabled={lines.length <= 1}
                           onClick={() => removeLine(idx)}
-                          className="p-1 text-slate-400 hover:text-red-600 disabled:opacity-20 transition"
+                          className="p-1 text-[var(--ink-3)] hover:text-[var(--red)] disabled:opacity-20 transition"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -352,15 +352,15 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
             </div>
 
             {/* Billing Breakdown & Payment */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-[var(--well)] rounded-[var(--r-sm)] border border-[var(--rule)]">
               {/* Payment Allocation */}
               <div className="space-y-3">
-                <div className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                <div className="text-xs font-bold text-[var(--ink)]">
                   {isBn ? "পেমেন্ট নিষ্পত্তি" : "Payment Settlement"}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                     {isBn ? "পরিশোধকৃত টাকা (৳)" : "Paid Amount (৳)"}
                   </label>
                   <input
@@ -369,19 +369,19 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                     value={paidAmount}
                     onChange={(e) => setPaidAmount(e.target.value)}
                     placeholder="0"
-                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono font-bold text-emerald-700"
+                    className="w-full px-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-mono font-bold text-[var(--green)]"
                   />
                 </div>
 
                 {numPaid > 0 && (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                       {isBn ? "পরিশোধের মাধ্যম (Account)" : "Payment Account"} *
                     </label>
                     <select
                       value={accountId}
                       onChange={(e) => setAccountId(e.target.value)}
-                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold"
+                      className="w-full px-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] font-semibold"
                     >
                       {accounts.map((a) => (
                         <option key={a.id} value={a.id}>
@@ -393,7 +393,7 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                 )}
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-semibold text-[var(--ink-2)] mb-1">
                     {isBn ? "মন্তব্য / চালান নোট (ঐচ্ছিক)" : "Note / Remarks"}
                   </label>
                   <input
@@ -401,61 +401,61 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={isBn ? "যেমন: বিশেষ কোয়ালিটি ছানা" : "e.g. Milk delivery batch #4"}
-                    className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full px-3 py-2 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
                   />
                 </div>
               </div>
 
               {/* Subtotal, Tax, Discount & Due Summary */}
               <div className="space-y-2 text-xs">
-                <div className="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2">
+                <div className="text-xs font-bold text-[var(--ink)] mb-2">
                   {isBn ? "বিল সারাংশ" : "Bill Summary"}
                 </div>
 
-                <div className="flex justify-between py-1 border-b border-slate-200">
-                  <span className="text-slate-500">{isBn ? "সাবটোটাল:" : "Subtotal:"}</span>
-                  <span className="font-mono font-bold text-slate-800">
+                <div className="flex justify-between py-1 border-b border-[var(--rule)]">
+                  <span className="text-[var(--ink-3)]">{isBn ? "সাবটোটাল:" : "Subtotal:"}</span>
+                  <span className="font-mono font-bold text-[var(--ink)]">
                     <MoneyText amount={subtotal} />
                   </span>
                 </div>
 
-                <div className="flex justify-between items-center py-1 border-b border-slate-200">
-                  <span className="text-slate-500">{isBn ? "ভ্যাট / ট্যাক্স (+):" : "Tax (+):"}</span>
+                <div className="flex justify-between items-center py-1 border-b border-[var(--rule)]">
+                  <span className="text-[var(--ink-3)]">{isBn ? "ভ্যাট / ট্যাক্স (+):" : "Tax (+):"}</span>
                   <input
                     type="number"
                     step="any"
                     value={taxAmount}
                     onChange={(e) => setTaxAmount(e.target.value)}
-                    className="w-24 text-right px-2 py-1 text-xs bg-white border border-slate-200 rounded-lg font-mono"
+                    className="w-24 text-right px-2 py-1 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-lg font-mono"
                   />
                 </div>
 
-                <div className="flex justify-between items-center py-1 border-b border-slate-200">
-                  <span className="text-slate-500">{isBn ? "মূল্যছাড় / ডিসকাউন্ট (-):" : "Discount (-):"}</span>
+                <div className="flex justify-between items-center py-1 border-b border-[var(--rule)]">
+                  <span className="text-[var(--ink-3)]">{isBn ? "মূল্যছাড় / ডিসকাউন্ট (-):" : "Discount (-):"}</span>
                   <input
                     type="number"
                     step="any"
                     value={discount}
                     onChange={(e) => setDiscount(e.target.value)}
-                    className="w-24 text-right px-2 py-1 text-xs bg-white border border-slate-200 rounded-lg font-mono"
+                    className="w-24 text-right px-2 py-1 text-xs bg-[var(--sheet)] border border-[var(--rule)] rounded-lg font-mono"
                   />
                 </div>
 
-                <div className="flex justify-between py-1.5 border-b-2 border-slate-300 font-bold text-sm">
-                  <span className="text-slate-900">{isBn ? "সর্বমোট প্রদেয় বিল:" : "Total Bill:"}</span>
-                  <span className="font-mono text-slate-900">
+                <div className="flex justify-between py-1.5 border-b-2 border-[var(--rule-strong)] font-bold text-sm">
+                  <span className="text-[var(--ink)]">{isBn ? "সর্বমোট প্রদেয় বিল:" : "Total Bill:"}</span>
+                  <span className="font-mono text-[var(--ink)]">
                     <MoneyText amount={totalBill} />
                   </span>
                 </div>
 
-                <div className="flex justify-between py-1 text-xs font-semibold text-emerald-700">
+                <div className="flex justify-between py-1 text-xs font-semibold text-[var(--green)]">
                   <span>{isBn ? "পরিশোধকৃত টাকা:" : "Paid Amount:"}</span>
                   <span className="font-mono">
                     <MoneyText amount={numPaid} />
                   </span>
                 </div>
 
-                <div className="flex justify-between py-1 text-xs font-bold text-blue-700 bg-blue-50/60 p-2 rounded-lg border border-blue-100">
+                <div className="flex justify-between py-1 text-xs font-bold text-[var(--accent)] bg-[var(--accent-soft)]/60 p-2 rounded-lg border border-blue-100">
                   <span>{isBn ? "সাপ্লাইয়ার বাকি (Due):" : "Supplier Due Balance:"}</span>
                   <span className="font-mono">
                     <MoneyText amount={dueAmount} />
@@ -465,18 +465,18 @@ export const NewPurchaseModal: React.FC<NewPurchaseModalProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--rule)]">
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition"
+                className="px-4 py-2 text-xs font-semibold text-[var(--ink-2)] hover:text-[var(--ink)] hover:bg-[var(--well)] rounded-[var(--r-sm)] transition"
               >
                 {isBn ? "বাতিল" : "Cancel"}
               </button>
               <button
                 type="submit"
                 disabled={isPending}
-                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
+                className="px-5 py-2 text-xs font-semibold text-white bg-[var(--accent)] hover:opacity-90 rounded-[var(--r-sm)] transition disabled:opacity-50 flex items-center gap-1.5"
               >
                 {isPending && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                 {isBn ? "ক্রয় নিশ্চিত ও স্টক ইন করুন" : "Confirm Purchase & Stock In"}

@@ -27,10 +27,14 @@ export async function getContacts(options?: {
   const session = await requireAuth();
   const orgId = session.organizationId;
 
+  const isManager = ["OWNER", "ADMIN", "MANAGER"].includes(session.role);
   const where: any = { organizationId: orgId };
 
   if (options?.type) {
     where.type = options.type;
+  }
+  if (!isManager) {
+    where.type = "CUSTOMER"; // cashiers never see employees or suppliers
   }
   if (options?.activeOnly) {
     where.active = true;
@@ -40,7 +44,7 @@ export async function getContacts(options?: {
     where.OR = [
       { name: { contains: q, mode: "insensitive" } },
       { phone: { contains: q, mode: "insensitive" } },
-      { designation: { contains: q, mode: "insensitive" } },
+      ...(isManager ? [{ designation: { contains: q, mode: "insensitive" } }] : []),
     ];
   }
 
@@ -54,20 +58,20 @@ export async function getContacts(options?: {
     type: c.type,
     name: c.name,
     phone: c.phone,
-    email: c.email,
-    address: c.address,
-    openingBalance: Number(c.openingBalance),
-    currentDue: Number(c.currentDue),
-    creditLimit: c.creditLimit ? Number(c.creditLimit) : null,
-    monthlySalary: c.monthlySalary ? Number(c.monthlySalary) : null,
-    designation: c.designation,
+    email: isManager ? c.email : null,
+    address: isManager ? c.address : null,
+    openingBalance: isManager ? Number(c.openingBalance) : 0,
+    currentDue: isManager ? Number(c.currentDue) : 0,
+    creditLimit: isManager && c.creditLimit ? Number(c.creditLimit) : null,
+    monthlySalary: isManager && c.monthlySalary ? Number(c.monthlySalary) : null,
+    designation: isManager ? c.designation : null,
     active: c.active,
     createdAt: c.createdAt.toISOString(),
   }));
 }
 
 export async function getContactById(id: string) {
-  const session = await requireAuth();
+  const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
   const contact = await prisma.contact.findFirst({
     where: { id, organizationId: session.organizationId },
     include: {

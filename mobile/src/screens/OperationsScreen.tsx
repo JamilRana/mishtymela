@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   },
   tabBtn: {
     flex: 1,
-    height: 38,
+    height: 44,
     borderRadius: 10,
     backgroundColor: COLORS.surface,
     borderWidth: 1,

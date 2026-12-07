@@ -100,16 +100,16 @@ export const UnitSettingsSection: React.FC<{
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden p-6">
-      <div className="flex items-center gap-3 pb-4 border-b border-slate-100 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
+    <div className="bg-[var(--sheet)] rounded-[var(--r)] border border-[var(--rule)] overflow-hidden p-6">
+      <div className="flex items-center gap-3 pb-4 border-b border-[var(--rule)] mb-6">
+        <div className="w-10 h-10 rounded-[var(--r-sm)] bg-teal-50 text-teal-600 flex items-center justify-center font-bold">
           <Scale className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h2 className="text-base font-bold text-[var(--ink)]">
             {isBn ? "পরিমাপের একক (Units of Measurement)" : "Units of Measurement (UOM)"}
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[var(--ink-3)] mt-0.5">
             {isBn
               ? "কেজি, গ্রাম, পিস, লিটার ও রূপান্তর হার নির্ধারণ করুন"
               : "Configure measurement units (kg, gm, pcs, liter) and conversion factors"}
@@ -118,7 +118,7 @@ export const UnitSettingsSection: React.FC<{
       </div>
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200 flex items-center gap-2">
+        <div className="mb-4 p-3 bg-[var(--red-soft)] text-[var(--red)] text-xs rounded-[var(--r-sm)] border border-[var(--red-soft)] flex items-center gap-2">
           <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{error}</span>
         </div>
@@ -131,14 +131,14 @@ export const UnitSettingsSection: React.FC<{
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={isBn ? "একক নাম (যেমন: kg)" : "Code (e.g. kg)"}
-          className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
+          className="px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
         />
         <input
           type="text"
           value={shortName}
           onChange={(e) => setShortName(e.target.value)}
           placeholder={isBn ? "লেবেল (যেমন: কেজি)" : "Label (e.g. কেজি)"}
-          className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
+          className="px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
         />
         <input
           type="number"
@@ -146,12 +146,12 @@ export const UnitSettingsSection: React.FC<{
           value={conversionRate}
           onChange={(e) => setConversionRate(e.target.value)}
           placeholder={isBn ? "রূপান্তর হার (যেমন: ১.০)" : "Rate (e.g. 1.0)"}
-          className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono font-medium"
+          className="px-3 py-2 text-xs bg-[var(--well)] border border-[var(--rule)] rounded-[var(--r-sm)] focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono font-medium"
         />
         <button
           type="submit"
           disabled={isSubmitting || !name.trim() || !shortName.trim()}
-          className="flex items-center justify-center gap-1.5 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-xl shadow-md transition disabled:opacity-50"
+          className="flex items-center justify-center gap-1.5 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs rounded-[var(--r-sm)] transition disabled:opacity-50"
         >
           <Plus className="w-4 h-4" />
           <span>{isBn ? "যোগ করুন" : "Add Unit"}</span>
@@ -161,14 +161,14 @@ export const UnitSettingsSection: React.FC<{
       {/* Units List */}
       <div className="space-y-2">
         {units.length === 0 ? (
-          <div className="text-center py-6 text-xs text-slate-400">
+          <div className="text-center py-6 text-xs text-[var(--ink-3)]">
             {isBn ? "কোন একক তৈরি করা হয়নি" : "No units created yet"}
           </div>
         ) : (
           units.map((u) => (
             <div
               key={u.id}
-              className="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-slate-100/80 transition border border-slate-100"
+              className="flex items-center justify-between p-3 rounded-[var(--r-sm)] bg-[var(--well)] hover:bg-[var(--well)]/80 transition border border-[var(--rule)]"
             >
               {editingId === u.id ? (
                 <div className="flex items-center gap-2 flex-1 mr-2">
@@ -176,21 +176,21 @@ export const UnitSettingsSection: React.FC<{
                     type="text"
                     value={editingName}
                     onChange={(e) => setEditingName(e.target.value)}
-                    className="w-24 px-2 py-1 text-xs bg-white border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
+                    className="w-24 px-2 py-1 text-xs bg-[var(--sheet)] border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
                     autoFocus
                   />
                   <input
                     type="text"
                     value={editingShortName}
                     onChange={(e) => setEditingShortName(e.target.value)}
-                    className="w-28 px-2 py-1 text-xs bg-white border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
+                    className="w-28 px-2 py-1 text-xs bg-[var(--sheet)] border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-medium"
                   />
                   <input
                     type="number"
                     step="any"
                     value={editingRate}
                     onChange={(e) => setEditingRate(e.target.value)}
-                    className="w-24 px-2 py-1 text-xs bg-white border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono font-medium"
+                    className="w-24 px-2 py-1 text-xs bg-[var(--sheet)] border border-teal-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 font-mono font-medium"
                   />
                   <button
                     onClick={() => handleUpdate(u.id)}
@@ -201,18 +201,18 @@ export const UnitSettingsSection: React.FC<{
                   </button>
                   <button
                     onClick={() => setEditingId(null)}
-                    className="p-1.5 bg-slate-200 text-slate-600 rounded-lg hover:bg-slate-300 transition"
+                    className="p-1.5 bg-[var(--rule)] text-[var(--ink-2)] rounded-lg hover:bg-[var(--rule-strong)] transition"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
               ) : (
                 <div className="flex items-center gap-3">
-                  <span className="text-xs font-bold text-slate-900 font-mono">{u.name}</span>
+                  <span className="text-xs font-bold text-[var(--ink)] font-mono">{u.name}</span>
                   <span className="text-xs font-semibold px-2 py-0.5 bg-teal-100 text-teal-800 rounded-md">
                     {u.shortName}
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-xs text-[var(--ink-3)] font-mono">
                     (x{isBn ? toBnDigits(u.conversionRate) : u.conversionRate})
                   </span>
                 </div>
@@ -227,13 +227,13 @@ export const UnitSettingsSection: React.FC<{
                       setEditingShortName(u.shortName);
                       setEditingRate(String(u.conversionRate));
                     }}
-                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                    className="p-1.5 text-[var(--ink-3)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] rounded-lg transition"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setDeletingUnit(u)}
-                    className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                    className="p-1.5 text-[var(--ink-3)] hover:text-[var(--red)] hover:bg-[var(--red-soft)] rounded-lg transition"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

@@ -54,7 +54,7 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
           {activeRole !== "CASHIER" && (
             <Link
               href="/dashboard"
-              className="flex items-center gap-1 text-xs text-[var(--ink-2)] hover:text-[var(--ink)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] px-2.5 py-1.5 rounded-xl transition-colors"
+              className="flex items-center gap-1 text-xs text-[var(--ink-2)] hover:text-[var(--ink)] bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] px-2.5 py-1.5 rounded-[var(--r-sm)] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="hidden xs:inline" suppressHydrationWarning>
@@ -71,7 +71,7 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
               {shopName || t("shopTitle")}
             </span>
             <span
-              className="text-xs bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded font-bold hidden sm:inline"
+              className="text-xs bg-rose-500/15 text-[var(--red)] dark:text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded font-bold hidden sm:inline"
               suppressHydrationWarning
             >
               {t("cashierCounter")}
@@ -91,7 +91,7 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+          <div className="flex items-center gap-1.5 text-[var(--green)] dark:text-emerald-400">
             <span className="w-2 h-2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
             <span className="text-xs sm:text-sm font-bold" suppressHydrationWarning>
               {t("online")}
@@ -100,7 +100,7 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
 
           <Link
             href="/profile"
-            className="flex items-center gap-1.5 bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] px-3 py-1.5 rounded-xl text-[var(--ink)] transition-colors"
+            className="flex items-center gap-1.5 bg-[var(--well)] hover:bg-[var(--hover)] border border-[var(--rule)] px-3 py-1.5 rounded-[var(--r-sm)] text-[var(--ink)] transition-colors"
             title={t("myProfile")}
           >
             <User className="w-3.5 h-3.5 text-[var(--ink-3)]" />
@@ -118,7 +118,7 @@ export const PosShell: React.FC<{ children: React.ReactNode }> = ({
           <button
             type="button"
             onClick={handleLogout}
-            className="flex items-center gap-1.5 text-[var(--ink-3)] hover:text-rose-500 bg-[var(--well)] hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-[var(--rule)] px-3 py-1.5 rounded-xl font-semibold transition-colors"
+            className="flex items-center gap-1.5 text-[var(--ink-3)] hover:text-[var(--red)] bg-[var(--well)] hover:bg-[var(--red-soft)] dark:hover:bg-rose-950/30 border border-[var(--rule)] px-3 py-1.5 rounded-[var(--r-sm)] font-semibold transition-colors"
             title={t("signOut")}
           >
             <LogOut className="w-4 h-4" />

@@ -39,7 +39,7 @@ export interface GetPurchasesOptions {
 }
 
 export async function getPurchases(options?: GetPurchasesOptions) {
-  const session = await requireAuth();
+  const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
   const orgId = session.organizationId;
 
   const page = Math.max(1, options?.page ?? 1);
@@ -135,7 +135,7 @@ export async function getPurchases(options?: GetPurchasesOptions) {
 }
 
 export async function getPurchaseById(id: string) {
-  const session = await requireAuth();
+  const session = await requireRole(["OWNER", "ADMIN", "MANAGER"]);
   const orgId = session.organizationId;
 
   const p = await prisma.purchase.findFirst({

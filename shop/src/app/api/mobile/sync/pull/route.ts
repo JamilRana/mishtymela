@@ -9,8 +9,17 @@ export async function GET(req: Request) {
     const session = await requireMobileAuth(req);
     const orgId = session.organizationId;
 
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
+    // Taken before reading, so a row that changes during the read is picked up on the next pull.
+    const serverTime = new Date();
+    const sinceParam = new URL(req.url).searchParams.get("since");
+    const sinceDate = sinceParam ? new Date(sinceParam) : null;
+    const delta = !!sinceDate && !Number.isNaN(sinceDate.getTime()) && Date.now() - sinceDate.getTime() < 3 * 86_400_000;
+
+    // Bangladesh is UTC+6 with no daylight saving: "today" starts at Dhaka midnight, not server midnight.
+    const DAY_MS = 86_400_000;
+    const DHAKA_OFFSET_MS = 6 * 3_600_000;
+    const startOfToday = new Date(Math.floor((Date.now() + DHAKA_OFFSET_MS) / DAY_MS) * DAY_MS - DHAKA_OFFSET_MS);
+    const canSeeCost = ["OWNER", "ADMIN", "MANAGER"].includes(session.role);
 
     const [
       products,
@@ -22,12 +31,15 @@ export async function GET(req: Request) {
       activeDaySession,
       todaySalesAgg,
       todayExpensesAgg,
+      productCount,
     ] = await Promise.all([
       prisma.product.findMany({
-        where: { organizationId: orgId, active: true },
+        // A delta pull returns every product changed since the cursor, including deactivated ones, so the phone can drop them.
+        where: delta ? { organizationId: orgId, updatedAt: { gt: sinceDate! } } : { organizationId: orgId, active: true },
         orderBy: { name: "asc" },
         select: {
           id: true,
+          active: true,
           categoryId: true,
           name: true,
           sku: true,
@@ -100,20 +112,24 @@ export async function GET(req: Request) {
         where: {
           organizationId: orgId,
           type: "EXPENSE",
+          source: "MANUAL",
           voidedAt: null,
           occurredAt: { gte: startOfToday },
         },
         _sum: { amount: true },
       }),
+      prisma.product.count({ where: { organizationId: orgId, active: true } }),
     ]);
 
     return NextResponse.json({
       success: true,
-      serverTime: new Date().toISOString(),
+      mode: delta ? "delta" : "full",
+      serverTime: serverTime.toISOString(),
+      productCount, // lets the phone detect a missed deletion and ask for everything next time
       products: products.map((p) => ({
         ...p,
         sellingPrice: Number(p.sellingPrice),
-        avgCost: Number(p.avgCost),
+        avgCost: canSeeCost ? Number(p.avgCost) : 0,
         stockQty: Number(p.stockQty),
         reorderLevel: Number(p.reorderLevel),
       })),
@@ -124,8 +140,8 @@ export async function GET(req: Request) {
         id: c.id,
         name: c.name,
         phone: c.phone,
-        balance: Number(c.currentDue),
-        creditLimit: c.creditLimit ? Number(c.creditLimit) : null,
+        balance: canSeeCost ? Number(c.currentDue) : 0, // cashiers do not see what customers owe
+        creditLimit: canSeeCost && c.creditLimit ? Number(c.creditLimit) : null,
       })),
       orders: orders.map((o) => ({
         id: o.id,

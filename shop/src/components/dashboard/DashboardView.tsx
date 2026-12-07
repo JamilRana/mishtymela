@@ -112,7 +112,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
           <span className="text-xs text-[var(--ink-3)] font-medium tracking-wide">
             {dateStr}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)] mt-1">
             {greeting}, {activeUserName || (isBn ? "ম্যানেজার" : "Admin")}
           </h1>
           <p className="text-xs sm:text-sm text-[var(--ink-2)] mt-1">
@@ -221,14 +221,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
         <div className="lg:col-span-6 bramble-card p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+              <span className="p-1.5 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-[var(--amber)] dark:text-amber-300">
                 <AlertTriangle className="w-4 h-4" />
               </span>
               <div>
                 <h3 className="text-sm font-semibold text-[var(--ink)]">
                   {isBn ? "স্টক ঘাটতি সতর্কতা" : "Low Stock Alerts"}
                 </h3>
-                <p className="text-[11px] text-[var(--ink-3)]">
+                <p className="text-xs text-[var(--ink-3)]">
                   {isBn ? "যে মিষ্টি ও পণ্যের স্টক পুনরায় অর্ডার সীমার নিচে" : "Items nearing reorder threshold"}
                 </p>
               </div>
@@ -259,14 +259,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
                   />
                   <div>
                     <h4 className="text-xs font-semibold text-[var(--ink)] leading-snug">{item.name}</h4>
-                    <span className="text-[11px] font-mono text-[var(--ink-3)]">{item.sku}</span>
+                    <span className="text-xs font-mono text-[var(--ink-3)]">{item.sku}</span>
                   </div>
                 </div>
                 <div className="text-right">
                   <span
                     className={`bramble-tag ${
                       item.stockQty <= 0 ? "bad" : "warn"
-                    } text-[11px] font-semibold`}
+                    } text-xs font-semibold`}
                   >
                     {item.stockQty <= 0
                       ? isBn
@@ -302,7 +302,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
                 <h3 className="text-sm font-semibold text-[var(--ink)]">
                   {isBn ? "সর্বাধিক বিক্রিত মিষ্টি" : "Top Selling Sweets"}
                 </h3>
-                <p className="text-[11px] text-[var(--ink-3)]">
+                <p className="text-xs text-[var(--ink-3)]">
                   {isBn ? "গত ৩০ দিনের বিক্রয় পরিমাণ ও আয়" : "Units and revenue in 30 days"}
                 </p>
               </div>
@@ -331,7 +331,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({ data }) => {
                   />
                   <div>
                     <h4 className="text-xs font-semibold text-[var(--ink)] leading-snug">{item.name}</h4>
-                    <span className="text-[11px] text-[var(--ink-3)]">
+                    <span className="text-xs text-[var(--ink-3)]">
                       {isBn
                         ? `${toBnDigits(item.qty)}টি বিক্রি`
                         : `${item.qty} units sold`}

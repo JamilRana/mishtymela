@@ -77,7 +77,7 @@ export default async function SettingsPage() {
         <UserManagerSection users={staffUsers} />
 
         {/* Hardware & Thermal ESC/POS Printers */}
-        <div className="bg-card border rounded-md p-5 shadow-sm">
+        <div className="bg-card border rounded-md p-5">
           <PrinterSettingsSection printers={printers} />
         </div>
 
@@ -89,24 +89,24 @@ export default async function SettingsPage() {
           <CategorySettingsSection categories={productCategories} />
 
           {/* Payment Accounts */}
-          <div className="bg-white border border-slate-200 rounded-md p-5">
-            <div className="flex items-center gap-2 pb-3 border-b border-slate-200 mb-4">
-              <Wallet className="w-4 h-4 text-slate-500" />
-              <h2 className="text-sm font-semibold text-slate-900">Payment Accounts</h2>
+          <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md p-5">
+            <div className="flex items-center gap-2 pb-3 border-b border-[var(--rule)] mb-4">
+              <Wallet className="w-4 h-4 text-[var(--ink-3)]" />
+              <h2 className="text-sm font-semibold text-[var(--ink)]">Payment Accounts</h2>
             </div>
             <div className="space-y-2">
               {org.accounts.map((acc) => (
                 <div
                   key={acc.id}
-                  className="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded text-xs"
+                  className="flex items-center justify-between p-2.5 bg-[var(--well)] border border-[var(--rule)] rounded text-xs"
                 >
                   <div>
-                    <span className="font-semibold text-slate-800">{acc.name}</span>
-                    <span className="text-xs text-slate-500 block font-mono mt-0.5">
+                    <span className="font-semibold text-[var(--ink)]">{acc.name}</span>
+                    <span className="text-xs text-[var(--ink-3)] block font-mono mt-0.5">
                       {acc.type}
                     </span>
                   </div>
-                  <span className="flex items-center gap-1 text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-medium">
+                  <span className="flex items-center gap-1 text-xs text-[var(--green)] bg-[var(--green-soft)] px-2 py-0.5 rounded font-medium">
                     <Check className="w-3 h-3" /> Active
                   </span>
                 </div>

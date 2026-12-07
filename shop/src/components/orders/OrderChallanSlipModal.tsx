@@ -47,8 +47,8 @@ export function OrderChallanSlipModal({ isOpen, onClose, order }: OrderChallanSl
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border max-h-[90vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b mb-4">
             <div>
@@ -62,7 +62,7 @@ export function OrderChallanSlipModal({ isOpen, onClose, order }: OrderChallanSl
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg shadow-sm hover:bg-primary/90 print:hidden font-medium"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 print:hidden font-medium"
               >
                 <Printer className="w-3.5 h-3.5" />
                 প্রিন্ট (Print)
@@ -80,7 +80,7 @@ export function OrderChallanSlipModal({ isOpen, onClose, order }: OrderChallanSl
           <div ref={printRef} className="p-4 space-y-4 text-xs font-sans bg-white text-zinc-900 rounded-lg border">
             {/* Header */}
             <div className="text-center pb-3 border-b border-dashed border-zinc-300">
-              <h2 className="text-xl font-black tracking-tight">মিষ্টি মেলা সুইটস ও বেকারি</h2>
+              <h2 className="text-xl font-bold tracking-tight">মিষ্টি মেলা সুইটস ও বেকারি</h2>
               <p className="text-xs text-zinc-600">উন্নত মানের মিষ্টি ও কনফেকশনারি পণ্য বিক্রেতা</p>
               <div className="mt-2 inline-block px-3 py-1 bg-zinc-100 rounded-md font-mono text-xs font-bold">
                 অর্ডার নং: {order.orderNo}
@@ -124,7 +124,7 @@ export function OrderChallanSlipModal({ isOpen, onClose, order }: OrderChallanSl
                     <tr key={item.id || idx}>
                       <td className="py-2 px-3 font-medium text-zinc-900">
                         {item.productName}
-                        {item.sku && <span className="block text-[10px] text-zinc-400 font-mono">[{item.sku}]</span>}
+                        {item.sku && <span className="block text-xs text-zinc-400 font-mono">[{item.sku}]</span>}
                       </td>
                       <td className="py-2 px-2 text-center font-mono font-medium">
                         {item.quantity} {item.unit}
@@ -169,7 +169,7 @@ export function OrderChallanSlipModal({ isOpen, onClose, order }: OrderChallanSl
                   <MoneyText amount={order.advancePaid} />
                 </span>
               </div>
-              <div className="flex justify-between text-base font-black text-rose-700 pt-1 border-t">
+              <div className="flex justify-between text-base font-bold text-rose-700 pt-1 border-t">
                 <span>ডেলিভারির সময় প্রদেয় বাকি (Due on Delivery):</span>
                 <span className="font-mono">
                   <MoneyText amount={order.dueBalance} />
@@ -195,7 +195,7 @@ export function OrderChallanSlipModal({ isOpen, onClose, order }: OrderChallanSl
               </div>
             </div>
 
-            <p className="text-[10px] text-center text-zinc-400 pt-2 font-mono">
+            <p className="text-xs text-center text-zinc-400 pt-2 font-mono">
               সিস্টেম জেনারেটেড অর্ডার স্লিপ • মিষ্টি মেলা পিওএস
             </p>
           </div>

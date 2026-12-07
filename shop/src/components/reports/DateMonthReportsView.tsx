@@ -1310,7 +1310,7 @@ export const DateMonthReportsView: React.FC<DateMonthReportsViewProps> = ({
                           <tr key={st.userId} className="hover:bg-slate-50/70 transition-colors">
                             <td className="py-3 px-4 font-semibold text-slate-900">{st.name}</td>
                             <td className="py-3 px-3">
-                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-mono">
+                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-mono">
                                 {st.role}
                               </span>
                             </td>
@@ -1372,16 +1372,16 @@ export const DateMonthReportsView: React.FC<DateMonthReportsViewProps> = ({
                           const isPositive = m.quantityDelta > 0;
                           return (
                             <tr key={m.id} className="hover:bg-slate-50/70 transition-colors">
-                              <td className="py-3 px-4 text-slate-500 font-mono text-[11px]">
+                              <td className="py-3 px-4 text-slate-500 font-mono text-xs">
                                 {toBnDigits(m.createdAt.slice(0, 16).replace("T", " "))}
                               </td>
                               <td className="py-3 px-3">
                                 <span className="font-semibold text-slate-900 block">{m.productName}</span>
-                                <span className="text-[10px] text-slate-400 font-mono">{m.sku}</span>
+                                <span className="text-xs text-slate-400 font-mono">{m.sku}</span>
                               </td>
                               <td className="py-3 px-3">
                                 <span
-                                  className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
+                                  className={`px-2 py-0.5 rounded text-xs font-mono font-bold ${
                                     isPositive
                                       ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                       : "bg-rose-50 text-rose-700 border border-rose-200"

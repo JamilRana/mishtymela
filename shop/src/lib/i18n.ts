@@ -164,7 +164,7 @@ export const bnTranslations: TranslationDictionary = {
   goToPos: "পিওএস কাউন্টারে যান",
 
   // POS Terminal
-  searchProduct: "মিষ্টি অনুসন্ধান, SKU বা বারকোড স্ক্যান (F2)...",
+  searchProduct: "মিষ্টি অনুসন্ধান, SKU বা QR স্ক্যান (F2)...",
   allCategories: "সকল মিষ্টি",
   outOfStock: "স্টক নেই",
   inStock: "স্টকে আছে",
@@ -283,7 +283,7 @@ export const enTranslations: TranslationDictionary = {
   goToPos: "Go to POS Terminal",
 
   // POS Terminal
-  searchProduct: "Search product, SKU, or scan barcode (F2)...",
+  searchProduct: "Search product, SKU, or scan QR (F2)...",
   allCategories: "All Items",
   outOfStock: "Out of Stock",
   inStock: "in stock",

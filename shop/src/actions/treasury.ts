@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAuth, requireRole } from "@/lib/auth";
 import { handleAction } from "@/lib/action-handler";
-import { withDbRetry } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import {
   balancesAsOf,
   accountStatement,
@@ -120,6 +120,16 @@ export async function transferFundsAction(data: {
     async () => {
       const session = await requireRole(["ADMIN", "OWNER", "MANAGER"]);
       const orgId = session.organizationId;
+
+      // Money to or from the Owner account is a drawing or capital: owner and admin only.
+      if (session.role === "MANAGER") {
+        const ownerAccounts = await prisma.account.count({
+          where: { id: { in: [data.fromAccountId, data.toAccountId] }, organizationId: orgId, type: "OWNER" },
+        });
+        if (ownerAccounts > 0) {
+          throw new Error("Forbidden: Only the owner or an admin can move money to or from the Owner account.");
+        }
+      }
 
       const res = await transferFunds({
         orgId,

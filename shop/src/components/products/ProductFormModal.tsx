@@ -188,31 +188,31 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-white rounded-lg p-6 shadow-2xl border border-slate-200 z-50 animate-in zoom-in-95 focus:outline-none max-h-[90vh] overflow-y-auto">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-200">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg bg-[var(--sheet)] rounded-lg p-6 shadow-2xl border border-[var(--rule)] z-50 animate-in zoom-in-95 focus:outline-none max-h-[90vh] overflow-y-auto">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
             <div>
-              <Dialog.Title className="text-base font-semibold text-slate-900">
+              <Dialog.Title className="text-base font-semibold text-[var(--ink)]">
                 {product
                   ? (isBn ? "পণ্য সম্পাদনা" : "Edit Product")
                   : (isBn ? "নতুন পণ্য যোগ" : "Add New Product")}
               </Dialog.Title>
-              <Dialog.Description className="text-xs text-slate-500 mt-0.5">
+              <Dialog.Description className="text-xs text-[var(--ink-3)] mt-0.5">
                 {product
                   ? (isBn ? `SKU: ${product.sku} • তথ্য ও মূল্য পরিবর্তন করুন` : `SKU: ${product.sku} • Update details & pricing`)
                   : (isBn ? "নতুন মিষ্টি বা ইনভেন্টরি আইটেম তৈরি করুন" : "Create a sellable inventory item")}
               </Dialog.Description>
             </div>
             <Dialog.Close asChild>
-              <button className="text-slate-400 hover:text-slate-600 p-1 rounded">
+              <button className="text-[var(--ink-3)] hover:text-[var(--ink-2)] p-1 rounded">
                 <X className="w-4 h-4" />
               </button>
             </Dialog.Close>
           </div>
 
           {error && (
-            <div className="mt-4 p-3 bg-rose-50 border border-rose-200 rounded text-xs text-rose-700 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+            <div className="mt-4 p-3 bg-[var(--red-soft)] border border-[var(--red-soft)] rounded text-xs text-[var(--red)] flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-[var(--red)]" />
               <span>{error}</span>
             </div>
           )}
@@ -220,7 +220,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           <form onSubmit={handleSubmit} className="mt-4 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="sm:col-span-2">
-                <label className="font-medium text-slate-700 block mb-1">
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
                   Product Name *
                 </label>
                 <input
@@ -229,12 +229,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   placeholder="e.g. ছানার রসগোল্লা (Chhana Rasgulla 1kg)"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 />
               </div>
 
               <div>
-                <label className="font-medium text-slate-700 block mb-1">
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
                   SKU (Item Code) *
                 </label>
                 <input
@@ -243,25 +243,25 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   placeholder="e.g. SWT-RAS-01"
                   value={formData.sku}
                   onChange={(e) => setFormData({ ...formData, sku: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-mono"
                 />
               </div>
 
               <div>
-                <label className="font-medium text-slate-700 block mb-1">
-                  Barcode (EAN/UPC)
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
+                  QR code text (optional)
                 </label>
                 <input
                   type="text"
-                  placeholder="Optional or scan barcode"
+                  placeholder="Leave empty to use the SKU"
                   value={formData.barcode}
                   onChange={(e) => setFormData({ ...formData, barcode: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-mono"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="font-medium text-slate-700 block mb-1">
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
                   Product Image URL / মিষ্টির ছবি (Optional)
                 </label>
                 <input
@@ -269,17 +269,17 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   placeholder="e.g. /images/sweets/rasmalai.jpg or image link"
                   value={formData.imageUrl}
                   onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-mono text-xs"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-mono text-xs"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="font-medium text-slate-700">Category</label>
+                  <label className="font-medium text-[var(--ink-2)]">Category</label>
                   <button
                     type="button"
                     onClick={() => setShowQuickCategory(!showQuickCategory)}
-                    className="text-xs text-blue-600 hover:text-blue-700 font-semibold inline-flex items-center gap-0.5"
+                    className="text-xs text-[var(--accent)] hover:text-[var(--accent)] font-semibold inline-flex items-center gap-0.5"
                   >
                     <Plus className="w-3 h-3" />
                     <span>{showQuickCategory ? "Select Existing" : "Add New"}</span>
@@ -299,13 +299,13 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                           handleQuickCategoryCreate();
                         }
                       }}
-                      className="flex-1 px-3 py-1.5 bg-slate-50 border border-blue-400 rounded focus:bg-white focus:outline-none text-xs"
+                      className="flex-1 px-3 py-1.5 bg-[var(--well)] border border-blue-400 rounded focus:bg-[var(--sheet)] focus:outline-none text-xs"
                     />
                     <button
                       type="button"
                       disabled={isCreatingCategory || !quickCategoryName.trim()}
                       onClick={handleQuickCategoryCreate}
-                      className="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold disabled:opacity-50"
+                      className="px-2.5 py-1.5 bg-[var(--accent)] hover:opacity-90 text-white rounded text-xs font-semibold disabled:opacity-50"
                     >
                       {isCreatingCategory ? "Adding..." : "Add"}
                     </button>
@@ -314,7 +314,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <select
                     value={formData.categoryId}
                     onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                    className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                   >
                     <option value="">Uncategorized</option>
                     {localCategories.map((c) => (
@@ -327,7 +327,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               </div>
 
               <div>
-                <label className="font-medium text-slate-700 block mb-1">
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
                   Item Type / ধরন *
                 </label>
                 <select
@@ -342,7 +342,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       sellingPrice: isSellable ? formData.sellingPrice : "0",
                     });
                   }}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 font-medium"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] font-medium"
                 >
                   <option value="RETAIL">Retail Item / বিক্রয়যোগ্য মিষ্টি ও পণ্য (Sellable at POS)</option>
                   <option value="PACKAGING">Packaging Box / মিষ্টির প্যাকেট ও বক্স (Not for standalone sale)</option>
@@ -356,19 +356,19 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   id="isSellable"
                   checked={formData.isSellable}
                   onChange={(e) => setFormData({ ...formData, isSellable: e.target.checked })}
-                  className="w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500"
+                  className="w-4 h-4 text-[var(--accent)] rounded border-[var(--rule-strong)] focus:ring-[var(--accent)]"
                 />
-                <label htmlFor="isSellable" className="font-medium text-slate-700 text-xs cursor-pointer select-none">
+                <label htmlFor="isSellable" className="font-medium text-[var(--ink-2)] text-xs cursor-pointer select-none">
                   Available at POS (পিওএস কাউন্টারে সরাসরি বিক্রয়যোগ্য)
                 </label>
               </div>
 
               <div>
-                <label className="font-medium text-slate-700 block mb-1">Unit of Measure</label>
+                <label className="font-medium text-[var(--ink-2)] block mb-1">Unit of Measure</label>
                 <select
                   value={formData.unit}
                   onChange={(e) => setFormData({ ...formData, unit: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
                 >
                   <option value="pcs">pcs (Piece)</option>
                   <option value="kg">kg (Kilogram)</option>
@@ -379,7 +379,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               </div>
 
               <div>
-                <label className="font-medium text-slate-700 block mb-1">
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
                   Selling Price (৳) *
                 </label>
                 <input
@@ -390,12 +390,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   placeholder="0.00"
                   value={formData.sellingPrice}
                   onChange={(e) => setFormData({ ...formData, sellingPrice: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 tabular-nums font-semibold"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] tabular-nums font-semibold"
                 />
               </div>
 
               <div>
-                <label className="font-medium text-slate-700 block mb-1">
+                <label className="font-medium text-[var(--ink-2)] block mb-1">
                   Reorder Level (Alert threshold)
                 </label>
                 <input
@@ -404,38 +404,38 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   placeholder="5"
                   value={formData.reorderLevel}
                   onChange={(e) => setFormData({ ...formData, reorderLevel: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 tabular-nums"
+                  className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] tabular-nums"
                 />
               </div>
             </div>
 
             {/* In Edit mode, show current stock info; in Create mode, allow opening stock */}
             {product ? (
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-md flex items-center justify-between text-xs">
-                <span className="text-slate-600 font-medium">Current Stock / বর্তমান মজুদ:</span>
-                <span className="font-bold text-slate-900 font-mono">
+              <div className="p-3 bg-[var(--well)] border border-[var(--rule)] rounded-md flex items-center justify-between text-xs">
+                <span className="text-[var(--ink-2)] font-medium">Current Stock / বর্তমান মজুদ:</span>
+                <span className="font-bold text-[var(--ink)] font-mono">
                   {product.stockQty} {product.unit} (Avg Cost: ৳{product.avgCost.toFixed(2)})
                 </span>
               </div>
             ) : (
-              <div className="pt-3 border-t border-slate-100">
-                <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider block mb-2">
+              <div className="pt-3 border-t border-[var(--rule)]">
+                <span className="text-xs font-semibold text-[var(--ink-2)] block mb-2">
                   Opening Stock Balance (Optional)
                 </span>
                 <div className="grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="font-medium text-slate-700 block mb-1">Opening Quantity</label>
+                    <label className="font-medium text-[var(--ink-2)] block mb-1">Opening Quantity</label>
                     <input
                       type="number"
                       min="0"
                       placeholder="0"
                       value={formData.openingStock}
                       onChange={(e) => setFormData({ ...formData, openingStock: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 tabular-nums"
+                      className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] tabular-nums"
                     />
                   </div>
                   <div>
-                    <label className="font-medium text-slate-700 block mb-1">
+                    <label className="font-medium text-[var(--ink-2)] block mb-1">
                       Cost per Unit (৳)
                     </label>
                     <input
@@ -445,25 +445,25 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       placeholder="0.00"
                       value={formData.openingCost}
                       onChange={(e) => setFormData({ ...formData, openingCost: e.target.value })}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 tabular-nums"
+                      className="w-full px-3 py-2 bg-[var(--well)] border border-[var(--rule)] rounded focus:bg-[var(--sheet)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)] tabular-nums"
                     />
                   </div>
                 </div>
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <div className="flex justify-end gap-2 pt-3 border-t border-[var(--rule)]">
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="px-4 py-2 border border-slate-200 rounded text-xs font-medium text-slate-600 hover:bg-slate-50"
+                className="px-4 py-2 border border-[var(--rule)] rounded text-xs font-medium text-[var(--ink-2)] hover:bg-[var(--well)]"
               >
                 {isBn ? "বাতিল" : "Cancel"}
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-semibold shadow-xs disabled:opacity-50"
+                className="px-4 py-2 bg-[var(--accent)] hover:opacity-90 text-white rounded text-xs font-semibold disabled:opacity-50"
               >
                 {isSubmitting
                   ? (isBn ? "সংরক্ষণ হচ্ছে..." : "Saving...")

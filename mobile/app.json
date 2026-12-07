@@ -11,15 +11,29 @@
         "android.permission.BLUETOOTH",
         "android.permission.BLUETOOTH_ADMIN",
         "android.permission.BLUETOOTH_CONNECT",
-        "android.permission.BLUETOOTH_SCAN",
-        "android.permission.CAMERA",
-        "android.permission.RECEIVE_BOOT_COMPLETED"
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.CAMERA"
       ]
     },
     "plugins": [
+      "./plugins/withWorkManagerProguard",
       "expo-sqlite",
       "expo-secure-store",
-      "expo-asset"
-    ]
+      "expo-asset",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "QR কোড স্ক্যান করতে ক্যামেরা ব্যবহার করা হবে।",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b381d7b7-7421-469e-8345-abf1931f7a71"
+      }
+    },
+    "owner": "jamilrana"
   }
 }

@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", gap: 8, borderTopWidth: 1, borderColor: COLORS.rule, paddingTop: 10 },
   actBtn: {
     flex: 1,
-    height: 36,
+    height: 44,
     borderRadius: 8,
     backgroundColor: COLORS.well,
     alignItems: "center",

@@ -179,12 +179,12 @@ export function NewOrderModal({
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 animate-in fade-in" />
-        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-2xl bg-card p-6 shadow-2xl border max-h-[92vh] overflow-y-auto">
+        <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 z-50 animate-in fade-in" />
+        <Dialog.Content className="fixed left-[50%] top-[50%] z-50 w-full max-w-2xl translate-x-[-50%] translate-y-[-50%] rounded-[var(--r)] bg-card p-6 shadow-2xl border max-h-[92vh] overflow-y-auto">
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-[var(--r-sm)] bg-amber-500/10 text-[var(--amber)] flex items-center justify-center font-bold">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
@@ -300,7 +300,7 @@ export function NewOrderModal({
                 <button
                   type="button"
                   onClick={handleAddItem}
-                  className="inline-flex items-center gap-1 text-[11px] bg-primary text-primary-foreground px-2 py-1 rounded hover:bg-primary/90"
+                  className="inline-flex items-center gap-1 text-xs bg-primary text-primary-foreground px-2 py-1 rounded hover:bg-primary/90"
                 >
                   <Plus className="w-3 h-3" /> আইটেম যোগ করুন
                 </button>
@@ -405,7 +405,7 @@ export function NewOrderModal({
                     step="any"
                     value={advancePaid}
                     onChange={(e) => setAdvancePaid(parseFloat(e.target.value) || 0)}
-                    className="w-full px-2 py-1 border rounded font-mono font-bold text-emerald-600 bg-background"
+                    className="w-full px-2 py-1 border rounded font-mono font-bold text-[var(--green)] bg-background"
                   />
                 </div>
 
@@ -428,7 +428,7 @@ export function NewOrderModal({
                 )}
               </div>
 
-              <div className="flex justify-between items-center font-bold text-rose-600 pt-1 border-t">
+              <div className="flex justify-between items-center font-bold text-[var(--red)] pt-1 border-t">
                 <span>ডেলিভারির সময় প্রদেয় বাকি (Due at Delivery):</span>
                 <span className="font-mono text-sm">
                   <MoneyText amount={dueBalance} />

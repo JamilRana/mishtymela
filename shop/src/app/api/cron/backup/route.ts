@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { put, list, del } from "@vercel/blob";
+import { encryptBackup, hasBackupKey } from "@/lib/backup-crypto";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // 60 seconds max execution time for Vercel Serverless
@@ -10,7 +11,7 @@ export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");
   const cronSecret = process.env.CRON_SECRET;
 
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized: Invalid cron secret" }, { status: 401 });
   }
 
@@ -77,9 +78,12 @@ export async function GET(req: NextRequest) {
       prisma.payrollRecord.findMany({ where: { organizationId: orgId } }),
     ]);
 
+    // Password hashes never leave the database, not even in backups.
+    const safeUsers = users.map(({ passwordHash: _ph, ...u }) => u);
+
     const timestamp = new Date().toISOString();
     const dateFormatted = timestamp.slice(0, 10);
-    const filename = `backups/daily/mishtymela-daily-${dateFormatted}.json`;
+    const filename = `backups/daily/mishtymela-daily-${dateFormatted}.json.enc`;
 
     const counts = {
       products: products.length,
@@ -103,7 +107,7 @@ export async function GET(req: NextRequest) {
       },
       data: {
         organization: org,
-        users,
+        users: safeUsers,
         categories,
         brands,
         units,
@@ -139,9 +143,13 @@ export async function GET(req: NextRequest) {
 
     // 4. Upload to Vercel Blob Storage if configured
     if (process.env.BLOB_READ_WRITE_TOKEN) {
-      const blob = await put(filename, jsonString, {
-        access: "public",
-        contentType: "application/json",
+      if (!hasBackupKey()) {
+        throw new Error("BACKUP_ENCRYPTION_KEY is missing or invalid: refusing to upload an unencrypted backup.");
+      }
+      const blob = await put(filename, encryptBackup(jsonString), {
+        access: "public", // the file is AES-256-GCM encrypted; the key stays on the server
+        contentType: "application/octet-stream",
+        addRandomSuffix: true,
       });
       blobUrl = blob.url;
 
