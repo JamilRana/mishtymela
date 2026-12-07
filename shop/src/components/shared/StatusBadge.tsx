@@ -20,61 +20,52 @@ interface StatusBadgeProps {
 
 const BADGE_CONFIG: Record<
   BadgeType,
-  { defaultLabel: string; bg: string; text: string; border: string }
+  { defaultLabel: string; bg: string; text: string }
 > = {
   completed: {
     defaultLabel: "Completed",
-    bg: "bg-[var(--green-soft)]",
-    text: "text-[var(--green)]",
-    border: "border-[var(--green-soft)]",
+    bg: "bg-success-light",
+    text: "text-success-foreground",
   },
   void: {
     defaultLabel: "Void",
-    bg: "bg-[var(--well)]",
-    text: "text-[var(--ink-3)] line-through",
-    border: "border-[var(--rule-strong)]",
+    bg: "bg-muted",
+    text: "text-muted-foreground line-through",
   },
   paid: {
     defaultLabel: "Paid",
-    bg: "bg-[var(--green-soft)]",
-    text: "text-[var(--green)]",
-    border: "border-[var(--green-soft)]",
+    bg: "bg-success-light",
+    text: "text-success-foreground",
   },
   due: {
     defaultLabel: "Due",
-    bg: "bg-[var(--amber-soft)]",
-    text: "text-[var(--amber)]",
-    border: "border-[var(--amber-soft)]",
+    bg: "bg-warning-light",
+    text: "text-warning-foreground",
   },
   in_stock: {
     defaultLabel: "In Stock",
-    bg: "bg-[var(--green-soft)]",
-    text: "text-[var(--green)]",
-    border: "border-[var(--green-soft)]",
+    bg: "bg-success-light",
+    text: "text-success-foreground",
   },
   low_stock: {
     defaultLabel: "Low Stock",
-    bg: "bg-[var(--amber-soft)]",
-    text: "text-[var(--amber)]",
-    border: "border-[var(--amber-soft)]",
+    bg: "bg-warning-light",
+    text: "text-warning-foreground",
   },
   out_of_stock: {
     defaultLabel: "Out of Stock",
-    bg: "bg-[var(--red-soft)]",
-    text: "text-[var(--red)]",
-    border: "border-[var(--red-soft)]",
+    bg: "bg-danger-light",
+    text: "text-danger-foreground",
   },
   income: {
     defaultLabel: "Income",
-    bg: "bg-[var(--accent-soft)]",
-    text: "text-[var(--accent)]",
-    border: "border-blue-200",
+    bg: "bg-success-light",
+    text: "text-success-foreground",
   },
   expense: {
     defaultLabel: "Expense",
-    bg: "bg-[var(--well)]",
-    text: "text-[var(--ink-2)]",
-    border: "border-[var(--rule)]",
+    bg: "bg-muted",
+    text: "text-foreground",
   },
 };
 
@@ -89,14 +80,13 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border",
+        "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold",
         conf.bg,
         conf.text,
-        conf.border,
         className
       )}
     >
-      <span className="w-1.5 h-1.5 rounded-full mr-1.5 bg-current opacity-75" />
+      <span className="w-1.5 h-1.5 rounded-full mr-1.5 bg-current opacity-80" />
       {label ?? conf.defaultLabel}
     </span>
   );

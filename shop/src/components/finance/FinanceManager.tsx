@@ -533,10 +533,10 @@ export const FinanceManager: React.FC<FinanceManagerProps> = ({
       {isPending ? (
         <TableSkeleton rows={6} cols={8} />
       ) : (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md overflow-x-auto">
+        <div className="bg-surface border border-border rounded-card overflow-x-auto shadow-card">
           <table className="w-full min-w-[850px] text-left text-xs">
             <thead>
-              <tr className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] text-xs font-semibold">
+              <tr className="bg-lilac-table border-b border-border text-foreground text-xs font-semibold">
                 <th className="py-3 px-4">{isBn ? "তারিখ ও সময়" : "Date & Time"}</th>
                 <th className="py-3 px-4">{isBn ? "অ্যাকাউন্ট" : "Account"}</th>
                 <th className="py-3 px-4">{isBn ? "ক্যাটেগরি / খাত" : "Category / Origin"}</th>

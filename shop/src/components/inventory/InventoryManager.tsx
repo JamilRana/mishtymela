@@ -237,10 +237,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* TAB 1: Stock Levels */}
       {activeTab === "levels" && (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md overflow-x-auto">
+        <div className="bg-surface border border-border rounded-card overflow-x-auto shadow-card">
           <table className="w-full min-w-[700px] text-left text-xs">
             <thead>
-              <tr className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] text-xs font-semibold">
+              <tr className="bg-lilac-table border-b border-border text-foreground text-xs font-semibold">
                 <th className="py-3 px-4">{language === "bn" ? "পণ্য ও SKU" : "Item & SKU"}</th>
                 <th className="py-3 px-4 text-right">{language === "bn" ? "মজুদ পরিমাণ" : "Stock Qty"}</th>
                 <th className="py-3 px-4 text-right">{language === "bn" ? "একক গড় খরচ" : "Avg Unit Cost"}</th>
@@ -341,10 +341,10 @@ export const InventoryManager: React.FC<InventoryManagerProps> = ({
 
       {/* TAB 2: Movements Ledger */}
       {activeTab === "ledger" && (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md overflow-x-auto">
+        <div className="bg-surface border border-border rounded-card overflow-x-auto shadow-card">
           <table className="w-full min-w-[780px] text-left text-xs">
             <thead>
-              <tr className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] text-xs font-semibold">
+              <tr className="bg-lilac-table border-b border-border text-foreground text-xs font-semibold">
                 <th className="py-3 px-4">{language === "bn" ? "তারিখ ও সময়" : "Date & Time"}</th>
                 <th className="py-3 px-4">{language === "bn" ? "পণ্য ও SKU" : "Item & SKU"}</th>
                 <th className="py-3 px-4">{language === "bn" ? "মুভমেন্টের ধরন" : "Movement Type"}</th>

@@ -65,8 +65,8 @@ export const TodayView: React.FC<{ data: Data }> = ({ data }) => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[var(--rule)]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--green-soft)] text-[var(--green)] border border-[var(--green-soft)]/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success-light text-success">
+              <span className="w-1.5 h-1.5 rounded-full bg-success" />
               {bn ? "লাইভ কাউন্টার" : "Live Terminal"}
             </span>
             <span className="text-xs text-[var(--ink-3)] font-mono" suppressHydrationWarning>
@@ -188,7 +188,7 @@ export const TodayView: React.FC<{ data: Data }> = ({ data }) => {
               </span>
               <Link
                 href="/inventory"
-                className="text-xs font-bold text-[var(--accent)] hover:text-[var(--accent)] inline-flex items-center"
+                className="text-xs font-semibold text-primary underline underline-offset-2 hover:opacity-80 inline-flex items-center gap-0.5"
               >
                 {bn ? "মজুদ" : "View"}
                 <ChevronRight className="w-3 h-3" />
@@ -216,7 +216,7 @@ export const TodayView: React.FC<{ data: Data }> = ({ data }) => {
               </span>
               <Link
                 href="/finance"
-                className="text-xs font-bold text-[var(--ink-2)] hover:text-[var(--ink)] inline-flex items-center"
+                className="text-xs font-semibold text-primary underline underline-offset-2 hover:opacity-80 inline-flex items-center gap-0.5"
               >
                 {bn ? "খতিয়ান" : "Ledger"}
                 <ChevronRight className="w-3 h-3" />
@@ -359,7 +359,7 @@ export const TodayView: React.FC<{ data: Data }> = ({ data }) => {
                   className="p-3.5 flex items-center justify-between gap-3 hover:bg-[var(--well)]/70 transition-colors"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                    <span className="w-2 h-2 rounded-full bg-success" />
                     <span className="text-xs font-bold text-[var(--ink)]">{acc.name}</span>
                   </div>
                   <span className="text-sm font-bold text-[var(--ink)] tabular-nums">

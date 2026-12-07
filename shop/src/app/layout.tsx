@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#1e293b",
+  themeColor: "#2A1E3B",
 };
 
 export const metadata: Metadata = {
@@ -20,15 +33,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" suppressHydrationWarning>
+    <html lang="bn" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem("bramble-theme");var p=window.matchMedia("(prefers-color-scheme: dark)").matches;var t=s==="dark"||(!s&&p)?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})()`,
+            __html: `(function(){try{var s=localStorage.getItem("bramble-theme");var t=s==="dark"?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})()`,
           }}
         />
       </head>
-      <body className="antialiased bg-[var(--bg)] text-[var(--ink)] min-h-screen selection:bg-[var(--accent-soft)] selection:text-[var(--ink)]">
+      <body className="antialiased bg-background text-foreground min-h-screen selection:bg-lilac selection:text-plum">
         {children}
       </body>
     </html>

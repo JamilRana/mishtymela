@@ -21,6 +21,7 @@ import {
 import { MoneyText } from "@/components/shared/MoneyText";
 import { DateTimeText } from "@/components/shared/DateTimeText";
 import { Pagination } from "@/components/shared/Pagination";
+import { ResponsiveDataTable } from "@/components/shared/ResponsiveDataTable";
 import { OrderStatus } from "@prisma/client";
 import { NewOrderModal } from "./NewOrderModal";
 import { OrderDetailModal } from "./OrderDetailModal";
@@ -339,140 +340,177 @@ export function OrderManager({
         </div>
       </div>
 
-      {/* Orders Table */}
-      <div className="border rounded-[var(--r-sm)] bg-card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left">
-            <thead className="bg-muted/50 border-b text-muted-foreground font-semibold">
-              <tr>
-                <th className="py-3 px-3">অর্ডার নং</th>
-                <th className="py-3 px-3">গ্রাহক</th>
-                <th className="py-3 px-3">ডেলিভারির তারিখ</th>
-                <th className="py-3 px-3">পণ্য বিবরণী</th>
-                <th className="py-3 px-3 text-right">মোট বিল</th>
-                <th className="py-3 px-3 text-right">অগ্রিম / বাকি</th>
-                <th className="py-3 px-3 text-center">স্ট্যাটাস</th>
-                <th className="py-3 px-3 text-right">অ্যাকশন</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {orders.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-12 text-center text-muted-foreground">
-                    <Sparkles className="w-8 h-8 mx-auto mb-2 opacity-30" />
-                    কোন অর্ডার পাওয়া যায়নি।
-                  </td>
-                </tr>
-              ) : (
-                orders.map((o) => {
-                  const badge = STATUS_BADGES[o.status] || STATUS_BADGES.PENDING;
-                  return (
-                    <tr key={o.id} className="hover:bg-muted/30 transition-colors">
-                      <td className="py-3 px-3">
-                        <span className="font-mono font-bold text-foreground block">
-                          {o.orderNo}
-                        </span>
-                        <span className="text-xs text-muted-foreground font-mono">
-                          <DateTimeText date={o.createdAt} showTime={false} />
-                        </span>
-                      </td>
-
-                      <td className="py-3 px-3">
-                        <span className="font-semibold text-foreground block">
-                          {o.customerName}
-                        </span>
-                        <span className="text-xs text-muted-foreground flex items-center gap-1 font-mono">
-                          <Phone className="w-3 h-3 text-muted-foreground/60" />
-                          {o.customerPhone}
-                        </span>
-                      </td>
-
-                      <td className="py-3 px-3">
-                        <div className="flex flex-col gap-0.5">
-                          <span className="font-semibold text-foreground flex items-center gap-1 font-mono">
-                            <Calendar className="w-3 h-3 text-muted-foreground" />
-                            <DateTimeText date={o.deliveryDate} showTime={false} />
-                          </span>
-                          {getDeliveryUrgency(o.deliveryDate, o.status)}
-                        </div>
-                      </td>
-
-                      <td className="py-3 px-3 max-w-[200px]">
-                        <span className="line-clamp-1 font-medium text-foreground">
-                          {o.items.map((i) => `${i.productName} (${i.quantity} ${i.unit})`).join(", ")}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          {o.itemCount} টি পণ্য তালিকাভুক্ত
-                        </span>
-                      </td>
-
-                      <td className="py-3 px-3 text-right font-mono font-bold text-foreground">
-                        <MoneyText amount={o.total} />
-                      </td>
-
-                      <td className="py-3 px-3 text-right font-mono">
-                        <span className="text-[var(--green)] block">
-                          অগ্রিম: <MoneyText amount={o.advancePaid} />
-                        </span>
-                        {o.dueBalance > 0 ? (
-                          <span className="text-[var(--red)] font-semibold block">
-                            বাকি: <MoneyText amount={o.dueBalance} />
-                          </span>
-                        ) : (
-                          <span className="text-muted-foreground text-xs block">
-                            পরিশোধিত
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="py-3 px-3 text-center">
-                        <span
-                          className={`inline-block px-2 py-0.5 rounded text-xs font-medium border ${badge.bg} ${badge.text}`}
-                        >
-                          {badge.labelBn}
-                        </span>
-                      </td>
-
-                      <td className="py-3 px-3 text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <button
-                            onClick={() => setChallanOrder(o)}
-                            title="চালান স্লিপ প্রিন্ট"
-                            className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted rounded"
-                          >
-                            <Printer className="w-3.5 h-3.5" />
-                          </button>
-
-                          <button
-                            onClick={() => setDetailOrder(o)}
-                            title="বিস্তারিত দেখুন"
-                            className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted rounded"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </button>
-
-                          {o.status === "READY" && (
-                            <button
-                              onClick={() => setDeliveryOrder(o)}
-                              title="ডেলিভারি সম্পন্ন করুন"
-                              className="px-2 py-1 text-xs bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700 flex items-center gap-1"
-                            >
-                              <Truck className="w-3 h-3" />
-                              ডেলিভারি
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+      {/* Orders Table (Desktop) / Stacked Cards (Mobile) */}
+      <div className="space-y-3">
+        <ResponsiveDataTable
+          rows={orders}
+          emptyText="কোন অর্ডার পাওয়া যায়নি।"
+          columns={[
+            {
+              header: "অর্ডার নং",
+              accessor: (o) => (
+                <div>
+                  <span className="font-mono font-bold text-foreground block">{o.orderNo}</span>
+                  <span className="text-xs text-muted-foreground font-mono">
+                    <DateTimeText date={o.createdAt} showTime={false} />
+                  </span>
+                </div>
+              ),
+            },
+            {
+              header: "গ্রাহক",
+              accessor: (o) => (
+                <div>
+                  <span className="font-semibold text-foreground block">{o.customerName}</span>
+                  <span className="text-xs text-muted-foreground flex items-center gap-1 font-mono">
+                    <Phone className="w-3 h-3 text-muted-foreground/60" />
+                    {o.customerPhone}
+                  </span>
+                </div>
+              ),
+            },
+            {
+              header: "ডেলিভারির তারিখ",
+              accessor: (o) => (
+                <div className="flex flex-col gap-0.5">
+                  <span className="font-semibold text-foreground flex items-center gap-1 font-mono">
+                    <Calendar className="w-3 h-3 text-muted-foreground" />
+                    <DateTimeText date={o.deliveryDate} showTime={false} />
+                  </span>
+                  {getDeliveryUrgency(o.deliveryDate, o.status)}
+                </div>
+              ),
+            },
+            {
+              header: "পণ্য বিবরণী",
+              className: "max-w-[200px]",
+              accessor: (o) => (
+                <div>
+                  <span className="line-clamp-1 font-medium text-foreground">
+                    {o.items.map((i) => `${i.productName} (${i.quantity} ${i.unit})`).join(", ")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {o.itemCount} টি পণ্য তালিকাভুক্ত
+                  </span>
+                </div>
+              ),
+            },
+            {
+              header: "মোট বিল",
+              headerClassName: "text-right",
+              className: "text-right font-mono font-bold text-foreground",
+              accessor: (o) => <MoneyText amount={o.total} />,
+            },
+            {
+              header: "অগ্রিম / বাকি",
+              headerClassName: "text-right",
+              className: "text-right font-mono",
+              accessor: (o) => (
+                <div>
+                  <span className="text-success block">
+                    অগ্রিম: <MoneyText amount={o.advancePaid} />
+                  </span>
+                  {o.dueBalance > 0 ? (
+                    <span className="text-danger font-semibold block">
+                      বাকি: <MoneyText amount={o.dueBalance} />
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground text-xs block">পরিশোধিত</span>
+                  )}
+                </div>
+              ),
+            },
+            {
+              header: "স্ট্যাটাস",
+              headerClassName: "text-center",
+              className: "text-center",
+              accessor: (o) => {
+                const badge = STATUS_BADGES[o.status] || STATUS_BADGES.PENDING;
+                return (
+                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.bg} ${badge.text}`}>
+                    {badge.labelBn}
+                  </span>
+                );
+              },
+            },
+            {
+              header: "অ্যাকশন",
+              headerClassName: "text-right",
+              className: "text-right",
+              accessor: (o) => (
+                <div className="flex items-center justify-end gap-1">
+                  <button
+                    onClick={() => setChallanOrder(o)}
+                    title="চালান স্লিপ প্রিন্ট"
+                    className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted rounded"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    onClick={() => setDetailOrder(o)}
+                    title="বিস্তারিত দেখুন"
+                    className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted rounded"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                  </button>
+                  {o.status === "READY" && (
+                    <button
+                      onClick={() => setDeliveryOrder(o)}
+                      title="ডেলিভারি সম্পন্ন করুন"
+                      className="px-2 py-1 text-xs bg-success text-white rounded font-medium hover:opacity-90 flex items-center gap-1"
+                    >
+                      <Truck className="w-3 h-3" />
+                      ডেলিভারি
+                    </button>
+                  )}
+                </div>
+              ),
+            },
+          ]}
+          mobileLayout={(o) => {
+            const badge = STATUS_BADGES[o.status] || STATUS_BADGES.PENDING;
+            return (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-sm font-bold text-foreground">{o.orderNo}</span>
+                  <span className="text-xs text-muted-foreground font-mono">
+                    <DateTimeText date={o.deliveryDate} showTime={false} />
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span className="font-semibold text-foreground">{o.customerName}</span>
+                  <span className="font-mono">{o.customerPhone}</span>
+                </div>
+                <div className="pt-2 border-t border-border/70 flex items-center justify-between gap-2">
+                  <div>
+                    <span className="text-base font-bold text-foreground tabular-nums">
+                      <MoneyText amount={o.total} />
+                    </span>
+                    {o.dueBalance > 0 && (
+                      <span className="ml-2 text-xs font-semibold text-danger">
+                        বাকি: <MoneyText amount={o.dueBalance} />
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge.bg} ${badge.text}`}>
+                      {badge.labelBn}
+                    </span>
+                    <button
+                      onClick={() => setDetailOrder(o)}
+                      className="p-1.5 text-muted-foreground hover:text-foreground rounded"
+                    >
+                      <Eye className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          }}
+        />
 
         {totalPages > 1 && (
-          <div className="p-3 border-t">
+          <div className="bg-surface border border-border rounded-card p-3 shadow-card">
             <Pagination
               currentPage={page}
               totalItems={totalCount}

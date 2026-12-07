@@ -22,6 +22,7 @@ import {
 import { MoneyText, formatMoney } from "@/components/shared/MoneyText";
 import { DateTimeText, formatDhakaDate } from "@/components/shared/DateTimeText";
 import { StatusBadge } from "@/components/shared/StatusBadge";
+import { ResponsiveDataTable } from "@/components/shared/ResponsiveDataTable";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { Pagination } from "@/components/shared/Pagination";
 import { TableSkeleton } from "@/components/shared/Skeleton";
@@ -494,100 +495,135 @@ export const SalesManager: React.FC<SalesManagerProps> = ({
         </div>
       </div>
 
-      {/* Invoices Table or Skeleton */}
-      {isPending ? (
-        <TableSkeleton rows={8} cols={8} />
-      ) : (
-        <div className="bg-[var(--sheet)] border border-[var(--rule)] rounded-md overflow-x-auto">
-          <table className="w-full min-w-[780px] text-left text-xs">
-            <thead>
-              <tr className="bg-[var(--well)] border-b border-[var(--rule)] text-[var(--ink-2)] text-xs font-semibold">
-                <th className="py-3 px-4">{t("invoiceNo")}</th>
-                <th className="py-3 px-4">{t("date")}</th>
-                <th className="py-3 px-4">{t("customer")}</th>
-                <th className="py-3 px-4 text-right">{t("total")}</th>
-                <th className="py-3 px-4 text-right">{t("paid")}</th>
-                <th className="py-3 px-4 text-right">{t("due")}</th>
-                <th className="py-3 px-4 text-center">{t("status")}</th>
-                <th className="py-3 px-4 text-right">{t("actions")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--rule)]">
-              {paginatedSales.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-12 text-center text-[var(--ink-3)]">
-                  <Receipt className="w-8 h-8 mx-auto mb-2 text-[var(--ink-3)] stroke-1" />
-                  {language === "bn" ? "কোন বিক্রয় পাওয়া যায়নি।" : "No sales invoices recorded yet."}
-                </td>
-              </tr>
-            ) : (
-              paginatedSales.map((s) => (
-                <tr
-                  key={s.id}
-                  onClick={() => setSelectedSale(s)}
-                  className="hover:bg-[var(--well)]/70 transition-colors cursor-pointer"
+      {/* Invoices Table (Desktop) / Stacked Cards (Mobile) */}
+      <div className="space-y-3">
+        <ResponsiveDataTable
+          loading={isPending}
+          rows={paginatedSales}
+          onRowClick={(s) => setSelectedSale(s)}
+          emptyText={
+            language === "bn"
+              ? "কোন বিক্রয় পাওয়া যায়নি।"
+              : "No sales invoices recorded yet."
+          }
+          columns={[
+            {
+              header: t("invoiceNo"),
+              className: "font-mono font-bold text-terra",
+              accessor: (s) => (language === "bn" ? toBnDigits(s.invoiceNo) : s.invoiceNo),
+            },
+            {
+              header: t("date"),
+              accessor: (s) => <DateTimeText date={s.createdAt} lang={language} />,
+            },
+            {
+              header: t("customer"),
+              className: "font-medium text-foreground",
+              accessor: (s) => s.customerName,
+            },
+            {
+              header: t("total"),
+              headerClassName: "text-right",
+              className: "text-right font-bold text-foreground",
+              accessor: (s) => <MoneyText amount={s.total} lang={language} />,
+            },
+            {
+              header: t("paid"),
+              headerClassName: "text-right",
+              className: "text-right font-semibold text-muted-foreground",
+              accessor: (s) => <MoneyText amount={s.paid} lang={language} />,
+            },
+            {
+              header: t("due"),
+              headerClassName: "text-right",
+              className: "text-right font-bold",
+              accessor: (s) =>
+                s.due > 0 ? (
+                  <MoneyText amount={s.due} className="text-warning" lang={language} />
+                ) : (
+                  <span className="text-muted-foreground font-normal">
+                    {language === "bn" ? "৳ ০.০০" : "৳ 0.00"}
+                  </span>
+                ),
+            },
+            {
+              header: t("status"),
+              headerClassName: "text-center",
+              className: "text-center",
+              accessor: (s) =>
+                s.status === "VOID" ? (
+                  <StatusBadge type="void" />
+                ) : s.due > 0 ? (
+                  <StatusBadge type="due" />
+                ) : (
+                  <StatusBadge type="completed" />
+                ),
+            },
+            {
+              header: t("actions"),
+              headerClassName: "text-right",
+              className: "text-right",
+              accessor: (s) => (
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedSale(s);
+                  }}
+                  className="px-2.5 py-1 text-xs text-primary underline underline-offset-2 hover:opacity-80 rounded font-semibold"
                 >
-                  <td className="py-3 px-4 font-mono font-bold text-[var(--accent)]">
-                    {language === "bn" ? toBnDigits(s.invoiceNo) : s.invoiceNo}
-                  </td>
-                  <td className="py-3 px-4">
-                    <DateTimeText date={s.createdAt} lang={language} />
-                  </td>
-                  <td className="py-3 px-4 font-medium text-[var(--ink)]">
-                    {s.customerName}
-                  </td>
-                  <td className="py-3 px-4 text-right font-bold text-[var(--ink)]">
+                  {language === "bn" ? "রশিদ দেখুন" : "View"}
+                </button>
+              ),
+            },
+          ]}
+          mobileLayout={(s) => (
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-sm font-bold text-foreground">
+                  {language === "bn" ? toBnDigits(s.invoiceNo) : s.invoiceNo}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  <DateTimeText date={s.createdAt} lang={language} />
+                </span>
+              </div>
+              <div className="text-sm font-medium text-muted-foreground">
+                {s.customerName}
+              </div>
+              <div className="pt-2 border-t border-border/70 flex items-center justify-between gap-2">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-base font-bold text-foreground tabular-nums">
                     <MoneyText amount={s.total} lang={language} />
-                  </td>
-                  <td className="py-3 px-4 text-right font-semibold text-[var(--ink-2)]">
-                    <MoneyText amount={s.paid} lang={language} />
-                  </td>
-                  <td className="py-3 px-4 text-right font-bold">
-                    {s.due > 0 ? (
-                      <MoneyText amount={s.due} className="text-[var(--amber)]" lang={language} />
-                    ) : (
-                      <span className="text-[var(--ink-3)] font-normal">
-                        {language === "bn" ? "৳ ০.০০" : "৳ 0.00"}
-                      </span>
-                    )}
-                  </td>
-                  <td className="py-3 px-4 text-center">
-                    {s.status === "VOID" ? (
-                      <StatusBadge type="void" />
-                    ) : s.due > 0 ? (
-                      <StatusBadge type="due" />
-                    ) : (
-                      <StatusBadge type="completed" />
-                    )}
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedSale(s);
-                      }}
-                      className="px-2 py-1 text-xs text-[var(--accent)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] rounded font-semibold"
-                    >
-                      {language === "bn" ? "রশিদ দেখুন" : "View"}
-                    </button>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+                  </span>
+                  {s.due > 0 && (
+                    <span className="text-xs font-semibold text-warning">
+                      ({language === "bn" ? "বাকি" : "Due"}: <MoneyText amount={s.due} lang={language} />)
+                    </span>
+                  )}
+                </div>
+                {s.status === "VOID" ? (
+                  <StatusBadge type="void" />
+                ) : s.due > 0 ? (
+                  <StatusBadge type="due" />
+                ) : (
+                  <StatusBadge type="completed" />
+                )}
+              </div>
+            </div>
+          )}
+        />
 
         {totalItemsCount > 0 && (
-          <Pagination
-            currentPage={activePage}
-            totalItems={totalItemsCount}
-            pageSize={pageSize}
-            onPageChange={handlePageChange}
-            onPageSizeChange={handlePageSizeChange}
-          />
+          <div className="bg-surface border border-border rounded-card overflow-hidden shadow-card">
+            <Pagination
+              currentPage={activePage}
+              totalItems={totalItemsCount}
+              pageSize={pageSize}
+              onPageChange={handlePageChange}
+              onPageSizeChange={handlePageSizeChange}
+            />
+          </div>
         )}
       </div>
-      )}
 
       {/* Sale Detail & Printable Invoice Modal */}
       {selectedSale && (

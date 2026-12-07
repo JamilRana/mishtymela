@@ -303,7 +303,7 @@ export const DueLedgerManager: React.FC<DueLedgerManagerProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[var(--well)] text-[var(--ink-2)] font-bold text-xs border-b border-[var(--rule)]">
+                <thead className="bg-lilac-table text-foreground font-semibold text-xs border-b border-border">
                   <tr>
                     <th className="py-3 px-4">{isBn ? "কাস্টমার নাম" : "Customer Name"}</th>
                     <th className="py-3 px-4">{isBn ? "মোবাইল ও ঠিকানা" : "Phone & Address"}</th>
@@ -402,7 +402,7 @@ export const DueLedgerManager: React.FC<DueLedgerManagerProps> = ({
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[var(--well)] text-[var(--ink-2)] font-bold text-xs border-b border-[var(--rule)]">
+                <thead className="bg-lilac-table text-foreground font-semibold text-xs border-b border-border">
                   <tr>
                     <th className="py-3 px-4">{isBn ? "সাপ্লাইয়ার নাম" : "Supplier Name"}</th>
                     <th className="py-3 px-4">{isBn ? "মোবাইল ও ঠিকানা" : "Phone & Address"}</th>

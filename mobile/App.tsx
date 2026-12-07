@@ -111,11 +111,12 @@ export default function App() {
                     style={styles.navItem}
                     onPress={() => setTab(key)}
                   >
-                    <Icon size={20} color={active ? COLORS.accent : COLORS.ink3} />
+                    {active && <View style={styles.navActiveBar} />}
+                    <Icon size={20} color={active ? COLORS.ink : COLORS.ink3} />
                     <Text
                       style={[
                         styles.navLabel,
-                        active && { color: COLORS.accent, fontWeight: "800" },
+                        active && { color: COLORS.ink, fontWeight: "800" },
                       ]}
                     >
                       {label}
@@ -167,6 +168,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 3,
+    position: "relative",
+  },
+  navActiveBar: {
+    position: "absolute",
+    top: 0,
+    width: 32,
+    height: 2.5,
+    borderRadius: 2,
+    backgroundColor: COLORS.accent,
   },
   navLabel: { fontSize: 11, fontWeight: "600", color: COLORS.ink3 },
 });

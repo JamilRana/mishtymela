@@ -243,10 +243,10 @@ export const ProductsTable: React.FC<ProductsTableProps> = ({
       </div>
 
       {/* Desktop Data Matrix - Hallmark Clean Typography & Tabular Layout */}
-      <div className="hidden md:block bg-[var(--sheet)] border border-[var(--rule)] rounded-[var(--r-sm)] overflow-x-auto">
+      <div className="hidden md:block bg-surface border border-border rounded-card overflow-x-auto shadow-card">
         <table className="w-full min-w-[760px] text-left text-xs">
           <thead>
-            <tr className="bg-[var(--well)]/80 border-b border-[var(--rule)] text-[var(--ink-3)] text-xs font-bold">
+            <tr className="bg-lilac-table border-b border-border text-foreground text-xs font-semibold">
               <th className="py-3 px-4">{isBn ? "পণ্য ও SKU" : "Item & SKU"}</th>
               <th className="py-3 px-4">{isBn ? "ক্যাটেগরি" : "Category"}</th>
               <th className="py-3 px-4 text-right">{isBn ? "বিক্রয় মূল্য" : "Selling Price"}</th>

@@ -252,61 +252,51 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Background Ambient Lighting Stage */}
       <BrambleStage />
 
-      {/* Mobile Top Bar */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 glass sticky top-0 z-40">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm">
-            মি
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold text-[var(--ink)] text-sm leading-tight truncate max-w-[140px]">
-              {shopName}
+      {/* Mobile Top Bar (Simplified: Branch Name + Hamburger) */}
+      <div className="md:hidden flex items-center justify-between px-4 h-16 bg-surface border-b border-border sticky top-0 z-40">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="p-2 text-foreground bg-background border border-border rounded-control"
+            aria-label="Open menu"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
+          <div className="flex flex-col min-w-0">
+            <span className="font-bold text-foreground text-sm leading-tight truncate max-w-[160px]">
+              {isBn ? "ত্রিশাল শাখা" : "Trishal Branch"}
             </span>
-            <span className="text-xs text-[var(--ink-3)] font-medium">
-              {activeRole}
+            <span className="text-[11px] text-muted-foreground truncate">
+              {shopName}
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <BrambleThemeToggle />
+        <div className="flex items-center gap-1.5">
           <LanguageToggle />
-          <Link
-            href="/pos"
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent)] hover:opacity-90 text-white rounded-[var(--r-sm)] text-xs font-semibold"
-          >
-            <Store className="w-3.5 h-3.5" />
-            POS
-          </Link>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 text-[var(--ink-2)] hover:text-[var(--ink)] rounded-lg"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <SmartAlertsPopover />
         </div>
       </div>
 
-      {/* Desktop Sidebar */}
+      {/* Desktop Sidebar (Plum Ink #2A1E3B) */}
       <aside
         className={cn(
-          "hidden md:flex flex-col m-3 lg:m-4 rounded-[var(--r-sm)] glass shrink-0 sticky top-4 h-[calc(100vh-2rem)] z-30 transition-all duration-200 select-none overflow-hidden",
+          "hidden md:flex flex-col m-3 lg:m-4 rounded-card bg-[#2A1E3B] text-white shrink-0 sticky top-4 h-[calc(100vh-2rem)] z-30 transition-all duration-200 select-none overflow-hidden shadow-card",
           collapsed ? "w-[72px]" : "w-[240px]"
         )}
       >
         {/* Brand & Store Header */}
-        <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--rule)]">
+        <div className="h-16 flex items-center justify-between px-4 border-b border-white/10">
           {!collapsed ? (
             <>
               <Link href="/dashboard" className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-[var(--r-sm)] bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-base shrink-0">
+                <div className="w-9 h-9 rounded-control bg-terra flex items-center justify-center text-white font-bold text-base shrink-0">
                   মি
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="font-bold text-[var(--ink)] text-sm leading-tight truncate">
+                  <span className="font-bold text-white text-sm leading-tight truncate">
                     {shopName}
                   </span>
-                  <span className="text-xs text-[var(--ink-3)] truncate">
+                  <span className="text-xs text-white/70 truncate">
                     {isBn ? "ত্রিশাল শাখা" : "Trishal Branch"}
                   </span>
                 </div>
@@ -314,7 +304,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(true)}
-                className="text-[var(--ink-3)] hover:text-[var(--ink)] p-1.5 rounded-lg hover:bg-[var(--hover)] transition-colors shrink-0"
+                className="text-white/70 hover:text-white p-1.5 rounded-control hover:bg-white/10 transition-colors shrink-0"
                 title="সাইডবার সংকুচিত করুন"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -325,7 +315,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(false)}
-                className="w-9 h-9 rounded-[var(--r-sm)] bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm transition-opacity hover:opacity-90"
+                className="w-9 h-9 rounded-control bg-terra flex items-center justify-center text-white font-bold text-sm transition-opacity hover:opacity-90"
                 title="সাইডবার প্রসারিত করুন"
               >
                 মি
@@ -343,7 +333,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             return (
               <div key={gIdx} className="space-y-1">
                 {!collapsed && (
-                  <p className="px-3 text-xs font-bold text-[var(--ink-3)] mb-1">
+                  <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-white/50 mb-1">
                     {isBn ? group.groupNameBn : group.groupNameEn}
                   </p>
                 )}
@@ -360,17 +350,17 @@ export const AppShell: React.FC<AppShellProps> = ({
                       href={item.href}
                       title={collapsed ? (isBn ? item.labelBn : item.labelEn) : undefined}
                       className={cn(
-                        "flex items-center gap-3 px-3 py-2 rounded-[var(--r-sm)] text-xs sm:text-sm font-medium transition-all group relative",
+                        "flex items-center gap-3 px-3 py-2 rounded-control text-xs sm:text-sm font-medium transition-all group relative",
                         isActive
-                          ? "bg-[var(--well)] text-[var(--ink)] font-semibold shadow-[inset_0_1px_0_var(--rim-top),inset_0_0_0_1px_var(--rule)]"
-                          : "text-[var(--ink-2)] hover:bg-[var(--hover)] hover:text-[var(--ink)]",
+                          ? "bg-[#E6E1F2] text-[#2A1E3B] font-semibold"
+                          : "text-white/80 hover:bg-white/10 hover:text-white",
                         collapsed && "justify-center px-0"
                       )}
                     >
                       <Icon
                         className={cn(
                           "w-4 h-4 shrink-0 transition-colors",
-                          isActive ? "text-[var(--accent)]" : "text-[var(--ink-3)] group-hover:text-[var(--ink)]"
+                          isActive ? "text-[#2A1E3B]" : "text-white/70 group-hover:text-white"
                         )}
                       />
                       {!collapsed && (
@@ -383,8 +373,8 @@ export const AppShell: React.FC<AppShellProps> = ({
                           className={cn(
                             "px-1.5 py-0.5 rounded-full text-xs font-bold",
                             item.badgeType === "warn"
-                              ? "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"
-                              : "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300"
+                              ? "bg-warning-light text-warning-foreground"
+                              : "bg-white/15 text-white"
                           )}
                         >
                           {item.badgeCount}
@@ -399,17 +389,17 @@ export const AppShell: React.FC<AppShellProps> = ({
         </nav>
 
         {/* Sidebar Footer: Live Store Pill & Rail Collapse */}
-        <div className="p-3 border-t border-[var(--rule)] flex flex-col gap-2">
+        <div className="p-3 border-t border-white/10 flex flex-col gap-2">
           {!collapsed ? (
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--well)] border border-[var(--rule)] text-xs text-[var(--ink-2)] font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-600" />
+              <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#E6F4EA] text-[#16845B] text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#16845B]" />
                 <span>{isBn ? "দোকান চালু আছে" : "Store is live"}</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(true)}
-                className="p-1.5 text-[var(--ink-3)] hover:text-[var(--ink)] rounded-lg hover:bg-[var(--hover)] transition-colors"
+                className="p-1.5 text-white/70 hover:text-white rounded-control hover:bg-white/10 transition-colors"
                 title="সাইডবার সংকুচিত করুন"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -417,7 +407,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             </div>
           ) : (
             <div className="flex flex-col items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-600" title="Store is live" />
+              <span className="w-2 h-2 rounded-full bg-[#16845B]" title="Store is live" />
               <button
                 type="button"
                 onClick={() => handleToggleCollapse(false)}
@@ -597,7 +587,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </header>
 
         {/* Content Body with Guard */}
-        <main id="main-content" className="flex-1 min-w-0 overflow-y-auto">
+        <main id="main-content" className="flex-1 min-w-0 overflow-y-auto pb-32 md:pb-8">
           {isAuthorized ? (
             children
           ) : (
@@ -623,35 +613,84 @@ export const AppShell: React.FC<AppShellProps> = ({
         </main>
       </div>
 
+      {/* Mobile Floating Action Button (New Sale) */}
+      <Link
+        href="/pos"
+        aria-label={isBn ? "নতুন বিক্রি" : "New Sale"}
+        className="md:hidden fixed right-4 bottom-24 z-40 h-14 px-5 rounded-full bg-terra hover:bg-terra-hover text-white font-semibold text-sm flex items-center gap-2 shadow-lg"
+      >
+        <Plus className="w-5 h-5" />
+        <span>{isBn ? "নতুন বিক্রি" : "New Sale"}</span>
+      </Link>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-surface border-t border-border grid grid-cols-5 items-center px-1">
+        {[
+          { href: "/dashboard", label: isBn ? "হোম" : "Overview", icon: LayoutDashboard },
+          { href: "/pos", label: "POS", icon: ShoppingBag },
+          { href: "/orders", label: isBn ? "অর্ডার" : "Orders", icon: Receipt },
+          { href: "/products", label: isBn ? "পণ্য" : "Products", icon: Package },
+        ].map(({ href, label, icon: Icon }) => {
+          const active =
+            href === "/dashboard"
+              ? pathname === "/dashboard"
+              : pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "relative flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-medium transition-colors",
+                active ? "text-foreground font-semibold" : "text-muted-foreground"
+              )}
+            >
+              {active && (
+                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 bg-terra rounded-full" />
+              )}
+              <Icon className="w-5 h-5" />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(true)}
+          className="relative flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-medium text-muted-foreground"
+        >
+          <Menu className="w-5 h-5" />
+          <span>{isBn ? "মেনু" : "Menu"}</span>
+        </button>
+      </nav>
+
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black/40 flex">
-          <div className="w-72 bg-[var(--sheet-solid)] h-full p-4 flex flex-col justify-between shadow-2xl">
+        <div className="md:hidden fixed inset-0 z-50 bg-black/50 flex">
+          <div className="w-72 bg-[#2A1E3B] text-white h-full p-4 flex flex-col justify-between shadow-2xl">
             <div>
-              <div className="flex items-center justify-between pb-3 border-b border-[var(--rule)]">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center text-[var(--accent-ink)] font-bold text-sm">
+                  <div className="w-8 h-8 rounded-control bg-terra flex items-center justify-center text-white font-bold text-sm">
                     মি
                   </div>
                   <div>
-                    <span className="font-bold text-[var(--ink)] text-sm">{shopName}</span>
-                    <p className="text-xs text-[var(--accent)] font-bold">{activeRole}</p>
+                    <span className="font-bold text-white text-sm">{shopName}</span>
+                    <p className="text-xs text-white/70 font-semibold">{activeRole}</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-1 text-[var(--ink-3)] hover:text-[var(--ink)]"
+                  className="p-1.5 text-white/70 hover:text-white rounded-control hover:bg-white/10"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="py-2 border-b border-[var(--rule)] flex items-center justify-between">
+              <div className="py-2.5 border-b border-white/10 flex items-center justify-between">
                 <BrambleThemeToggle />
                 <LanguageToggle />
               </div>
 
-              <nav className="mt-3 space-y-1">
+              <nav className="mt-3 space-y-1 max-h-[60vh] overflow-y-auto">
                 {NAV_GROUPS.flatMap((g) => g.items)
                   .filter((item) => canAccess(item.key as any))
                   .map((item) => {
@@ -663,10 +702,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
                         className={cn(
-                          "flex items-center gap-3 px-3 py-2 rounded-[var(--r-sm)] text-xs font-medium",
+                          "flex items-center gap-3 px-3 py-2 rounded-control text-xs font-medium transition-colors",
                           isActive
-                            ? "bg-[var(--well)] text-[var(--accent)] font-bold"
-                            : "text-[var(--ink-2)] hover:bg-[var(--hover)]"
+                            ? "bg-[#E6E1F2] text-[#2A1E3B] font-semibold"
+                            : "text-white/80 hover:bg-white/10 hover:text-white"
                         )}
                       >
                         <Icon className="w-4 h-4" />
@@ -677,18 +716,20 @@ export const AppShell: React.FC<AppShellProps> = ({
               </nav>
             </div>
 
-            <div className="pt-3 border-t border-[var(--rule)] flex items-center justify-between text-xs">
-              <span className="font-semibold text-[var(--ink)]">{activeUserName}</span>
-              <button
-                onClick={handleLogout}
-                className="text-[var(--red)] font-medium hover:underline"
-              >
-                {isBn ? "লগআউট" : "Sign out"}
+            <div className="pt-3 border-t border-white/10 space-y-2 text-xs">
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-white">{activeUserName}</span>
+                <button
+                  onClick={handleLogout}
+                  className="text-red-300 font-medium hover:underline"
+                >
+                  {isBn ? "লগআউট" : "Sign out"}
+                </button>
+              </div>
+              <button type="button" onClick={handleSignOutEverywhere} className="text-xs text-white/70 hover:underline text-left">
+                {isBn ? "সব ডিভাইস থেকে লগআউট" : "Sign out everywhere"}
               </button>
             </div>
-            <button type="button" onClick={handleSignOutEverywhere} className="text-xs text-[var(--ink-3)] hover:underline text-left">
-              {isBn ? "সব ডিভাইস থেকে লগআউট" : "Sign out everywhere"}
-            </button>
           </div>
           <div className="flex-1" onClick={() => setMobileMenuOpen(false)} />
         </div>

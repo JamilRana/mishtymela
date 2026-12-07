@@ -7,6 +7,24 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          "var(--font-inter)",
+          "var(--font-manrope)",
+          "system-ui",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Hind Siliguri",
+          "Noto Sans Bengali",
+          "sans-serif",
+        ],
+        display: [
+          "var(--font-manrope)",
+          "var(--font-inter)",
+          "system-ui",
+          "sans-serif",
+        ],
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
@@ -14,6 +32,18 @@ const config: Config = {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
+        plum: {
+          DEFAULT: "var(--plum)",
+          soft: "var(--plum-soft)",
+        },
+        lilac: {
+          DEFAULT: "var(--lilac)",
+          table: "var(--lilac-table)",
+        },
+        terra: {
+          DEFAULT: "var(--terra)",
+          hover: "var(--terra-hover)",
+        },
         muted: {
           DEFAULT: "var(--muted)",
           foreground: "var(--muted-foreground)",
@@ -22,6 +52,10 @@ const config: Config = {
           DEFAULT: "var(--primary)",
           foreground: "var(--primary-foreground)",
           hover: "var(--primary-hover)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
         },
         success: {
           DEFAULT: "var(--success)",
@@ -40,21 +74,26 @@ const config: Config = {
         },
       },
       borderRadius: {
-        DEFAULT: "6px",
-        sm: "4px",
-        md: "6px",
-        lg: "8px",
+        DEFAULT: "8px",
+        sm: "6px",
+        md: "8px",
+        lg: "12px",
+        card: "12px",
+        control: "8px",
+      },
+      boxShadow: {
+        card: "var(--shadow)",
       },
       fontSize: {
-        "2xs": ["0.8125rem", { lineHeight: "1.25rem" }], // 13px - sharp micro labels
-        xs: ["0.875rem", { lineHeight: "1.375rem" }],    // 14px - crisp & legible on mobile screens
-        sm: ["0.9375rem", { lineHeight: "1.45rem" }],    // 15px - optimal mobile reading size
-        base: ["1.0625rem", { lineHeight: "1.6rem" }],   // 17px - comfortable body copy
-        lg: ["1.1875rem", { lineHeight: "1.75rem" }],   // 19px
-        xl: ["1.375rem", { lineHeight: "1.875rem" }],   // 22px
-        "2xl": ["1.625rem", { lineHeight: "2.125rem" }],// 26px
-        "3xl": ["2rem", { lineHeight: "2.5rem" }],      // 32px
-        "4xl": ["2.5rem", { lineHeight: "2.875rem" }],  // 40px
+        "2xs": ["0.8125rem", { lineHeight: "1.25rem" }],
+        xs: ["0.875rem", { lineHeight: "1.375rem" }],
+        sm: ["0.9375rem", { lineHeight: "1.45rem" }],
+        base: ["1.0625rem", { lineHeight: "1.6rem" }],
+        lg: ["1.1875rem", { lineHeight: "1.75rem" }],
+        xl: ["1.375rem", { lineHeight: "1.875rem" }],
+        "2xl": ["1.625rem", { lineHeight: "2.125rem" }],
+        "3xl": ["2rem", { lineHeight: "2.5rem" }],
+        "4xl": ["2.5rem", { lineHeight: "2.875rem" }],
       },
     },
   },
